@@ -1,0 +1,256 @@
+{
+ "footprints": {
+  "R_0402_1005Metric": {
+   "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+   "source_sha256": "e05c7605248c220836f642ed1f526133edf0374acdfd5bb2631e58b4e377acfb",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "e05c7605248c220836f642ed1f526133edf0374acdfd5bb2631e58b4e377acfb"
+  },
+  "R_0603_1608Metric": {
+   "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+   "source_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+  },
+  "C_0402_1005Metric": {
+   "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+   "source_sha256": "0403382fc4583ed510b461b1fa4a36dfaec6f4c0d9b1a67e6b0027837a54e1b5",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "0403382fc4583ed510b461b1fa4a36dfaec6f4c0d9b1a67e6b0027837a54e1b5"
+  },
+  "C_0603_1608Metric": {
+   "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+   "source_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+  },
+  "C_0805_2012Metric": {
+   "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+   "source_sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb"
+  },
+  "C_1206_3216Metric": {
+   "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+   "source_sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c"
+  },
+  "Fuse_1206_3216Metric": {
+   "source": "/usr/share/kicad/footprints/Fuse.pretty/Fuse_1206_3216Metric.kicad_mod",
+   "source_sha256": "8f4307d8c771db71526ed8ccf7c762824636660adec3635905932cc5e1d02280",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "8f4307d8c771db71526ed8ccf7c762824636660adec3635905932cc5e1d02280"
+  },
+  "LED_0603_1608Metric": {
+   "source": "/usr/share/kicad/footprints/LED_SMD.pretty/LED_0603_1608Metric.kicad_mod",
+   "source_sha256": "7931ed1efba34cb13c8d74a60eb1dca4b0be57d950c38e08c3e7f007db500a1c",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "7931ed1efba34cb13c8d74a60eb1dca4b0be57d950c38e08c3e7f007db500a1c"
+  },
+  "LED_D3.0mm": {
+   "source": "/usr/share/kicad/footprints/LED_THT.pretty/LED_D3.0mm.kicad_mod",
+   "source_sha256": "493343812829a676e4b8f663240f515a8c294600cb39f45a363916c7a034873d",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "493343812829a676e4b8f663240f515a8c294600cb39f45a363916c7a034873d"
+  },
+  "D_SOD-123": {
+   "source": "/usr/share/kicad/footprints/Diode_SMD.pretty/D_SOD-123.kicad_mod",
+   "source_sha256": "fd16785935b01254e1076f490e12f0f096da73cf087adefce51225585c62557a",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "fd16785935b01254e1076f490e12f0f096da73cf087adefce51225585c62557a"
+  },
+  "D_SMA": {
+   "source": "/usr/share/kicad/footprints/Diode_SMD.pretty/D_SMA.kicad_mod",
+   "source_sha256": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f"
+  },
+  "SOT-23": {
+   "source": "/usr/share/kicad/footprints/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+   "source_sha256": "0d88c86c1b6d8c1aae4aa8c09386264c089d4451a128b6ccd63ed253f4300b15",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "0d88c86c1b6d8c1aae4aa8c09386264c089d4451a128b6ccd63ed253f4300b15"
+  },
+  "SOT-23-6": {
+   "source": "/usr/share/kicad/footprints/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+   "source_sha256": "f341c73aac9dcb553456f68bf3fee3d26eb14acf6d8a1cae82b50418fe1d71ca",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "f341c73aac9dcb553456f68bf3fee3d26eb14acf6d8a1cae82b50418fe1d71ca"
+  },
+  "SOT-223-3_TabPin2": {
+   "source": "/usr/share/kicad/footprints/Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+   "source_sha256": "8ae5f03e2c16377abed15e51af6864e23a934e1457b97fb7ea930e17fa99f11d",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "8ae5f03e2c16377abed15e51af6864e23a934e1457b97fb7ea930e17fa99f11d"
+  },
+  "QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias": {
+   "source": "/usr/share/kicad/footprints/Package_DFN_QFN.pretty/QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias.kicad_mod",
+   "source_sha256": "17c3a86a85d9caa525f626295e6b08eaba71ce7bafaed48967eced6b765b86ff",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "9 thermal-via holes drilled 0.3 mm instead of 0.2 mm (root AGENTS.md: no hole under 0.3 mm); pads, positions and everything else unedited",
+   "output_sha256": "ac5992fe631953ee3e749fb1c64e374efc904700a0a6f9a54748be4149efcae9"
+  },
+  "Crystal_SMD_3225-4Pin_3.2x2.5mm": {
+   "source": "/usr/share/kicad/footprints/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod",
+   "source_sha256": "7648bca15399a8bd7856b5da6a1d2bc3a87049dc63958f8e8a3ab7409941a8e4",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "7648bca15399a8bd7856b5da6a1d2bc3a87049dc63958f8e8a3ab7409941a8e4"
+  },
+  "SOIC-8_5.3x5.3mm_P1.27mm": {
+   "source": "/usr/share/kicad/footprints/Package_SO.pretty/SOIC-8_5.3x5.3mm_P1.27mm.kicad_mod",
+   "source_sha256": "cc86a7083c9df1c1bf808dfa469e913d446455fd7ab7a7941e18681b80e8b9b5",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "cc86a7083c9df1c1bf808dfa469e913d446455fd7ab7a7941e18681b80e8b9b5"
+  },
+  "SOIC-14_3.9x8.7mm_P1.27mm": {
+   "source": "/usr/share/kicad/footprints/Package_SO.pretty/SOIC-14_3.9x8.7mm_P1.27mm.kicad_mod",
+   "source_sha256": "a885b619b22880c9559522d2bf865b059d80453b95a98defc9e6ceef284da1fc",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "a885b619b22880c9559522d2bf865b059d80453b95a98defc9e6ceef284da1fc"
+  },
+  "SMDIP-6_W9.53mm": {
+   "source": "/usr/share/kicad/footprints/Package_DIP.pretty/SMDIP-6_W9.53mm.kicad_mod",
+   "source_sha256": "fce8a4d67c905a2d5562497a22c312290a89585961a20d75818c5838517938b4",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "fce8a4d67c905a2d5562497a22c312290a89585961a20d75818c5838517938b4"
+  },
+  "IDC-Header_2x03_P2.54mm_Vertical": {
+   "source": "/usr/share/kicad/footprints/Connector_IDC.pretty/IDC-Header_2x03_P2.54mm_Vertical.kicad_mod",
+   "source_sha256": "cf81f6c9b6f34f2cb661a073f177189b3fc46febc329d3e8b6bfa8ea93270a43",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "cf81f6c9b6f34f2cb661a073f177189b3fc46febc329d3e8b6bfa8ea93270a43"
+  },
+  "IDC-Header_2x05_P2.54mm_Vertical": {
+   "source": "/usr/share/kicad/footprints/Connector_IDC.pretty/IDC-Header_2x05_P2.54mm_Vertical.kicad_mod",
+   "source_sha256": "b605d7a816a5b5681d09bd120b547ac748d74440e7d55a8371007b9c53afb092",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "b605d7a816a5b5681d09bd120b547ac748d74440e7d55a8371007b9c53afb092"
+  },
+  "IDC-Header_2x08_P2.54mm_Vertical": {
+   "source": "/usr/share/kicad/footprints/Connector_IDC.pretty/IDC-Header_2x08_P2.54mm_Vertical.kicad_mod",
+   "source_sha256": "0c00fadc79e443c032fb621251557a751dfc0f5d8e62995b12a7fe30de7da12a",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "0c00fadc79e443c032fb621251557a751dfc0f5d8e62995b12a7fe30de7da12a"
+  },
+  "PinHeader_1x05_P2.54mm_Vertical": {
+   "source": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x05_P2.54mm_Vertical.kicad_mod",
+   "source_sha256": "4b62e226ec163657a79acde1229c1fca2b2453ff75fddcbc038fc7484bbc2711",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "4b62e226ec163657a79acde1229c1fca2b2453ff75fddcbc038fc7484bbc2711"
+  },
+  "PinSocket_1x08_P2.54mm_Vertical": {
+   "source": "/usr/share/kicad/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_1x08_P2.54mm_Vertical.kicad_mod",
+   "source_sha256": "9a848b943e353a15fd9c0311601951da044912d1de66ab9941cc312db65110d9",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "9a848b943e353a15fd9c0311601951da044912d1de66ab9941cc312db65110d9"
+  },
+  "PinSocket_1x05_P2.54mm_Vertical": {
+   "source": "/usr/share/kicad/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_1x05_P2.54mm_Vertical.kicad_mod",
+   "source_sha256": "81a2b605fbf465329350e55e85ed1e691d0cbaf37b6bbd112c17e2d552ad3c66",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "81a2b605fbf465329350e55e85ed1e691d0cbaf37b6bbd112c17e2d552ad3c66"
+  },
+  "SW_PUSH-12mm": {
+   "source": "/usr/share/kicad/footprints/Button_Switch_THT.pretty/SW_PUSH-12mm.kicad_mod",
+   "source_sha256": "23e1ee918efd204cec862c8d2cd807c3005e1b51da2af29c2d91dd04a2434326",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "23e1ee918efd204cec862c8d2cd807c3005e1b51da2af29c2d91dd04a2434326"
+  },
+  "MountingHole_3.2mm_M3": {
+   "source": "/usr/share/kicad/footprints/MountingHole.pretty/MountingHole_3.2mm_M3.kicad_mod",
+   "source_sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2"
+  },
+  "SW_Cherry_MX_1.00u_PCB": {
+   "source": "/usr/share/kicad/footprints/Button_Switch_Keyboard.pretty/SW_Cherry_MX_1.00u_PCB.kicad_mod",
+   "source_sha256": "6bc7c0a5e66fdb5c6d863c1f3b132747c864ba77a2ded195a841a5e103da4038",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "6bc7c0a5e66fdb5c6d863c1f3b132747c864ba77a2ded195a841a5e103da4038"
+  },
+  "SW_SPST_TS-1088-xR020": {
+   "source": "/usr/share/kicad/footprints/Button_Switch_SMD.pretty/SW_SPST_TS-1088-xR020.kicad_mod",
+   "source_sha256": "4e1702eb881097d7c7b80a35c685950a3ce7d1b2d8d7169f5a096bacf3ba7a8b",
+   "license": "KiCad 10 stock library (CC-BY-SA 4.0 with the KiCad library exception)",
+   "edits": "byte copy, unedited",
+   "output_sha256": "4e1702eb881097d7c7b80a35c685950a3ce7d1b2d8d7169f5a096bacf3ba7a8b"
+  },
+  "L_pol_2016": {
+   "source": "modules/16bit/hardware/16BIT.pretty/L_pol_2016.kicad_mod",
+   "source_sha256": "42d9c7493cc4913c79989a4a7b75218b175ab5a11349b95efc8dc458ffa3b125",
+   "license": "MIT (c) 2024 Arunoda Susiripala (Bread Modular LICENSE)",
+   "edits": "byte copy of the modules/16bit pinned footprint (its edits: copper unedited; 3D model ${KICAD7_3DMODEL_DIR}/Inductor_SMD.3dshapes/AOTA-B201610SR47MT.STEP is not shipped by KiCad 10; visual proxy ${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Cenker_CKCS201610.step)",
+   "output_sha256": "42d9c7493cc4913c79989a4a7b75218b175ab5a11349b95efc8dc458ffa3b125"
+  },
+  "C_0402_1005Metric_small_pads": {
+   "source": "modules/16bit/hardware/16BIT.pretty/C_0402_1005Metric_small_pads.kicad_mod",
+   "source_sha256": "da26614242eb8981a1c0dcec448d036bbbc24e25eaaee577831375bfdbbce74b",
+   "license": "MIT (c) 2024 Arunoda Susiripala (Bread Modular LICENSE)",
+   "edits": "byte copy of the modules/16bit pinned footprint (its edits: copper unedited; 3D model ${KICAD6_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.wrl is not shipped by KiCad 10; visual proxy ${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step)",
+   "output_sha256": "da26614242eb8981a1c0dcec448d036bbbc24e25eaaee577831375bfdbbce74b"
+  },
+  "USB_C_Receptacle_HRO_TYPE-C-31-M-12": {
+   "source": "modules/16bit/hardware/16BIT.pretty/USB_C_Receptacle_HRO_TYPE-C-31-M-12.kicad_mod",
+   "source_sha256": "35f93371e03d3c6e25c2a5800fced57ae74eccf3cd95b3e9d6fdc179e33791de",
+   "license": "KiCad library CC-BY-SA-4.0-with-exception",
+   "edits": "byte copy of the modules/16bit pinned footprint (its edits: 3D model ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step is not shipped by KiCad 10; visual proxy ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step)",
+   "output_sha256": "35f93371e03d3c6e25c2a5800fced57ae74eccf3cd95b3e9d6fdc179e33791de"
+  },
+  "DIN-5_180deg_Legion_DIN-504_Horizontal": {
+   "source": "Legion DIN-504 drawing rev A 2010-01-12 (LCSC datasheet C23689428), PCB layout top view",
+   "source_sha256": null,
+   "license": "drawn for this project (MIT, repository LICENSE)",
+   "edits": "drawn from the manufacturer recommended PCB layout by tools/import_footprints.py; not yet checked against a physical socket; no 3D model",
+   "output_sha256": "96319cb22f5494fbe24b2734871d183bb4437421f3e7795badcc0bf47f0e668f"
+  },
+  "DIN-5_180deg_CUI_SDS-50J_Horizontal": {
+   "source": "CUI Devices SDS-J series datasheet 2022-08-05, SDS-50J recommended PCB layout top view",
+   "source_sha256": null,
+   "license": "drawn for this project (MIT, repository LICENSE)",
+   "edits": "drawn from the manufacturer recommended PCB layout by tools/import_footprints.py; not yet checked against a physical socket; no 3D model",
+   "output_sha256": "69d3d579df1f097a236d0268b086e231bff8a259b27ca1eca2f84eb204ccb9e1"
+  },
+  "DIN-5_180deg_Lumberg_0105-05_Horizontal": {
+   "source": "Lumberg 0105 data sheet 04/2026, PCB layout (solder side view, mirrored here to the top view); Switchcraft 57PC5F and Same Sky SDS-J drawings for the peg holes",
+   "source_sha256": null,
+   "license": "drawn for this project (MIT, repository LICENSE)",
+   "edits": "drawn from the manufacturer recommended PCB layout by tools/import_footprints.py; not yet checked against a physical socket; no 3D model",
+   "output_sha256": "2c7b7457f9f8606f3d7355a8a500ebf4c19c444c5b4e7a0fd42820a5158f4c95"
+  },
+  "DIN-5_180deg_HOOYA_DIN-512H_PanelMount": {
+   "source": "HOOYA (Dongguan Haoyu) DIN-512H drawing rev A2 2023-11-28 (LCSC datasheet C20611698), P.C.B LAYOUT",
+   "source_sha256": null,
+   "license": "drawn for this project (MIT, repository LICENSE)",
+   "edits": "drawn from the manufacturer PCB layout by tools/import_footprints.py (slots 0.1 mm over the drawing for hand soldering); not yet checked against a physical socket; no 3D model",
+   "output_sha256": "26b09b846cb9f5b47def39be445043b17c392577fbeb44f68122c32a999eb93d"
+  }
+ }
+}
