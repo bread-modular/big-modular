@@ -8,6 +8,36 @@ tooling.
 - `modules/<name>/` — one self-contained hardware project per module. It owns
   its KiCad sources (`hardware/`), `docs/`, module tooling (`tools/`) and
   upload-ready `jlcpcb/` outputs.
+- `devices/<name>/` — standalone devices that are not Eurorack modules (desktop / rack boxes with their own
+  power), each laid out like a module (`hardware/`, `docs/`, `tools/`, ignored `research/`, later `jlcpcb/`,
+  `firmware/`), same shared tooling and rules; index in `devices/README.md`. `devices/clock-center/`: 16-out
+  DIN MIDI clock / transport hub (RP2350B, USB-C power, USB-MIDI to the PC, DIN MIDI IN, separate LCD +
+  6-button panel board on 10 / 16-pin IDC); S1 schematics of both boards 2026-11-28 (ERC 0 with every check
+  on, netlists asserted, LCSC codes live-checked); S1.1 / P1 2026-11-29 (Cherry MX2A keys, Lumberg 0105 05 DIN;
+  432 mm one-row box, not printable); **S1.2 / P2 2026-11-29** (user: every side under 240 mm for the P2S, DIN
+  sockets on all four sides, USB-C on a replaceable board, LCSC alternatives): third board `clock-center-usb`
+  (both USB-C + PTC / TVS / USBLC6) on two Preci-Dip 1x5 links (main J6 / J7) + two M3 x 8 standoffs;
+  rough-cut 220 x 156 x 52 / 36 mm desktop box (FreeCAD, fit-checked, renders in its `docs/renders/`);
+  **S2 / P3 2026-11-29** (user: panel-mount HOOYA DIN-512H sockets, Cherry keys kept, "the RP2350 does the clocking
+  once"): one MIDI stream on GPIO0 -> R27 -> all 16 gates of 4 x 74HCT125 -> four 2x5 IDC wall links (J11..J14) +
+  MIDI IN link J10; new `clock-center-wall` board (4 x DIN-512H + 220R pairs, fitted on all four walls) and
+  `clock-center-in` board on 10-way ribbons; main board 158 x 121.5 mm inset from the walls; wall modules drop
+  into U-slots (flanges screwed outside, lid teeth close the slots); **S3 / P4 2026-11-29** (user: "for DIN sockets we
+  don't need PCB", wires soldered to the lugs, a 2x3 IDC per socket): wall / IN boards retired (kept in its ignored
+  `research/retired-s2/`), 17 shrouded 2x3 headers J10 (IN) / J11..J26 (OUT 1..16) + 32 x 220R back on the main board,
+  one identical 6-way harness per socket (wire 1 DIN 4, 2 DIN 2, 3 DIN 5, 4 shell), round wall holes; **S3.1 / P5
+  2026-11-29** (user: hand-soldered parts DNP, "the LCD PCB ... pure PCB", their 1.54" 240 x 240 ST7789 LCD): every
+  hand-soldered connector (2x3 headers, Preci-Dips, panel / debug headers) native DNP, panel board a bare PCB (its two SMD
+  caps moved to main C45), main R28 1k BL pull-down, panel LCD area / lid window for the real module; ERC 0 / parity 0 on
+  the three boards, fit check PASS; **S4 / P6 2026-11-29** (user: solid case, key labels printed on the lid above / below the
+  keys, a modern LCD UI, "finalize the schematics", a buy list with same-footprint alternatives): schematics S4 final (nets
+  frozen, 27R 0603 + TS-1088 Basic swaps, MPN / Alt fields; ERC 0, 36 codes live, none pre-order), `docs/buy-list.md`,
+  print-ready two-colour enclosure in `enclosure/print/` (not test-printed), LED row above the LCD, UI mock-ups in
+  `docs/ui/`, Cycles product renders; **S5 / P7 2026-11-29** (user: no LEDs, integer BPM, "not professional", LCD above the
+  keys left-aligned with the logo to its right, TAP right-most, Torso S-4 as the reference, realistic fonts): panel LEDs
+  + resistors removed (ERC 0, parity 0), one key row SOURCE STOP PLAY - + TAP under the LCD + dial-mark logo, matte black
+  slab without top screws (socket-head screws from below into lid inserts), lowercase Inter SemiBold labels, monochrome
+  UI (JetBrains Mono + Inter Display Light), fit PASS; unrouted, not built, no firmware. Read its `AGENTS.md`.
 - `opt/` — shared, module-independent tooling (`opt/kicad-tools/` native KiCad
   checks, PCB/schematic edits, JLCPCB export/assembly; `opt/kicad-routing/`
   optional router facade). It stays at the repository root. Never move it into a
