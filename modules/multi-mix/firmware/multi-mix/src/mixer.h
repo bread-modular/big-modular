@@ -1,0 +1,83 @@
+// The MULTI-MIX mix, as modules/4mix (unity gain at full CW, sends post-fader):
+//
+//   SEND A = sum(IN n x VOL n x SEND A n)            n = 1..4
+//   SEND B = sum(IN n x VOL n x SEND B n)
+//   OUT    = MAIN x (sum(IN n x VOL n) + RTN A x RETURN A + RTN B x RETURN B)
+//   RTN A  = the RTN A jack + the host's RTN A channel (RTN B alike)
+//
+// Linear knob law (the 50k B pots, user 2026-12-01): gain = knob position,
+// 0 at fully CCW (exact silence), 1 at fully CW. Each path is also scaled by
+// the nominal input / output full scales (7.07 V / 7.2 V, audio.h), so 1 V at
+// a jack comes out as 1 V (not calibrated). The returns are not in the sends.
+//
+// Plain C without hardware access, so tools/test_mixer.c runs it on the PC.
+#ifndef MIXER_H_
+#define MIXER_H_
+
+#include <stdbool.h>
+#include <stdint.h>
+
+// Knobs in mux order (docs/research.md section 3): the 74HC4067 input number.
+enum {
+  KNOB_CH1_VOL, KNOB_CH1_SEND_A, KNOB_CH1_SEND_B,
+  KNOB_CH2_VOL, KNOB_CH2_SEND_A, KNOB_CH2_SEND_B,
+  KNOB_CH3_VOL, KNOB_CH3_SEND_A, KNOB_CH3_SEND_B,
+  KNOB_CH4_VOL, KNOB_CH4_SEND_A, KNOB_CH4_SEND_B,
+  KNOB_RTN_A, KNOB_RTN_B, KNOB_MAIN,
+  MIX_KNOBS
+};
+#define KNOB_POS_ONE 65536u   // knob position 1.0 (fully CW), 0 = fully CCW
+
+// Mixer inputs: ADC 1-6 (IN 1-4, RTN A, RTN B) and the host's RTN A / RTN B.
+#define MIX_CHANNELS 4
+#define MIX_ADC      6
+// Outputs: SEND A, SEND B, OUT (MAIN).
+enum { MIX_SEND_A, MIX_SEND_B, MIX_MAIN, MIX_OUTS };
+
+// Path gains, Q30: per channel VOL x MAIN, VOL x SEND A, VOL x SEND B, then
+// RETURN A x MAIN, RETURN B x MAIN (each with the full-scale trim).
+enum {
+  G_MAIN_CH1 = 0, G_A_CH1 = MIX_CHANNELS, G_B_CH1 = 2 * MIX_CHANNELS,
+  G_MAIN_RTN_A = 3 * MIX_CHANNELS, G_MAIN_RTN_B, MIX_GAINS
+};
+#define MIX_GAIN_ONE (1 << 30)
+// Input code -> output code at unity: 7070 / 7200 (audio.h full scales), Q30.
+#define MIX_TRIM_Q30 1054354819   // round(2^30 * 7070 / 7200)
+// Gain smoothing: one-pole per sample toward the knob gains, 256 samples
+// (5.3 ms at 48 kHz), so knob steps make no zipper noise.
+#define MIX_SMOOTH_SHIFT 8
+
+typedef struct {
+  int32_t g[MIX_GAINS];        // gains now, Q30
+  uint32_t clips[MIX_OUTS];    // samples clipped to full scale, per output
+  int32_t peak[MIX_OUTS];      // largest |sample| out since the caller cleared it
+} mix_t;
+
+// Gains at rest for the knob positions (0..KNOB_POS_ONE each).
+void mix_targets(uint32_t const pos[MIX_KNOBS], int32_t tgt[MIX_GAINS]);
+// `n` frames: adc[f][0..5] 24-bit ADC codes, host_rtn[f][0..1] the host's RTN A /
+// RTN B (24-bit), out[f][MIX_*] 24-bit DAC codes (clipped, counted). The gains
+// move toward `tgt` sample by sample.
+void mix_run(mix_t *m, int32_t const tgt[MIX_GAINS], int32_t const adc[][MIX_ADC], int32_t const host_rtn[][2],
+             int32_t out[][MIX_OUTS], int n);
+
+// Knob reading: averaged 12-bit ADC value (x 16) -> held value
+// with hysteresis -> position with a dead zone at each end, so fully CCW is 0
+// (silent) and fully CW is 1 despite the ADC noise and the pot end resistance.
+#define KNOB_RAW_MAX   (4095u * 16u)
+#define KNOB_HYST      (8u * 16u)      // 8 ADC counts
+#define KNOB_RAW_LO    (48u * 16u)     // below: position 0
+#define KNOB_RAW_HI    (4047u * 16u)   // above: position 1
+// New held value for an averaged reading (`held` < 0: none yet).
+int32_t knob_hold(int32_t held, uint32_t raw);
+uint32_t knob_pos(uint32_t held);
+// 7-bit MIDI CC value of a position.
+uint8_t knob_cc(uint32_t pos);
+// CC value to send for a position after `last` (KNOB_CC_NONE: none yet): it
+// moves on only when the position is 0.75 of a CC step away from `last`, so
+// read noise at a step boundary does not toggle it; the ends (0 / 1) always
+// give 0 / 127.
+#define KNOB_CC_NONE 0xFF
+uint8_t knob_cc_next(uint8_t last, uint32_t pos);
+
+#endif

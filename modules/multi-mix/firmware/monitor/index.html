@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>multi-mix monitor</title>
+<style>
+  :root {
+    --bg: #0b0b0b; --panel: #111; --line: #222; --track: #1a1a1a; --tick: #2a2a2a;
+    --ink: #e8e8e8; --ink2: #9b9b9b; --ink3: #5e5e5e; --fill: #d4d4d4; --post: #8c8c8c;
+    --mono: "JetBrains Mono", "JetBrainsMono Nerd Font Mono", "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font: 13px/1.4 Inter, system-ui, sans-serif; min-width: 760px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+           padding: 18px 28px 14px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+  h1 span { color: var(--ink3); font-weight: 400; margin-left: 10px; }
+  .status { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: flex-end; color: var(--ink2); font-size: 12px; }
+  .status b { color: var(--ink); font-weight: 500; }
+  .inv { background: var(--ink); color: var(--bg) !important; border-radius: 3px; padding: 0 5px; }
+  main { padding: 22px 28px 8px; }
+  .desk { display: flex; gap: 14px; align-items: stretch; flex-wrap: wrap; }
+  .group { display: flex; gap: 14px; }
+  .sep { width: 1px; background: var(--line); margin: 0 4px; }
+  .strip { width: 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+           padding: 12px 12px 14px; display: flex; flex-direction: column; align-items: center; }
+  .strip.wide { width: 220px; }
+  .strip .name { align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; }
+  .strip .name b { font-weight: 600; font-size: 13px; }
+  .strip .name i { font-style: normal; font-size: 10px; letter-spacing: .06em; color: var(--ink3); }
+  .read { align-self: stretch; margin-top: 4px; font-size: 11px; color: var(--ink2); line-height: 1.5; min-height: 51px; }
+  .read div { display: flex; justify-content: space-between; }
+  .read span:first-child { color: var(--ink3); }
+  .meters { display: flex; gap: 6px; margin: 10px 0 2px; height: 170px; }
+  .scale { position: relative; width: 22px; height: 100%; font-size: 9px; color: var(--ink3); }
+  .scale span { position: absolute; right: 0; transform: translateY(-50%); }
+  .meter { position: relative; width: 12px; height: 100%; background: var(--track); border-radius: 3px; overflow: hidden; }
+  .meter .tick { position: absolute; left: 0; right: 0; height: 1px; background: var(--bg); opacity: .7; }
+  .meter .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--fill); border-radius: 3px 3px 0 0; }
+  .meter.post .fill { background: var(--post); }
+  .meter .hold { position: absolute; left: 0; right: 0; height: 2px; bottom: 0; background: var(--ink); opacity: 0; }
+  .meter .cap { position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--tick); }
+  .meter.clip .cap { background: var(--ink); }
+  .mlabels { display: flex; gap: 6px; padding-left: 28px; font-size: 9px; color: var(--ink3); letter-spacing: .04em; }
+  .mlabels span { width: 12px; text-align: center; overflow: visible; white-space: nowrap; display: flex; justify-content: center; }
+  .dials { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; }
+  .dials .row { display: flex; gap: 10px; }
+  .dial { display: flex; flex-direction: column; align-items: center; width: 60px; }
+  .dial svg { display: block; }
+  .dial .trk { fill: none; stroke: var(--tick); stroke-width: 7; stroke-linecap: round; }
+  .dial .val { fill: none; stroke: var(--fill); stroke-width: 7; stroke-linecap: round; }
+  .dial .ptr { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  .dial text { fill: var(--ink); font-family: var(--mono); font-size: 20px; text-anchor: middle; dominant-baseline: central; }
+  .dial .lbl { font-size: 10px; letter-spacing: .04em; color: var(--ink2); margin-top: -2px; padding: 0 4px; border-radius: 3px; }
+  .dial.active .lbl { background: var(--ink); color: var(--bg); }
+  .dial .sub { font-size: 10px; color: var(--ink3); font-family: var(--mono); }
+  .dial .bar { width: 44px; height: 3px; background: var(--track); border-radius: 2px; margin-top: 3px; overflow: hidden; }
+  .dial .bar div { height: 100%; width: 0; background: var(--post); }
+  .route { align-self: stretch; margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 8px 8px; align-items: center; font-size: 12px; }
+  .route label { color: var(--ink2); white-space: nowrap; }
+  .route select { width: 100%; min-width: 0; }
+  .route .hm { grid-column: 2; height: 3px; background: var(--track); border-radius: 2px; overflow: hidden; margin-top: -4px; }
+  .route .hm div { height: 100%; width: 0; background: var(--fill); }
+  select, button { font: 12px var(--mono); color: var(--ink); background: var(--bg); border: 1px solid #333;
+                   border-radius: 4px; padding: 4px 6px; }
+  select:focus, button:focus { outline: 1px solid var(--ink2); }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--ink2); }
+  .note { color: var(--ink3); font-size: 11px; margin: 14px 0 0; max-width: 1180px; }
+  section.midi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 8px 28px 28px; }
+  .log { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+  .log header { padding: 10px 14px 8px; font-size: 12px; align-items: center; }
+  .log header b { font-weight: 600; font-size: 13px; }
+  .log ol { list-style: none; margin: 0; padding: 6px 0; height: 230px; overflow-y: auto; font-size: 11.5px; }
+  .log li { display: grid; grid-template-columns: 92px 120px 1fr; gap: 10px; padding: 1px 14px; white-space: nowrap; }
+  .log li .t { color: var(--ink3); }
+  .log li .h { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; }
+  .log li:first-child .x { color: var(--ink); }
+  .log li .x { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; }
+  .log .empty { color: var(--ink3); padding: 6px 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>multi-mix monitor<span>bread modular</span></h1>
+  <div class="status mono" id="status"></div>
+</header>
+<main>
+  <div class="desk" id="desk"></div>
+  <p class="note">in = the jack before any knob; post = after its channel knob (vol, or the return level), before main.
+    the pc mix uses the knobs' midi ccs (0..127, linear) like the module's mixer and plays at the usb 1 / usb 2 jacks,
+    1 v in = 1 v out at full knobs. the module's own send a / send b / out jacks are not changed. levels are nominal
+    (in 7.07 v, out 7.2 v full scale), not calibrated.</p>
+</main>
+<section class="midi">
+  <div class="log">
+    <header><span><b>knobs</b> <span class="mono" id="kstat" style="color:var(--ink2)"></span></span>
+      <button id="sync" title="ask the module for every knob's value">sync knobs</button></header>
+    <ol id="klog"></ol>
+  </div>
+  <div class="log">
+    <header><span><b>midi in</b> <span class="mono" id="istat" style="color:var(--ink2)"></span></span>
+      <span class="mono" id="iact" style="font-size:11px">idle</span></header>
+    <ol id="ilog"></ol>
+  </div>
+</section>
+<script>
+const INIT = /*INIT*/null;
+const DB_MIN = -60;
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+// ---------- meters ----------
+const meters = {};
+function meter(key, post) {
+  const m = h('div', 'meter' + (post ? ' post' : ''));
+  for (const d of [-6, -12, -24, -36, -48]) { const t = h('div', 'tick'); t.style.bottom = frac(d) * 100 + '%'; m.append(t); }
+  m.append(h('div', 'fill'), h('div', 'hold'), h('div', 'cap'));
+  meters[key] = { el: m, fill: $('.fill', m), hold: $('.hold', m), disp: -120, hv: -120, ht: 0, clipT: -1e9 };
+  return m;
+}
+function frac(db) { return Math.max(0, Math.min(1, (db - DB_MIN) / -DB_MIN)); }
+function scale() {
+  const s = h('div', 'scale mono');
+  for (const d of [0, -6, -12, -24, -36, -48]) { const t = h('span', null, d); t.style.top = (1 - frac(d)) * 100 + '%'; s.append(t); }
+  return s;
+}
+function setMeter(key, db, clip, now, dt) {
+  const m = meters[key];
+  m.disp = Math.max(db, m.disp - 26 * dt);            // fall 26 dB/s
+  if (db >= m.hv || now - m.ht > 1500) { m.hv = db; m.ht = now; }
+  if (clip) m.clipT = now;
+  m.fill.style.height = frac(m.disp) * 100 + '%';
+  m.hold.style.bottom = `calc(${frac(m.hv) * 100}% - 2px)`;
+  m.hold.style.opacity = m.hv > DB_MIN ? 1 : 0;
+  m.el.classList.toggle('clip', now - m.clipT < 2000);
+}
+
+// ---------- dials ----------
+const dials = [];
+function arc(f) {
+  const r = 38, a0 = -135 * Math.PI / 180, a1 = (-135 + 270 * f) * Math.PI / 180;
+  const p = a => [50 + r * Math.sin(a), 50 - r * Math.cos(a)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+function dial(k, label, size, withBar) {
+  const d = h('div', 'dial');
+  d.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 100 100">
+      <path class="trk" d="${arc(1)}"/><path class="val" d=""/><line class="ptr" x1="50" y1="23" x2="50" y2="13"/>
+      <text x="50" y="54">--</text></svg><div class="lbl">${label}</div><div class="sub">&nbsp;</div>`;
+  if (withBar) d.append(h('div', 'bar', '<div></div>'));
+  dials[k] = { el: d, val: $('.val', d), ptr: $('.ptr', d), txt: $('text', d), sub: $('.sub', d), bar: withBar ? $('.bar div', d) : null, v: undefined };
+  return d;
+}
+function setDial(k, v, age) {
+  const D = dials[k];
+  if (v !== D.v) {
+    D.v = v;
+    const f = v == null ? 0 : v / 127;
+    D.val.setAttribute('d', v ? arc(f) : '');
+    const a = (-135 + 270 * f) * Math.PI / 180;
+    D.ptr.setAttribute('x1', (50 + 27 * Math.sin(a)).toFixed(2)); D.ptr.setAttribute('y1', (50 - 27 * Math.cos(a)).toFixed(2));
+    D.ptr.setAttribute('x2', (50 + 37 * Math.sin(a)).toFixed(2)); D.ptr.setAttribute('y2', (50 - 37 * Math.cos(a)).toFixed(2));
+    D.ptr.style.opacity = v == null ? 0 : 1;
+    D.txt.textContent = v == null ? '--' : v;
+    D.sub.textContent = v == null ? 'no value yet' : v === 0 ? 'off' : `${Math.round(20 * Math.log10(f))} db`;
+  }
+  D.el.classList.toggle('active', age != null && age < 0.6);
+}
+
+// ---------- layout ----------
+const K = INIT.knobs, IN = INIT.inputs;
+const reads = {};
+function readout(key, rows) {
+  const r = h('div', 'read mono');
+  reads[key] = rows.map(name => { const row = h('div'); const v = h('span'); row.append(h('span', null, name), v); r.append(row); return v; });
+  return r;
+}
+function strip(title, tag, cls) {
+  const s = h('div', 'strip' + (cls ? ' ' + cls : ''));
+  s.append(h('div', 'name', `<b>${title}</b><i>${tag}</i>`));
+  return s;
+}
+const desk = $('#desk');
+const g1 = h('div', 'group'), g2 = h('div', 'group');
+for (let c = 0; c < 4; c++) {
+  const s = strip(IN[c], 'ch ' + (c + 1));
+  s.append(readout('s' + c, ['in', 'post']));
+  const ms = h('div', 'meters'); ms.append(scale(), meter('in' + c), meter('post' + c, true)); s.append(ms);
+  s.append(h('div', 'mlabels', '<span>in</span><span>post</span>'));
+  const ds = h('div', 'dials'); const row = h('div', 'row');
+  ds.append(dial(3 * c, 'vol', 64));
+  row.append(dial(3 * c + 1, 'send a', 44, true), dial(3 * c + 2, 'send b', 44, true)); ds.append(row);
+  s.append(ds); g1.append(s);
+}
+for (let r = 0; r < 2; r++) {
+  const i = 4 + r, s = strip(IN[i], 'return');
+  s.append(readout('s' + i, ['in', 'post']));
+  const ms = h('div', 'meters'); ms.append(scale(), meter('in' + i), meter('post' + i, true)); s.append(ms);
+  s.append(h('div', 'mlabels', '<span>in</span><span>post</span>'));
+  const ds = h('div', 'dials'); ds.append(dial(12 + r, r ? 'return b' : 'return a', 64)); s.append(ds);
+  g2.append(s);
+}
+const mix = strip('pc mix', 'to usb', 'wide');
+mix.append(readout('mix', ['out', 'send a', 'send b']));
+{ const ms = h('div', 'meters'); ms.append(scale(), meter('mix0'), meter('mix1', true), meter('mix2', true)); mix.append(ms); }
+mix.append(h('div', 'mlabels', '<span>out</span><span>a</span><span>b</span>'));
+{ const ds = h('div', 'dials'); ds.append(dial(14, 'main', 64)); mix.append(ds); }
+const route = h('div', 'route');
+const sel = {}, usbBar = [];
+for (const [j, key] of [[0, 'usb1'], [1, 'usb2']]) {
+  const s = h('select'); s.id = key;
+  for (const [id, name] of INIT.sources) { const o = h('option', null, name); o.value = id; s.append(o); }
+  s.onchange = () => fetch('/api/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ [key]: s.value }) });
+  sel[key] = s;
+  const bar = h('div', 'hm', '<div></div>'); usbBar[j] = $('div', bar);
+  route.append(h('label', null, j ? 'usb 2' : 'usb 1'), s, bar);
+}
+mix.append(route);
+desk.append(g1, h('div', 'sep'), g2, h('div', 'sep'), mix);
+
+// ---------- status + logs ----------
+const fmtV = v => v >= 1 ? v.toFixed(1) + ' v' : v.toFixed(2) + ' v';
+const fmtDb = d => d <= -119 ? '--' : Math.round(d) + ' db';
+const peaks = {};
+function heldPeak(key, db, v, now) {
+  const p = peaks[key] || (peaks[key] = { db: -120, v: 0, t: 0 });
+  if (db >= p.db || now - p.t > 1200) { p.db = db; p.v = v; p.t = now; }
+  return p;
+}
+function status(f) {
+  const a = f.audio, m = f.midi, parts = [];
+  if (a.state === 'running') {
+    parts.push(`<span>audio <b>running</b></span>`, `<span>48 khz · 6 in / 4 out</span>`,
+      `<span>period ${(a.period / 48).toFixed(1)} ms · buffer ${(a.buffer_out / 48).toFixed(0)} ms</span>`,
+      `<span>xruns ${a.xruns_in} / ${a.xruns_out}</span>`, `<span>cpu ${Math.round(a.load)} %</span>`);
+  } else {
+    parts.push(`<span class="inv">audio ${a.state}${a.error ? ': ' + a.error : ''}</span>`);
+  }
+  if (m.knobs !== 'open' || m.midi_in !== 'open') parts.push(`<span class="inv">midi ${m.error || 'closed'}</span>`);
+  $('#status').innerHTML = parts.join('');
+  $('#kstat').textContent = `${m.knob_msgs} msgs`;
+  const bits = [`${m.in_msgs} msgs`];
+  if (m.clock_bpm) bits.push(`clock ${Math.round(m.clock_bpm)} bpm`);
+  if (m.transport) bits.push(m.transport);
+  $('#istat').textContent = bits.join(' · ');
+  const act = m.in_age != null && m.in_age < 0.15;
+  const ia = $('#iact'); ia.textContent = act ? 'active' : 'idle'; ia.classList.toggle('inv', act);
+}
+let lastT = performance.now();
+function update(f) {
+  const now = performance.now(), dt = Math.min(0.2, (now - lastT) / 1000); lastT = now;
+  status(f);
+  for (let i = 0; i < 6; i++) {
+    const x = f.in[i];
+    setMeter('in' + i, x.pk, x.clip, now, dt);
+    setMeter('post' + i, f.post[i], false, now, dt);
+    const p = heldPeak('in' + i, x.pk, x.v, now), q = heldPeak('post' + i, f.post[i], 0, now);
+    const [rin, rpost] = reads['s' + i];
+    rin.innerHTML = meters['in' + i].el.classList.contains('clip') ? '<span class="inv">clip</span>' : `${fmtDb(p.db)} · ${p.db > -119 ? fmtV(p.v) : '--'}`;
+    rpost.textContent = fmtDb(q.db);
+  }
+  for (let i = 0; i < 3; i++) {
+    const x = f.mix[i];
+    setMeter('mix' + i, x.pk, x.clip, now, dt);
+    const p = heldPeak('mix' + i, x.pk, x.v, now);
+    reads.mix[i].innerHTML = meters['mix' + i].el.classList.contains('clip') ? '<span class="inv">clip</span>' : `${fmtDb(p.db)} · ${p.db > -119 ? fmtV(p.v) : '--'}`;
+  }
+  for (let k = 0; k < 15; k++) setDial(k, f.knobs[k], f.knob_age[k]);
+  for (let c = 0; c < 4; c++) for (let s = 0; s < 2; s++) dials[3 * c + 1 + s].bar.style.width = frac(f.send[c][s]) * 100 + '%';
+  for (let j = 0; j < 2; j++) usbBar[j].style.width = frac(f.usb[j].pk) * 100 + '%';
+  for (const key of ['usb1', 'usb2']) if (document.activeElement !== sel[key] && sel[key].value !== f.route[key]) sel[key].value = f.route[key];
+}
+const logs = { knobs: $('#klog'), 'midi in': $('#ilog') };
+function addLog(entries) {
+  for (const e of entries) {
+    const ol = logs[e.port]; if (!ol) continue;
+    const empty = $('.empty', ol); if (empty) empty.remove();
+    const li = h('li'); li.append(h('span', 't', e.t), h('span', 'h', e.hex), h('span', 'x', e.text));
+    ol.prepend(li);
+    while (ol.children.length > 200) ol.lastChild.remove();
+  }
+}
+for (const ol of Object.values(logs)) ol.append(h('li', 'empty', 'nothing yet'));
+addLog(INIT.log);
+if (INIT.frame) update(INIT.frame);
+$('#sync').onclick = () => fetch('/api/sync', { method: 'POST', body: '{}' });
+
+const lastId = INIT.log.length ? INIT.log[INIT.log.length - 1].id : 0;
+const es = new EventSource('/events?since=' + lastId);
+es.onmessage = e => { const d = JSON.parse(e.data); update(d.f); addLog(d.log); };
+es.onerror = () => { $('#status').innerHTML = '<span class="inv">monitor not running (./run.sh)</span>'; };
+</script>
+</body>
+</html>
