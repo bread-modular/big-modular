@@ -54,8 +54,28 @@ are relative to the module.
 - C211-C216 = C107043 since 2026-11-19 (C33353 was pre-order only; `docs/research.md` 12b). No pre-order parts:
   every code needs free stock (`canPresaleNumber`) >= need and minimum purchase 1.
 - J101 courtyard 0.53 mm to the MS3 notch and MS3 courtyard 0.98 mm to the edge: user OK for the prototype
-  (2026-11-19). Open: the 10 Extended R/C placements (user decision); firmware (incl. USART1 MIDI -> USB-MIDI), bench. Do not rerun
+  (2026-11-19). Open: the 10 Extended R/C placements (user decision); firmware steps 3-7, bench. Do not rerun
   `tools/build_layout.py` (it would park the SMD parts again).
+- **Firmware 0.1.0** (2026-12-01, `firmware/README.md`, plan steps 1-2): modules/usb-audio-max 1.1.0 ported to the
+  MCU board's pins (bring-up in the ignored `research/bringup/`); USB `1209:0005` (DFU `1209:0006`), UAC2 6 in /
+  4 out, USB-MIDI ports Knobs / MIDI IN (USART1 forwarding PC-tested, not with a source), console; codec HPF on, no
+  DC calibration. Flashed on the first board (SMD assembled, jacks and pots not soldered): streams clean, jack ->
+  DAC mapping checked by the zero flags.
+- **Firmware 0.2.0** (2026-12-01, uncommitted, plan step 3 + the knob part of step 4): mixer (`src/mixer.c`, as
+  modules/4mix: SEND A / B post-fader, OUT = MAIN x (channels + returns), linear gains, 5.3 ms gain smoothing,
+  clipped and counted, nominal 7.07 / 7.2 V trim, not calibrated; RTN = jack + host channel until patch detect),
+  15 knobs through the mux as MIDI CCs (CC7 / CC91 / CC93, channels 1-5), `knob` console override. PC test 24
+  checks and `tools/mixtest.py` 28 checks on the board pass (knobs from the console), 3 min streaming clean. Not
+  tried with pots or at the jacks; patch detect and the clock-slave start open.
+- **Firmware 0.3.0 + `firmware/monitor/`** (2026-12-01, uncommitted; user: show the 6 inputs, all CCs and the
+  levels, and send a mix out of the USB jacks): SysEx `F0 7D 4D 4D 01 F7` on the Knobs port sends all 15 knob CCs;
+  a changed knob waits as one (latest) value while no program reads the port and MIDI IN messages are dropped
+  after 100 ms unread, so nothing old piles up (0.2.0 queued ~260 CCs). The monitor (`monitor/run.sh`, web page on
+  localhost:3010, Python + numpy, ALSA via ctypes) shows in / post meters, the 15 knobs, a Knobs and a decoded
+  MIDI IN log, and plays the firmware's mix law computed on the PC from the inputs + CCs to USB 1 / USB 2 (or a
+  send, an input, a 1 kHz 1 V tone); host RTN feeds silent. Bench (pots / jacks soldered, user audio): dump and
+  no-backlog checked with `amidi`; PC OUT on USB 1 / 2 within 0.5 % of the module's OUT peak (7-bit CCs), tone
+  1.000 V, IN 2 straight 1:1; streaming clean. MIDI IN still not tried with a source.
 
 ## Boundaries
 
