@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "board.h"
+#include "settings.h"
 #include "tusb.h"
 #include "usb_descriptors.h"
 
@@ -157,7 +158,7 @@ uint8_t const *tud_descriptor_configuration_cb(uint8_t index) {
 static char const *const string_desc_arr[] = {
   NULL,                          // 0: language (handled below)
   "Bread Modular",               // 1: manufacturer
-  "Bread Modular Multi-Mix",     // 2: product
+  NULL,                          // 2: product, the `name` setting (settings.h)
   NULL,                          // 3: serial, from the chip unique ID
   "Multi-Mix console",           // 4: CDC
   "Multi-Mix outputs",           // 5
@@ -179,7 +180,10 @@ uint16_t const *tud_descriptor_string_cb(uint8_t index, uint16_t langid) {
     chr_count = 1;
   } else {
     char const *str;
-    if (index == STRID_SERIAL) {
+    if (index == STRID_PRODUCT) {
+      // Read at every request, so a new name shows after the next enumeration.
+      str = settings.name;
+    } else if (index == STRID_SERIAL) {
       board_serial(buf, sizeof(buf));
       str = buf;
     } else if (index >= STRID_OUT_CH1 && index < STRID_IN_CH1) {

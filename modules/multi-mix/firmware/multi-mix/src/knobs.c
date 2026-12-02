@@ -4,6 +4,7 @@
 
 #include "board.h"
 #include "midi.h"
+#include "settings.h"
 #include "usb_descriptors.h"
 
 // ADC reads per knob, averaged (tools/test_mixer.c: with 32 the CC of a still
@@ -87,7 +88,7 @@ static void cc_of(int k, uint8_t *chan, uint8_t *num) {
 
 // After each reading: a new CC value is marked to go out (cc_flush).
 static void update_cc(int k) {
-  uint8_t const v = knob_cc_next(cc_live ? cc_last[k] : KNOB_CC_NONE, knob_positions[k]);
+  uint8_t const v = knob_cc_next(cc_live ? cc_last[k] : KNOB_CC_NONE, knob_positions[k], settings.cc);
   if (!cc_live || v == cc_last[k]) {
     cc_last[k] = v;
     return;

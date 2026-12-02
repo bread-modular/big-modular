@@ -19,7 +19,7 @@ VERSION := $(shell cat VERSION)
 GIT_REV := $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 
 SRC_C = \
-  src/main.c src/board.c src/codec.c src/tdm.c src/audio.c src/mixer.c src/knobs.c src/midi.c src/midi_stream.c src/console.c \
+  src/main.c src/board.c src/codec.c src/tdm.c src/audio.c src/mixer.c src/knobs.c src/midi.c src/midi_stream.c src/console.c src/settings.c \
   src/usb_descriptors.c src/mem.c \
   $(BSP)/system_ch32v30x.c \
   $(SDK)/Core/core_riscv.c \

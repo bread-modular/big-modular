@@ -8,6 +8,7 @@
 #include "device/dcd.h"
 #include "knobs.h"
 #include "mixer.h"
+#include "settings.h"
 #include "tusb.h"
 #include "usb_descriptors.h"
 
@@ -301,7 +302,8 @@ void audio_tdm_tx(int32_t blk[][TDM_OUT_CHANNELS], int half) {
   uint32_t pos[MIX_KNOBS];
   for (int k = 0; k < MIX_KNOBS; k++) pos[k] = knob_positions[k];
   int32_t tgt[MIX_GAINS];
-  mix_targets(pos, tgt);
+  mix_targets(pos, settings.pot, tgt);
+  uint8_t const rtn_src[2] = {settings.rtn[0], settings.rtn[1]};
   // The ADC block of this millisecond; silence if it has not come (counted).
   static int32_t const adc_none[TDM_BLOCK_FRAMES][MIX_ADC];
   int32_t const (*const adc)[MIX_ADC] = adc_fresh[half] ? adc_blk[half] : adc_none;
@@ -331,7 +333,7 @@ void audio_tdm_tx(int32_t blk[][TDM_OUT_CHANNELS], int half) {
       rtn[f][0] = host[f][HOST_RTN_A];
       rtn[f][1] = host[f][HOST_RTN_B];
     }
-    mix_run(&mix, tgt, &adc[f0], &rtn[f0], &mixed[f0], TDM_SERVICE_FRAMES);
+    mix_run(&mix, tgt, rtn_src, &adc[f0], &rtn[f0], &mixed[f0], TDM_SERVICE_FRAMES);
 
     for (int f = f0; f < f0 + TDM_SERVICE_FRAMES; f++) {
       int32_t const sine = sine_tab[tone_phase];
