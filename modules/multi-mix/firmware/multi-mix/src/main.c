@@ -11,10 +11,12 @@
 #include "console.h"
 #include "knobs.h"
 #include "midi.h"
+#include "settings.h"
 #include "tusb.h"
 
 int main(void) {
   board_init();
+  settings_init();   // before USB: the product name is a setting
   audio_init();
   knobs_init();
   midi_init();

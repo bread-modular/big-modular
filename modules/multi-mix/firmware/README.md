@@ -14,6 +14,11 @@ for every knob's CC and keeps old CCs / MIDI IN messages from piling up while no
 ports. **`monitor/`** is a PC program (web page) that shows the 6 inputs, the 15 knobs and MIDI IN, and
 plays a PC-made copy of the mix to the USB 1 / USB 2 jacks.
 
+**0.4.0 (2026-12-02): settings** saved in flash and set over the console (`cfg`, section
+[Settings](#settings)) for the module's web settings page: the USB product name, the mix gain law (`pot`
+lin / log), the CC law of the knobs (`cc` lin / log / ilog) and each return's source (`rtna` / `rtnb`
+jack / usb / both). Defaults = 0.3.0's behaviour. Compiled + PC-tested, **not flashed**.
+
 ```sh
 ./setup.sh      # once: RISC-V GCC, TinyUSB, WCH SDK, wchisp (pinned)
 ./compile.sh    # -> multi-mix/.build/multi-mix.bin
@@ -38,11 +43,14 @@ Azero OS's `63-azero-flash.rules` carries it.
 
 | Interface | |
 |---|---|
-| USB Audio Class 2 (driverless: Linux, macOS, Windows 10 1703+) | **6 in**: IN 1-4, RTN A, RTN B, straight from the jacks (before any knob: the DAW gets the knobs as MIDI). **4 out**: USB 1, USB 2 (the two jacks), RTN A, RTN B (the return feeds of the mixer; until patch detect (step 4) added to the RTN jack's signal, later used only when the RTN jack is empty). 24-bit in 32-bit slots, 48 kHz only, asynchronous: the codec oscillator is the clock, the host follows it through the feedback endpoint. Channels named as on the panel. No MAIN mix to the host (user, 2026-12-01) |
-| USB-MIDI 1.0 | port 1 **Knobs** (the 15 knobs as CCs on change: mixer channel n on MIDI channel n with VOL = CC7, SEND A = CC91, SEND B = CC93; MIDI channel 5: MAIN = CC7, RETURN A = CC91, RETURN B = CC93; 7-bit, linear), port 2 **MIDI IN** (the panel's MIDI IN jack, forwarded as received). Linux names them "Bread Modular Multi-Mix Knobs" / "... MIDI IN". From the host only **`F0 7D 4D 4D 01 F7`** on the Knobs port is used (7D = non-commercial ID, "MM", 01 = send every knob): all 15 CCs go out with their current values (`monitor/` sends it when it opens the port); everything else is counted and dropped. **Nothing piles up while no program reads the ports** (Linux polls the endpoint only while a port is open; 0.2.0 queued about 260 old CCs): a changed knob waits as one value, its latest, and goes out when the endpoint has no transfer waiting; MIDI IN messages are dropped once a transfer has waited 100 ms (counted in `midi`). A program opening the port gets at most the one transfer that was waiting (Linux dropped it on the bench), then the current values |
+| USB Audio Class 2 (driverless: Linux, macOS, Windows 10 1703+) | **6 in**: IN 1-4, RTN A, RTN B, straight from the jacks (before any knob: the DAW gets the knobs as MIDI). **4 out**: USB 1, USB 2 (the two jacks), RTN A, RTN B (the return feeds of the mixer; by setting `rtna` / `rtnb`: added to the RTN jack's signal (`both`, default), alone (`usb`) or unused (`jack`); patch detect (step 4) is still open). 24-bit in 32-bit slots, 48 kHz only, asynchronous: the codec oscillator is the clock, the host follows it through the feedback endpoint. Channels named as on the panel. No MAIN mix to the host (user, 2026-12-01) |
+| USB-MIDI 1.0 | port 1 **Knobs** (the 15 knobs as CCs on change: mixer channel n on MIDI channel n with VOL = CC7, SEND A = CC91, SEND B = CC93; MIDI channel 5: MAIN = CC7, RETURN A = CC91, RETURN B = CC93; 7-bit, law by setting `cc`: linear by default), port 2 **MIDI IN** (the panel's MIDI IN jack, forwarded as received). Linux names them "Bread Modular Multi-Mix Knobs" / "... MIDI IN" (the product name, setting `name`). From the host only **`F0 7D 4D 4D 01 F7`** on the Knobs port is used (7D = non-commercial ID, "MM", 01 = send every knob): all 15 CCs go out with their current values (`monitor/` sends it when it opens the port); everything else is counted and dropped. **Nothing piles up while no program reads the ports** (Linux polls the endpoint only while a port is open; 0.2.0 queued about 260 old CCs): a changed knob waits as one value, its latest, and goes out when the endpoint has no transfer waiting; MIDI IN messages are dropped once a transfer has waited 100 ms (counted in `midi`). A program opening the port gets at most the one transfer that was waiting (Linux dropped it on the bench), then the current values |
 | CDC serial ("Multi-Mix console", any baud) | commands below |
 
-Serial number: the chip's 64-bit unique ID, so linked units are told apart.
+Product string (iProduct): the `name` setting, default "Bread Modular Multi-Mix". The audio-control and
+MIDI interfaces carry the same string index (as before 0.4.0), so they show the name too; the
+manufacturer ("Bread Modular"), console, audio and channel / MIDI port strings are fixed. Serial number:
+the chip's 64-bit unique ID, so linked units are told apart.
 
 ## Signal path
 
@@ -51,8 +59,8 @@ Serial number: the chip's 64-bit unique ID, so linked units are told apart.
 | Codec | PCM3168A on I2C2 (100 kHz) at 0x44 (ADR0 = GND, ADR1 = R15 to GND). After every reset: DAC slave, 24-bit I2S-mode TDM (41h = 06h); **ADC high-pass on** (52h = 00h; the inputs are AC-coupled, it removes the converter offset); ADC 1-6 single-ended (53h = 3Fh) and inverted against the inverting input drivers (54h = 3Fh); then, as clock master, ADC master 512 fS from Y1 (51h = 26h): 48 kHz, BCK 12.288 MHz |
 | TDM | I2S3 slave RX <- DOUT1 (PB5; ADC 1-6 in slots 1-6), I2S2 slave TX -> DIN1 (PB15 -> R110; DAC slots 1-8), 32-bit words, circular DMA (DMA2 ch1 RX, DMA1 ch5 TX), 48 frames per half (1 ms). PB14 (tied to PB15) stays an input. Start and frame position as modules/usb-audio-max (both slaves armed while the codec holds BCK still; the slot position is found from the data after 400 ms) |
 | Jack outputs | codec DAC per jack (`../docs/research.md` D4a): SEND A = VOUT5, SEND B = VOUT3, OUT = VOUT4, USB 1 = VOUT1, USB 2 = VOUT2; VOUT6-8 get zeros. SEND A / SEND B / OUT from the mixer, host USB 1 / USB 2 straight to their jacks |
-| Mixer (`src/mixer.c`) | As modules/4mix, unity at full CW: **SEND A** = sum(IN n x VOL n x SEND A n), **SEND B** alike (post-fader), **OUT** = MAIN x (sum(IN n x VOL n) + RTN A x RETURN A + RTN B x RETURN B); RTN A / B = jack + host channel (until patch detect); the returns are not in the sends. Linear gains (the B50K pots, user), 0 = exact silence; nominal trim 7.07 / 7.2 V so 1 V in is 1 V out. 64-bit sums, clipped to 24-bit full scale (counted per output, no wrap). Gains follow the knobs through a one-pole per sample (256 samples = 5.3 ms), so knob moves do not click. Runs in the TX half from the RX half of the same millisecond (`tdm.c` services RX half h before TX half h, waiting up to 20 us; counted if it ever misses): about 2 ms from ADC data to DAC data |
-| Knobs (`src/knobs.c`) | 74HC4067 (MUX_S0-S3 = PC2, PC3, PA0, PA1) -> R61 1k -> PC1 = ADC_IN11, mux order of `../docs/research.md` section 3. Main loop: one knob at a time, 1 ms for the mux to settle, 32 ADC reads averaged (each knob about every 19 ms); 8-count hysteresis, 48-count dead zones at both ends (fully CCW = 0, fully CW = 1); CC hysteresis of 0.75 step (a still knob at +/-14 counts of read noise sends no CCs, PC test). CCs go out after the first full scan, all waiting ones in one USB transfer when the MIDI IN endpoint has none waiting (one pending value per knob, the latest; `status` counts the replaced ones); the SysEx request above sends all 15. `knob` sets a knob from the console instead of its pot (bench tests, CCs too) |
+| Mixer (`src/mixer.c`) | As modules/4mix, unity at full CW: **SEND A** = sum(IN n x VOL n x SEND A n), **SEND B** alike (post-fader), **OUT** = MAIN x (sum(IN n x VOL n) + RTN A x RETURN A + RTN B x RETURN B); RTN A / B = jack + host channel, or one of them (settings `rtna` / `rtnb`; patch detect still open); the returns are not in the sends. Gain law by setting `pot` on every path (VOL, SEND A / B, RETURN A / B, MAIN): `lin` gain = knob position p (the B50K pots, user; default) or `log` gain = p^3; 0 = exact silence, 1 at full CW; nominal trim 7.07 / 7.2 V so 1 V in is 1 V out. 64-bit sums, clipped to 24-bit full scale (counted per output, no wrap). Gains follow the knobs through a one-pole per sample (256 samples = 5.3 ms), so knob moves do not click. Runs in the TX half from the RX half of the same millisecond (`tdm.c` services RX half h before TX half h, waiting up to 20 us; counted if it ever misses): about 2 ms from ADC data to DAC data |
+| Knobs (`src/knobs.c`) | 74HC4067 (MUX_S0-S3 = PC2, PC3, PA0, PA1) -> R61 1k -> PC1 = ADC_IN11, mux order of `../docs/research.md` section 3. Main loop: one knob at a time, 1 ms for the mux to settle, 32 ADC reads averaged (each knob about every 19 ms); 8-count hysteresis, 48-count dead zones at both ends (fully CCW = 0, fully CW = 1); CC value = round(127 x f(p)) by setting `cc` (`lin` p, `log` p^3, `ilog` cbrt(p); exactly 0 / 127 at the ends), CC hysteresis of 0.75 step on that value (a still knob at +/-14 counts of read noise sends no CCs with `lin` / `log`, PC test; `ilog` stretches the bottom of the travel, so there a step of the held reading can be a CC step: one in 234,400 noisy reads in the PC test). CCs go out after the first full scan, all waiting ones in one USB transfer when the MIDI IN endpoint has none waiting (one pending value per knob, the latest; `status` counts the replaced ones); the SysEx request above sends all 15. `knob` sets a knob from the console instead of its pot (bench tests, CCs too) |
 | Levels (nominal, not calibrated) | IN +/-7.07 V and OUT +/-7.2 V at full scale (`../docs/research.md` section 2). No DC calibration (usb-audio-max's `cal` is dropped: the inputs are AC-coupled) |
 | Clock link | LINK_N (PA2) high: clock master, as above. **LINK_N low (CLK IN connected): not started yet** (step 6): the codec stays in reset (ADC slave), `status` says so and the firmware retries every 2 s. A ribbon plugged in while running as master stops the codec at once (the link receiver would drive BCK / LRCK against the ADC) |
 | MIDI IN | USART1 RX (PA10), 31250 baud 8N1, not inverted, interrupt at the USBHS priority into a 256-byte ring; the main loop turns the bytes into USB-MIDI packets (`src/midi_stream.c`: running status, real time inside messages, system common, SysEx; undefined bytes and data without a status dropped), dropped instead of queued while the host is not reading (above). PC-tested (`tools/test_midi_stream.c`, also the host SysEx assembler), **not tested with a MIDI source yet** |
@@ -64,15 +72,73 @@ Open the CDC port (e.g. `picocom /dev/ttyACM0`) and press Enter, or `tools/conso
 
 | Command | |
 |---|---|
-| `status` / Enter | firmware, uptime + reset cause, USB, codec + LINK_N, TDM frame position, stream buffers + feedback, error counters, iso packets, worker timing, MIDI counters, jack output sources |
+| `status` / Enter | firmware, uptime + reset cause, USB, codec + LINK_N, TDM frame position, stream buffers + feedback, error counters, iso packets, worker timing, MIDI counters, settings (`Cfg:` line: the five values, saved or not, the last flash write time), jack output sources |
 | `meter` | toggle a 2 Hz line: frame rate, IN 1-4 / RTN A / RTN B mean and peak-to-peak volts, and the peak volts sent to each jack output (nominal scale) |
 | `tone [jack]` | 1 kHz sine at half scale (3.6 V peak) on a jack output instead of its signal, default all. Jacks: `senda`, `sendb`, `out` (or `main`), `usb1`, `usb2`, `1`-`5`, `all` |
 | `dc <jack> <volts>` | DC on a jack output (nominal scale; the outputs are DC-coupled) |
 | `off` | every jack output back to its signal |
 | `knobs` | the 15 knobs: averaged ADC reading (min..max of single reads since the last `knobs`), position, CC value, pot or console |
 | `knob <k> <v>` | set knob `k` (`1v 1a 1b` .. `4v 4a 4b`, `rtna`, `rtnb`, `main`, `all`) to `v` % instead of its pot (its CC is sent as from the pot), `auto` = back to the pot |
+| `cfg` ... | the settings, [below](#settings) |
 | `midi` | MIDI counters (jack bytes, packets, dropped while the host was not reading, host reading yes / no, dump requests) and the last 16 bytes from the jack |
 | `regs`, `raw`, `align`, `misses`, `restart [s]`, `reboot`, `dfu`, `blwrite` | as modules/usb-audio-max |
+
+## Settings
+
+Since 0.4.0. One live copy in RAM, which the firmware uses at once; **only `cfg save` writes flash**, so a
+power cycle without it goes back to the saved (or default) values.
+
+| Key | Values | Default | Effect |
+|---|---|---|---|
+| `name` | 1..32 printable ASCII (0x20..0x7E), no `=`; leading / trailing spaces trimmed | `Bread Modular Multi-Mix` | USB product string (iProduct). Served from RAM at every descriptor request, so it shows after the next enumeration (re-plug or USB reset), no rebuild. Hosts may cache names per VID:PID |
+| `pot` | `lin`, `log` | `lin` | mix gain law on every path: `lin` gain = p, `log` gain = p^3 |
+| `cc` | `lin`, `log`, `ilog` | `lin` | outgoing knob CC value = round(127 x p), round(127 x p^3), round(127 x cbrt(p)); CC numbers, channels and the hysteresis unchanged; a knob whose value changes with the law sends its new CC at its next reading |
+| `rtna`, `rtnb` | `jack`, `usb`, `both` | `both` | what feeds RETURN A / B: only the RTN jack, only the host's RTN channel, or both added (0.3.0). The returns stay out of the sends |
+
+p = knob position 0..1 (after the dead zones). The curves at 0 / 25 / 50 / 75 / 100 %:
+
+| | 0 % | 25 % | 50 % | 75 % | 100 % |
+|---|---|---|---|---|---|
+| `pot lin` gain | 0 | 0.25 (-12.0 dB) | 0.5 (-6.0 dB) | 0.75 (-2.5 dB) | 1 |
+| `pot log` gain | 0 | 0.0156 (-36.1 dB) | 0.125 (-18.1 dB) | 0.42 (-7.5 dB) | 1 |
+| `cc lin` | 0 | 32 | 64 | 95 | 127 |
+| `cc log` | 0 | 2 | 16 | 54 | 127 |
+| `cc ilog` | 0 | 80 | 101 | 115 | 127 |
+
+**Console protocol** (the web settings page is coded against it; each line ends in CRLF and starts with
+`cfg `, no other decoration; the console echoes the typed command and prints `> ` after the reply):
+
+| Send | Reply |
+|---|---|
+| `cfg` | `cfg name=<name>`, `cfg pot=<lin\|log>`, `cfg cc=<lin\|log\|ilog>`, `cfg rtna=<jack\|usb\|both>`, `cfg rtnb=<jack\|usb\|both>`, `cfg end` (one line each, this order) |
+| `cfg name <text>` | `cfg ok name` |
+| `cfg pot <lin\|log>` | `cfg ok pot` |
+| `cfg cc <lin\|log\|ilog>` | `cfg ok cc` |
+| `cfg rtn a <jack\|usb\|both>`, `cfg rtn b <...>` | `cfg ok rtn a`, `cfg ok rtn b` |
+| `cfg save` | `cfg ok save`: written to flash and read back (decoded and compared with RAM); nothing is written when flash already holds the same record |
+| `cfg reset` | `cfg ok reset`: RAM back to the defaults, flash untouched until `cfg save` |
+| anything wrong | `cfg err <reason>`: `name empty`, `name too long`, `name not printable ascii`, `name has =`, `pot must be lin or log`, `cc must be lin, log or ilog`, `rtn must be a or b`, `rtn must be jack, usb or both`, `save takes no value`, `reset takes no value`, `unknown setting`, `line too long` (over 95 characters), `save failed` |
+
+**Flash.** One packed 52-byte record (magic `MMFG`, version 1, size, name NUL-padded to 33 bytes, the four
+codes, 3 reserved bytes, CRC-32 of the bytes before it) at the start of the **settings page, flash
+0x0003FF00..0x0003FFFF** (the last 256-byte fast-mode page of the 256 KiB code flash, read through the
+0x0803FF00 alias; `src/board.h`). It is safe because nothing else ever writes there: the application is
+linked into 0x00004000..0x0003FBFF (`__FLASH_SIZE=239K`, 0.4.0 image ends at 0x00014FBC), the DFU bootloader
+lives in 0x00000000..0x00003FFF and erases / programs only the 256-byte pages of the image it receives
+(never past the linked image), and `blwrite` / `board_write_bootloader` rewrites only 0x00000000..0x00003FFF.
+So the settings survive `flash.sh` and `flash.sh --bootloader`; `flash.sh --full` (WCH ROM bootloader) erases
+the chip and with it the settings. At start-up (before USB) the record is checked (magic, version, size, CRC,
+every field in range); a blank page (0xE339E339) or a bad record gives the defaults, never a hang; `status`
+says which.
+
+**Save time.** `cfg save` runs in the main loop: it stops TDM and the codec (as modules/usb-audio-max `cal`:
+the write halves HCLK to 72 MHz for the flash clock limit and stalls flash reads), erases + programs +
+verifies the page and restarts the audio. The main loop blocks for the flash part: **about 18 ms** by the
+datasheet (CH32V303/305/307 DS, table 4-20: 256-byte page erase 16 ms, page program 2 ms typical), **not
+measured yet**; `status` shows the measured erase + program + verify time of the last write (SysTick, `last
+flash write ... us`). The USB interrupt keeps running meanwhile. The jacks and USB audio are silent while
+the codec restarts, **about 0.5 s** (estimate: codec reset + set-up + the 400 ms frame-position measurement,
+as a `restart`). Flash endurance 10k cycles minimum (datasheet table 4-21).
 
 ## Monitor (`monitor/`, 2026-12-01)
 
@@ -89,7 +155,8 @@ ALSA through libasound with ctypes, nothing else to install) serves a page on **
 - **MIDI IN:** a decoded log of the MIDI IN port (notes, CCs, program, bend, transport, SysEx), activity, message
   count and the clock tempo (clock and active sensing are counted, not logged).
 - **PC mix to USB:** the firmware's mix law (`src/mixer.h`) computed on the PC from the 6 inputs and the knob CCs
-  (CC / 127, linear; gains ramped over each 5 ms block), scaled so 1 V in is 1 V out: OUT, SEND A, SEND B. Each
+  (CC / 127, linear; gains ramped over each 5 ms block; it assumes the default `cfg pot lin` / `cc lin`: with
+  other laws its PC mix no longer matches the module's), scaled so 1 V in is 1 V out: OUT, SEND A, SEND B. Each
   USB jack plays one of: PC OUT (default for both), PC SEND A / SEND B, one input straight, a 1 kHz 1 V test tone,
   or nothing. The host's RTN A / RTN B feeds get silence, so the module's own SEND A / SEND B / OUT jacks are
   unchanged.
@@ -114,7 +181,8 @@ ALSA through libasound with ctypes, nothing else to install) serves a page on **
    (the monitor's MIDI IN log shows what arrives).
 6. **Clock slave**: start both I2S slaves on the running link clock, frame position from the data,
    DAC check with the zero flags; counting BCK on TIM2 as the fallback. Needs two units.
-7. **Settings and tests**: MIDI settings saved in flash; tone-based loop tests; long run.
+7. **Settings and tests**: settings saved in flash, set from the console / web page (0.4.0: name, laws,
+   return sources; more MIDI settings later); tone-based loop tests; long run.
 
 ## Bench results (first board)
 
@@ -167,6 +235,25 @@ measured at a jack. Flashed with `./flash.sh` (no buttons).
   RX <= 194 us / TX <= 354 us (of 1 ms); TX half waited <= 1.9 us for its RX half, never missed it.
 - Not tested: real pots (floating wipers now, so without `knob` overrides the gains and CCs follow the
   noise), anything at the jacks, patch detect (not written), MIDI IN from a source, the clock link.
+
+### Firmware 0.4.0 (2026-12-02): settings, PC only
+
+Not flashed, nothing run on the board (it stays on 0.3.0).
+
+- `./compile.sh` (clean build): no warnings; application 69,564 bytes, ends at 0x00014FBC, the linker region
+  stops at 0x0003FC00, below the settings page.
+- `tools/test_mixer.c`: 45 checks pass (the 23 earlier ones + 22 new; plus the two info lines): `pot lin` / `log` gains at 0 / 25 / 50 /
+  75 / 100 % within 1e-8 of 0, .25, .5, .75, 1 and 0, 1/64, 1/8, 27/64, 1; the law on all 14 paths; log audio
+  OUT = IN / 8, SEND A = IN / 64; the three curves monotonic with exact ends; every CC law = round(127 x f(p)) at
+  all 65,537 positions (half up, also at the cbrt(1/8) tie), 0 / 127 at the ends whatever the last value; still
+  knob and slow sweeps with each CC law; `rtna` / `rtnb` jack / usb / both sums exact and out of the sends, and
+  the two returns set apart.
+- The `cfg` command and `settings.c` built on the PC against a stub flash page (one-off, not kept): replies as
+  in the table above, a 34-character name refused, save writes once and not again when unchanged, a reload
+  decodes the same values, a blank page and a flipped bit give the defaults, a failed write gives `cfg err save
+  failed`.
+- Not verified: anything on the hardware (flash write and its time, the audio restart around it, the name after
+  re-enumeration on Linux / macOS / Windows, the laws by ear).
 
 ### Firmware 0.3.0 + monitor (2026-12-01): pots and jacks soldered, audio patched by the user
 

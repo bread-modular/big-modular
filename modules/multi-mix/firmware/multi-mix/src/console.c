@@ -10,14 +10,16 @@
 #include "boot.h"
 #include "knobs.h"
 #include "midi.h"
+#include "settings.h"
 #include "ch32_usbhs_reg.h"
 #include "codec.h"
 #include "dcd_capture.h"
 #include "tdm.h"
 #include "tusb.h"
 
-static char line[64];
+static char line[96];
 static size_t line_len;
+static bool line_long;   // characters dropped: the line did not fit
 static bool meter_on;
 static uint32_t meter_at;
 
@@ -158,6 +160,15 @@ static void cmd_status(void) {
       knobs_overridden(), MIX_KNOBS,
       (unsigned long) knobs_cc_sent, (unsigned long) knobs_cc_merged, (unsigned long) knobs_dumps);
   midi_print_status();
+  out("Cfg:   name \"%s\", pot %s, cc %s, rtna %s, rtnb %s; flash: %s", settings.name,
+      settings_law_name(settings.pot), settings_law_name(settings.cc), settings_rtn_name(settings.rtn[0]),
+      settings_rtn_name(settings.rtn[1]),
+      settings_saved()                                ? "saved"
+      : settings_source() == SETTINGS_FROM_BLANK      ? "unsaved (flash blank, defaults at start)"
+      : settings_source() == SETTINGS_FROM_BAD        ? "unsaved (flash record bad, defaults at start)"
+                                                      : "unsaved changes");
+  if (settings_save_us()) out(", last flash write %lu us", (unsigned long) settings_save_us());
+  out("\r\n");
   out("Jacks:");
   for (int j = 0; j < AUDIO_JACK_OUTS; j++) {
     gen_mode_t const m = audio_gen_mode(j);
@@ -419,6 +430,91 @@ static void blwrite_task(void) {
       (unsigned long) bl_len);
 }
 
+// Next space-separated word of `*p` (NUL-terminated in place); "" at the end.
+static char *word(char **p) {
+  char *s = *p;
+  while (*s == ' ') s++;
+  char *const w = s;
+  while (*s && *s != ' ') s++;
+  if (*s) *s++ = 0;
+  *p = s;
+  return w;
+}
+
+// `cfg ...`: the settings (settings.h). Replies are one `cfg ...` line each, no
+// decoration, the contract of the module's web settings page.
+static void cmd_cfg(char *args) {
+  char *p = args;
+  char *const key = word(&p);
+  if (!*key) {
+    out("cfg name=%s\r\n", settings.name);
+    out("cfg pot=%s\r\n", settings_law_name(settings.pot));
+    out("cfg cc=%s\r\n", settings_law_name(settings.cc));
+    out("cfg rtna=%s\r\n", settings_rtn_name(settings.rtn[0]));
+    out("cfg rtnb=%s\r\n", settings_rtn_name(settings.rtn[1]));
+    out("cfg end\r\n");
+    return;
+  }
+  if (!strcmp(key, "name")) {
+    // The rest of the line, spaces inside kept, ends trimmed.
+    while (*p == ' ') p++;
+    size_t n = strlen(p);
+    while (n && p[n - 1] == ' ') p[--n] = 0;
+    const char *const err = settings_name_check(p);
+    if (err) {
+      out("cfg err %s\r\n", err);
+      return;
+    }
+    strcpy(settings.name, p);
+    out("cfg ok name\r\n");
+    return;
+  }
+  if (!strcmp(key, "save") || !strcmp(key, "reset")) {
+    if (*word(&p)) {
+      out("cfg err %s takes no value\r\n", key);
+    } else if (key[1] == 'a') {
+      out(settings_save() ? "cfg ok save\r\n" : "cfg err save failed\r\n");
+    } else {
+      settings_defaults(&settings);
+      out("cfg ok reset\r\n");
+    }
+    return;
+  }
+  if (!strcmp(key, "pot") || !strcmp(key, "cc")) {
+    bool const cc = key[0] == 'c';
+    char *const v = word(&p);
+    int const law = *word(&p) ? -1 : settings_law_parse(v, cc);
+    if (law < 0) {
+      out(cc ? "cfg err cc must be lin, log or ilog\r\n" : "cfg err pot must be lin or log\r\n");
+      return;
+    }
+    if (cc) {
+      settings.cc = (uint8_t) law;
+    } else {
+      settings.pot = (uint8_t) law;
+    }
+    out("cfg ok %s\r\n", key);
+    return;
+  }
+  if (!strcmp(key, "rtn")) {
+    char *const r = word(&p);
+    if (strcmp(r, "a") && strcmp(r, "b")) {
+      out("cfg err rtn must be a or b\r\n");
+      return;
+    }
+    char *const v = word(&p);
+    int const src = *word(&p) ? -1 : settings_rtn_parse(v);
+    if (src < 0) {
+      out("cfg err rtn must be jack, usb or both\r\n");
+      return;
+    }
+    settings.rtn[r[0] - 'a'] = (uint8_t) src;
+    out("cfg ok rtn %s\r\n", r);
+    return;
+  }
+  out("cfg err unknown setting\r\n");
+}
+
 static void cmd_help(void) {
   out("\r\ncommands:\r\n"
       "  status        firmware, USB, codec, TDM, stream state and error counters (also: Enter)\r\n"
@@ -435,6 +531,13 @@ static void cmd_help(void) {
       "  knob <k> <v>  set knob k (1v 1a 1b .. 4v 4a 4b, rtna, rtnb, main, all) to v %% (0-100) instead of its\r\n"
       "                pot, or `auto` = back to the pot; sends its CC like the pot would\r\n");
   out("  midi          MIDI IN jack and USB-MIDI counters, the last bytes received\r\n");
+  out("  cfg           settings, one `cfg <key>=<value>` line each, then `cfg end`\r\n"
+      "  cfg name <text>          USB product name, 1-32 printable ASCII, no '=' (after re-enumeration)\r\n"
+      "  cfg pot <lin|log>        mix gain law: gain = p or p^3\r\n"
+      "  cfg cc <lin|log|ilog>    knob CC law: 127 x p, p^3 or cbrt(p)\r\n"
+      "  cfg rtn <a|b> <jack|usb|both>  what feeds the return: jack, host channel or both\r\n"
+      "  cfg save      write the settings to flash (audio restarts, ~0.5 s)\r\n"
+      "  cfg reset     settings back to the defaults (flash unchanged until `cfg save`)\r\n");
   out("  misses        USB events captured up to the first missed iso packet since the last `misses`\r\n");
   out("  restart [s]   reset + restart codec and TDM (codec held in reset s seconds)\r\n"
       "  reboot        reset the MCU\r\n"
@@ -443,6 +546,18 @@ static void cmd_help(void) {
 }
 
 static void run(char *cmd) {
+  if (!strcmp(cmd, "cfg") || !strncmp(cmd, "cfg ", 4)) {
+    if (line_long) {
+      out("cfg err line too long\r\n");
+    } else {
+      cmd_cfg(cmd + 3);
+    }
+    return;
+  }
+  if (line_long) {
+    out("line too long\r\n");
+    return;
+  }
   if (cmd[0] == 0 || !strcmp(cmd, "status") || !strcmp(cmd, "s")) {
     cmd_status();
     return;
@@ -531,14 +646,20 @@ void console_task(void) {
       out("\r\n");
       run(line);
       line_len = 0;
+      line_long = false;
       if (!bl_active) out("> ");   // blwrite: raw bytes follow, no prompt
     } else if ((c == 8 || c == 127) && line_len) {
       line_len--;
       out("\b \b");
-    } else if (c >= ' ' && line_len < sizeof(line) - 1) {
-      line[line_len++] = c;
-      tud_cdc_write_char(c);
-      tud_cdc_write_flush();
+    } else if ((unsigned char) c >= ' ' && c != 127) {
+      // Bytes >= 0x80 (UTF-8) are kept, so `cfg name` can refuse them.
+      if (line_len < sizeof(line) - 1) {
+        line[line_len++] = c;
+        tud_cdc_write_char(c);
+        tud_cdc_write_flush();
+      } else {
+        line_long = true;
+      }
     }
   }
 
@@ -553,6 +674,7 @@ void tud_cdc_line_state_cb(uint8_t itf, bool dtr, bool rts) {
   (void) rts;
   if (dtr) {
     line_len = 0;
+    line_long = false;
     in_callback = true;
     out("\r\nBread Modular Multi-Mix console. Type help.\r\n> ");
     in_callback = false;

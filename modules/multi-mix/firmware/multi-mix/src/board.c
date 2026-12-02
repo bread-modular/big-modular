@@ -149,17 +149,34 @@ void const *board_settings(void) {
   return (void const *) SETTINGS_ADDR;
 }
 
+uint32_t board_settings_write_us;
+
+// SysTick position in HCLK cycles: millisecond count x period + counter,
+// read again if the millisecond moved meanwhile.
+static uint64_t systick_cycles(void) {
+  uint32_t ms, cnt;
+  do {
+    ms = ticks_ms;
+    cnt = (uint32_t) SysTick->CNT;
+  } while (ms != ticks_ms);
+  return (uint64_t) ms * ((uint32_t) SysTick->CMP + 1u) + cnt;
+}
+
 bool board_settings_write(void const *data, uint32_t len) {
   static uint32_t page[BOARD_SETTINGS_BYTES / 4];
   if (len > BOARD_SETTINGS_BYTES) return false;
   for (uint32_t i = 0; i < BOARD_SETTINGS_BYTES / 4; i++) page[i] = 0xE339E339u;   // erased value
   if (len) memcpy(page, data, len);
   RCC->CFGR0 = (RCC->CFGR0 & ~RCC_HPRE) | RCC_HPRE_DIV2;
+  // Timed at HCLK / 2: SysTick counts HCLK, so the cycles are at half the clock.
+  uint64_t const t0 = systick_cycles();
   bool ok = FLASH_ROM_ERASE(SETTINGS_ADDR, BOARD_SETTINGS_BYTES) == FLASH_COMPLETE;
   if (ok && len) ok = FLASH_ROM_WRITE(SETTINGS_ADDR, page, BOARD_SETTINGS_BYTES) == FLASH_COMPLETE;
   ok = ok && memcmp((void const *) SETTINGS_ADDR, page, BOARD_SETTINGS_BYTES) == 0;
+  uint64_t const t1 = systick_cycles();
   IWDG->CTLR = 0xAAAA;
   RCC->CFGR0 = (RCC->CFGR0 & ~RCC_HPRE) | RCC_HPRE_DIV1;
+  board_settings_write_us = (uint32_t) ((t1 - t0) / (SystemCoreClock / 2000000u));
   return ok;
 }
 
