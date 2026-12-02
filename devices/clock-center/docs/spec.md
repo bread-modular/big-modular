@@ -1,9 +1,46 @@
-# Clock Center: project spec (S5 / P7)
+# Clock Center: project spec (S6 / P9)
 
 A standalone MIDI clock and transport hub built around an RP2350B. It generates MIDI clock and
 transport itself, or follows a computer over USB or a DIN MIDI controller, and sends the result to
 16 DIN MIDI outputs. Stability comes first.
 
+- **S6 / P9 + JLCPCB export (2026-12-02, current; user: the capacitors away from the pins and the +1V1 run on the
+  back "are easily fixable ... do the JLC stock check and adapt and re-export"):** main board re-worked round the RP2350B,
+  schematic unchanged.
+  - **100n at the pins:** C11 at pin 24, C13 at pin 41, C14 at pin 50 (0.5..1.3 mm pad to pad); C19 / C15 on the feed
+    3.3 / 5.2 mm from pins 59 / 60 behind C20; C18 beside C16 at pin 76. Pins 64 (VREG_VIN), 68 (USB_OTP_VDD) and 69
+    (QSPI_IOVDD) still have none at the pin: on one layer LX, FB, USB and QSPI leave on both sides; they are fed by the
+    +3V3 ring, pin 64 by a 0.9 mm wide link from pin 60 / C20 (~5.7 mm of path).
+  - **+1V1:** a 0.4 mm ring on F under the package + 22.6 mm on B in four straight 0.5 mm links (regulator output to the
+    pin 51 via 8.3 mm, then 4.85 / 4.25 / 5.25 mm under the pin rows to the ring); it was 42.5 mm round the chip. The
+    path to pin 51 is 8 mm (was 10); the paths to pins 10 and 32 are about 24 mm (were 20 / 23) and pass four vias
+    instead of two. So the rail is not electrically shorter: what changed is the ground side, with half the copper cut
+    out of the B plane and nothing under the flash, USB or LCD lines.
+  - **Also:** crystal turned (XIN ~4 mm, was 11), DBG_RX beside DBG_TX, no F pour under the package.
+  - **Checks:** ERC 0; DRC 0 / unconnected 0 / parity 0 (main, panel), USB 4 accepted silk warnings; 698 tracks (32 on
+    B, 132 mm) / 77 vias. Models / data-sheet practice only, nothing measured.
+  - **JLCPCB export** in `jlcpcb/` (its `README.md`): main 130 parts / 32 rows, USB 12 / 9, panel bare; all 36 codes
+    live-checked 2026-12-02, none pre-order, nothing swapped. Not supplier-accepted, not built.
+- **S6 / P8 (2026-12-02, base of P9; user: "review the schematics and update as needed, then do the routing; see if you
+  can do a 2 layer board"):** all three boards are **routed, the main board on 2 layers** (was 4).
+  - **Schematic review S6 (main board; no part added or removed):** the GPIO map is re-assigned by package side so the
+    fan-out is planar on one layer (§5 is the new map; **pin numbers quoted in the older sections below are superseded
+    by §5**); R27 33R 0402 -> **220R 0603** (edge ~20 ns on the long MIDI_TX trace round the 2-layer board, bits are
+    32 us); each 74HCT125 gate drives the port its pin faces (OUT 4k+1 gate 3, 4k+2 gate 4, 4k+3 gate 1, 4k+4 gate 2);
+    J3 pin order GND, SWDIO, SWCLK, DBG_RX, DBG_TX; C20 4.7u 0402 -> 0603 C19666 (Basic). ERC 0 on all three, no
+    ignored checks (`research/erc/*-s6.json`); netlists, no-connects and DNP asserted.
+  - **Routing P8 (manual, by `research/route/route_{main,usb,panel}.py`; the native PCBs own placement and copper):**
+    main DRC 0 / unconnected 0 / parity 0, 686 tracks (35 short ones on B, 152 mm) / 77 vias, B GND pour one piece;
+    USB board DRC 4 (the accepted stock USB-C silk at the edge) / 0 / 0, 67 tracks / 14 vias; panel board DRC 0 / 0 / 0,
+    119 tracks, no vias (`research/drc/*-p8.json`). No via in an SMD pad, no hole under 0.3 mm, courtyards >= 1.0 mm
+    from the edge (USB-C excepted, D17), no SMD pad within 2 mm of a hand-soldered pad.
+  - **2-layer compromises (models / data-sheet practice, nothing measured):** IOVDD pins 24 / 41 / 50 / 64 have no
+    capacitor at the pin; they share the 0.5 mm +3V3 ring under the package and C11 / C13 / C14 / C15 / C18 / C19 are
+    grouped on the +3V3 feed 8-12 mm away. +1V1 runs as ~45 mm of 0.4 mm track on B under the MCU. The +5V ring of the
+    MIDI outputs is fed at one end (about 0.43 ohm end to end). Five short hops on B (U11 enable 5.8 mm, +3V3 to R15
+    7 mm, LCD_BL to J4.10 5 mm, the VBUS_PC links on the USB board).
+  - **Not done:** firmware, enclosure fit re-run for P8 / P9 (header centres and outlines unchanged), any build or
+    measurement.
 - **Status (2026-11-28):** S1 schematics for the main board and the front panel board, both with
   native ERC 0 (every check on, warnings included) and the generated netlist asserted against the
   circuit tables. Every LCSC code was live-checked on 2026-11-28 with no pre-order parts.
@@ -348,22 +385,20 @@ This is the RP2350 minimal design, as on modules/16bit, with the 80-pin package.
 
 ## 5. RP2350B GPIO map
 
-| GPIO | Net | Function |
+| GPIO (pin) | Net | Function |
 |---|---|---|
-| 0 | MIDI_TX_M | the one MIDI stream (PIO lane, or UART0 TX), via R27 to all 16 buffer gates |
-| 1..15 | — | not connected (S2: freed, were the per-port lanes) |
-| 16 | MIDI_OE_N | 74HCT125 enables (low = outputs on) |
-| 17 | MIDI_RX | UART0 RX, DIN MIDI IN |
-| 18 / 19 | LCD_SCK_M / LCD_MOSI_M | SPI0 SCK / TX |
-| 20 / 21 / 22 | LCD_DC_M / LCD_CS_M / LCD_RST_M | LCD control |
-| 23 | LCD_BL_N | PWM3B, Q1 gate (low = backlight on) |
-| 24..29 | BTN_PLAY / STOP / TEMPO_DN / TEMPO_UP / TAP / SOURCE _M | panel buttons (active low) |
-| 30 / 31 / 32 | — | not connected (S5: were the panel LEDs) |
-| 33..35 | SPARE1..3_M | spare panel inputs (1k + 10k) |
-| 36 / 37 | DBG_TX / DBG_RX | UART1 debug console (J3) |
-| 38 | PC_VBUS_DET | PC USB attached |
-| 40 | V5_SENSE | ADC0, +5V / 2 |
-| 39, 41..47 | — | not connected (with 1..15 and 30..32: 26 spare GPIO) |
+| 4 (1) | PC_VBUS_DET | PC USB attached (22k / 33k divider) |
+| 12 (11) | MIDI_TX_M | the one MIDI stream (PIO lane, or UART0 TX), via R27 220R to all 16 buffer gates |
+| 13 (12) | MIDI_OE_N | 74HCT125 enables (low = outputs on) |
+| 20 / 21 (20 / 21) | DBG_TX / DBG_RX | UART1 debug console (J3) |
+| 28 / 29 / 30 (36..38) | SPARE3_M / SPARE2_M / SPARE1_M | spare panel inputs (1k + 10k) |
+| 31..36 (39, 40, 42..45) | BTN_SOURCE / TAP / TEMPO_UP / TEMPO_DN / STOP / PLAY _M | panel buttons (active low) |
+| 37 (46) | LCD_BL_N | PWM10B, Q1 gate (low = backlight on) |
+| 38 / 39 (47 / 48) | LCD_SCK_M / LCD_MOSI_M | SPI0 SCK / TX |
+| 40 / 41 / 42 (49 / 52 / 53) | LCD_DC_M / LCD_CS_M / LCD_RST_M | LCD control (plain outputs) |
+| 45 (56) | MIDI_RX | UART0 RX, DIN MIDI IN |
+| 46 (57) | V5_SENSE | ADC6, +5V / 2 |
+| every other GPIO | — | not connected (26 spare GPIO) |
 | USB_DP / USB_DM | USB_DP / USB_DM | USB-MIDI device |
 
 ## 6. Front panel board (`hardware/clock-center-panel.kicad_sch`) and ribbons

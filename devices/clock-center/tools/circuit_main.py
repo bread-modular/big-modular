@@ -1,4 +1,4 @@
-"""Clock Center main board S5: circuit table, drawing and sourcing (imported by tools/build_schematic.py).
+"""Clock Center main board S6: circuit table, drawing and sourcing (imported by tools/build_schematic.py).
 
 Circuit intent, values and the reasons behind them: docs/spec.md. In short:
 
@@ -13,9 +13,9 @@ Circuit intent, values and the reasons behind them: docs/spec.md. In short:
   regulator with L1 3.3u, 12 MHz crystal, W25Q128JVSIQ QSPI flash, RUN (reset) and BOOTSEL buttons,
   SWD + debug UART header J3.
 - MIDI OUT 1..16 (S2, user 2026-11-29: no per-port control needed, "the RP2350 does the clocking once"): one
-  stream on GPIO0 (one PIO state machine, or UART0 TX on the same pin) -> R27 33R -> MIDI_TX, which feeds all 16
+  stream on GPIO12 (S6; one PIO state machine, or UART0 TX on the same pin) -> R27 220R -> MIDI_TX, which feeds all 16
   gate inputs of 4 x 74HCT125 at 5 V (4 ports per chip): a hardware fan-out, every port its own buffered driver.
-  All OE pins on MIDI_OE_N (GPIO16, 4.7k pull-up): every output is high-Z (= idle line, no current) from power-up
+  All OE pins on MIDI_OE_N (GPIO13, 4.7k pull-up): every output is high-Z (= idle line, no current) from power-up
   until the firmware drives the line idle-high and enables them, and again on any reset.
 - S3 (user 2026-11-29: "for DIN sockets we don't need PCB", wires soldered to the socket lugs, a 6-pin (2x3) IDC per
   socket): the 17 HOOYA DIN-512H panel-mount sockets are wired, no wall / IN boards. Each socket has its own 6-way
@@ -24,7 +24,7 @@ Circuit intent, values and the reasons behind them: docs/spec.md. In short:
   header pin 3 (DIN 5); pins 2 / 4 = GND (DIN 2 shield and the shell tab), pins 5 / 6 not connected. Every harness
   is the same (wire 1 DIN 4, 2 DIN 2, 3 DIN 5, 4 shell tab, 5 / 6 cut back), so any socket fits any header.
 - MIDI IN: J10 2x3 (pin 1 = DIN 4, pin 3 = DIN 5; pins 2 / 4 / 5 / 6 not connected, so DIN 2 and the shell stay open
-  as the MIDI spec asks) -> 220R -> H11L1 LED, 1N4148W reverse clamp; open-collector output with 1k to +3V3 -> GPIO17
+  as the MIDI spec asks) -> 220R -> H11L1 LED, 1N4148W reverse clamp; open-collector output with 1k to +3V3 -> GPIO45
   (UART0 RX).
 - Panel: J4 2x5 IDC (LCD: SPI0 with 33R source terminations, backlight switched by Q1 AO3401A with R28 1k pull-down,
   C45 10u LCD supply bulk) and J5 2x8 IDC (6 buttons: 1k series, 10k pull-up, 10n; 3 spares: 1k + 10k).
@@ -35,7 +35,18 @@ Circuit intent, values and the reasons behind them: docs/spec.md. In short:
   K2-1808SN C92589 -> XUNPU TS-1088-AR02016 C720477 Basic), and MPN / Manufacturer / Alt fields on every hand-fitted
   connector (docs/buy-list.md). Nets unchanged.
 - S5 (user 2026-11-29: "NO LEDs needed. Panel is enough"): the three panel LEDs and their 470R (R48..R50) are gone;
-  GPIO30..32 and J5 pins 9..11 are not connected (no-connect flags on both ends of the ribbon). Nothing else changed.
+  J5 pins 9..11 are not connected (no-connect flags on both ends of the ribbon). Nothing else changed.
+- S6 (user 2026-12-02: "review the schematics and update as needed, then do the routing; see if you can do a 2 layer
+  board"): review for the 2-layer board. No part added or removed. (1) The GPIO map is re-assigned so every signal
+  leaves the QFN-80 on the side that faces its connector and the fan-out needs no crossing on F (panel on the right
+  side GPIO28..42, V5_SENSE on ADC6 (GPIO46), MIDI_RX on GPIO45 = UART0 RX, MIDI stream on GPIO12 = PIO lane or UART0 TX,
+  MIDI_OE_N GPIO13, PC_VBUS_DET GPIO4, debug UART1 on GPIO20 / 21). (2) R27 33R 0402 ->
+  220R 0603 (the BOM row of the loop resistors): a ~20 ns edge on the long MIDI_TX trace round the 2-layer board
+  instead of a ~2 ns one (bits are 32 us). (3) Each 74HCT125 gate drives the port that its pin faces (OUT 4k+1 gate 3,
+  4k+2 gate 4, 4k+3 gate 1, 4k+4 gate 2). (4) J3 pin order GND, SWDIO, SWCLK, DBG_RX, DBG_TX (the order the lines
+  arrive in). (5) C20 (VREG_VIN) 4.7u 0402 -> 0603 C19666 (Basic): it bridges the VREG_AVDD track from the +3V3 feed
+  at pins 59 / 60 to VREG_PGND, the only spot on one layer that keeps the regulator input loop short. Docs:
+  docs/spec.md sections 4.3, 4.4, 5.
 """
 
 RAIL_SYMBOL = {'GND': 'GND', '+1V1': '+1V1', '+3V3': '+3V3', '+5V': '+5V'}
@@ -61,19 +72,27 @@ GPIO_PIN = {0: '77', 1: '78', 2: '79', 3: '80', 4: '1', 5: '2', 6: '3', 7: '4', 
             47: '58'}
 
 # GPIO map (docs/spec.md section 5). None = not connected (no-connect flag).
-GPIO = {0: 'MIDI_TX_M',                                         # S2: the one MIDI stream (PIO lane / UART0 TX)
-        **{n: None for n in range(1, 16)},                      # S2: freed (were the 16 per-port lanes)
-        16: 'MIDI_OE_N', 17: 'MIDI_RX',                          # 74HCT125 enables, UART0 RX
-        18: 'LCD_SCK_M', 19: 'LCD_MOSI_M', 20: 'LCD_DC_M', 21: 'LCD_CS_M', 22: 'LCD_RST_M',  # SPI0
-        23: 'LCD_BL_N',                                          # PWM3B, low = backlight on
-        24: 'BTN_PLAY_M', 25: 'BTN_STOP_M', 26: 'BTN_TEMPO_DN_M', 27: 'BTN_TEMPO_UP_M',
-        28: 'BTN_TAP_M', 29: 'BTN_SOURCE_M',
-        30: None, 31: None, 32: None,                           # S5: were the three panel LEDs (removed)
-        33: 'SPARE1_M', 34: 'SPARE2_M', 35: 'SPARE3_M',
-        36: 'DBG_TX', 37: 'DBG_RX',                             # UART1 debug console
-        38: 'PC_VBUS_DET', 39: None,
-        40: 'V5_SENSE',                                         # ADC0
-        41: None, 42: None, 43: None, 44: None, 45: None, 46: None, 47: None}
+# S6: re-assigned for the 2-layer board, by package side (pin numbers in brackets), so the fan-out is planar on F:
+#   left side (1, 11, 12, 20) + pin 21   PC_VBUS_DET (north, then east to J7), the MIDI stream and its enable (north to
+#                                        the buffers), debug UART1 (north-west to J3)
+#   right side, upper (52..57)           V5_SENSE, MIDI_RX (north-east to the regulator / opto), LCD RST, CS
+#   right side, lower + corner (36..49)  LCD DC, SPI0, backlight (all LCD lines north of J5 to J4, in the order of
+#                                        the J4 pins), the six buttons and the three spares (south of J5, in the
+#                                        order of the J5 pins)
+GPIO = {**{n: None for n in range(0, 48)},
+        4: 'PC_VBUS_DET',                                       # PC USB attached (22k / 33k divider)
+        12: 'MIDI_TX_M',                                        # the one MIDI stream: PIO lane, or UART0 TX
+        13: 'MIDI_OE_N',                                        # 74HCT125 enables (low = outputs on)
+        20: 'DBG_TX', 21: 'DBG_RX',                             # UART1 debug console
+        28: 'SPARE3_M', 29: 'SPARE2_M', 30: 'SPARE1_M',
+        31: 'BTN_SOURCE_M', 32: 'BTN_TAP_M', 33: 'BTN_TEMPO_UP_M', 34: 'BTN_TEMPO_DN_M',
+        35: 'BTN_STOP_M', 36: 'BTN_PLAY_M',
+        37: 'LCD_BL_N',                                          # PWM10B, low = backlight on
+        38: 'LCD_SCK_M', 39: 'LCD_MOSI_M',                      # SPI0 SCK / TX
+        40: 'LCD_DC_M', 41: 'LCD_CS_M', 42: 'LCD_RST_M',        # plain outputs
+        45: 'MIDI_RX',                                          # UART0 RX
+        46: 'V5_SENSE'}                                         # ADC6
+assert sorted(GPIO) == list(range(48))
 
 MCU_POWER = {'5': '+3V3', '15': '+3V3', '24': '+3V3', '29': '+3V3', '41': '+3V3', '50': '+3V3',
              '60': '+3V3', '76': '+3V3',                          # IOVDD x 8
@@ -88,6 +107,10 @@ MCU_POWER = {'5': '+3V3', '15': '+3V3', '24': '+3V3', '29': '+3V3', '41': '+3V3'
 
 # 74HCT125 gate unit -> (OE, A, Y) pins
 GATE = {1: ('1', '2', '3'), 2: ('4', '5', '6'), 3: ('10', '9', '8'), 4: ('13', '12', '11')}
+# S6: gate of port n. Each chip sits between its second and third port (seen from inside the box the port numbers
+# rise to the left); pins 1..7 face the higher two ports and pins 8..14 the lower two, the pin nearer the wall
+# drives the nearer port: OUT 4k+1 gate 3, 4k+2 gate 4, 4k+3 gate 1, 4k+4 gate 2.
+GATE_OF = {0: 3, 1: 4, 2: 1, 3: 2}
 
 # Panel inputs on J5: (header net, MCU net) in GPIO order; spares last
 BUTTONS = ['PLAY', 'STOP', 'TEMPO_DN', 'TEMPO_UP', 'TAP', 'SOURCE']
@@ -129,7 +152,7 @@ def circuit():
     c.append(two('D2', 'LED', 'RED', 'LED0603', (215.9, 77.47), 'GND', '_PWR_LED', rot=90,
                  Note='Power LED (+3V3 present), on the main board'))
     c.append(two('R4', 'R', '10k', 'R0603', (233.68, 66.04), '+5V', 'V5_SENSE', rot=0,
-                 Note='+5V monitor: 10k / 10k -> 2.5 V at ADC0 (GPIO40); the LCD warns below 4.5 V'))
+                 Note='+5V monitor: 10k / 10k -> 2.5 V at ADC6 (GPIO46); the LCD warns below 4.5 V'))
     c.append(two('R5', 'R', '10k', 'R0603', (233.68, 80.01), 'V5_SENSE', 'GND', rot=0, Note='+5V monitor divider'))
     c.append(two('C6', 'C', '100n', 'C0603', (243.84, 80.01), 'V5_SENSE', 'GND', rot=0, Voltage='50V',
                  Note='ADC input filter'))
@@ -144,7 +167,7 @@ def circuit():
     c.append(two('R10', 'R', '27', 'R0603', (134.62, 167.64), 'USB_C_DM', 'USB_DM',
                  Note='RP2350 USB series (27R). S4: 0603 Preferred Extended part'))
     c.append(two('R11', 'R', '22k', 'R0603', (124.46, 205.74), 'VBUS_PC', 'PC_VBUS_DET', rot=0,
-                 Note='PC VBUS sense: 5 V -> 3.0 V at GPIO38 (USB attach detect)'))
+                 Note='PC VBUS sense: 5 V -> 3.0 V at GPIO4 (USB attach detect)'))
     c.append(two('R12', 'R', '33k', 'R0603', (124.46, 218.44), 'PC_VBUS_DET', 'GND', rot=0, Note='PC VBUS sense'))
 
     # ---------------------------------------------------------------- RP2350B core
@@ -161,8 +184,9 @@ def circuit():
             ['QSPI_IOVDD decoupling', 'USB_OTP_VDD decoupling', 'ADC_AVDD decoupling',
              'VREG_VIN (core regulator input)', '+3V3 bulk at the MCU']
     for i, ((ref, val), note) in enumerate(zip(dec, notes)):
-        fp = {'100n': 'C0402', '4.7u': 'C0402S', '10u': 'C0805'}[val]
-        volt = {'100n': '16V', '4.7u': '10V', '10u': '25V'}[val]
+        # S6: C20 (regulator input) is a 0603 that straddles the VREG_AVDD track between the +3V3 feed and VREG_PGND
+        fp = {'C20': 'C0603'}.get(ref, {'100n': 'C0402', '4.7u': 'C0402S', '10u': 'C0805'}[val])
+        volt = {'100n': '16V', '4.7u': '16V' if ref == 'C20' else '10V', '10u': '25V'}[val]
         c.append(two(ref, 'C', val, fp, (266.7 + 10.16 * i, 96.52), '+3V3', 'GND', rot=0, Voltage=volt, Note=note))
     c.append(two('R13', 'R', '33', 'R0402', (269.24, 121.92), '+3V3', 'VREG_AVDD',
                  Note='VREG_AVDD filter (RP2350 minimal design)'))
@@ -204,17 +228,19 @@ def circuit():
     c.append(two('C30', 'C', '100n', 'C0402', (243.84, 151.13), 'RUN', 'GND', rot=0, Voltage='16V',
                  Note='RUN filter (1 ms with R15); the RP2350 POR / BOR still own the reset'))
     c.append(part('J3', 'Conn_01x05', 'DEBUG', 'H1x5', (226.06, 248.92), 0,
-                  {'1': 'GND', '2': 'SWCLK', '3': 'SWDIO', '4': 'DBG_TX', '5': 'DBG_RX'},
+                  {'1': 'GND', '2': 'SWDIO', '3': 'SWCLK', '4': 'DBG_RX', '5': 'DBG_TX'},
                   MPN='PRPC005SAAN-RC', Manufacturer='Sullins', Alt='LCSC C32713271 (any 1x5 2.54 mm pin header)',
-                  Note='SWD + UART1 debug console (Raspberry Pi Debug Probe). Hand-soldered, optional'))
+                  Note='SWD + UART1 debug console (Raspberry Pi Debug Probe, flying leads). S6 pin order: GND, SWDIO, '
+                       'SWCLK, DBG_RX (GPIO21, into the MCU), DBG_TX (GPIO20, out of the MCU). Hand-soldered, optional'))
 
     # ---------------------------------------------------------------- MIDI OUT 1..16 (S2: one stream, fan-out)
-    c.append(two('R27', 'R', '33', 'R0402', (406.4, 50.8), 'MIDI_TX_M', 'MIDI_TX',
-                 Note='The one MIDI stream (GPIO0: PIO lane or UART0 TX) into all 16 buffer inputs: source '
-                      'termination for the trace that visits the four 74HCT125'))
+    c.append(two('R27', 'R', '220', 'R0603', (406.4, 50.8), 'MIDI_TX_M', 'MIDI_TX',
+                 Note='The one MIDI stream (GPIO12: PIO lane or UART0 TX) into all 16 buffer inputs. S6: 220R (was '
+                      '33R 0402) with the ~90 pF of the 16 inputs and the trace gives a ~20 ns edge: no ringing on '
+                      'the long 2-layer trace that visits the four 74HCT125, far inside their input-slope limit'))
     for n in range(1, 17):
         x, y = OUT_X[(n - 1) // 8], OUT_Y0 + OUT_PITCH * ((n - 1) % 8)
-        u, g = f'U{11 + (n - 1) // 4}', (n - 1) % 4 + 1
+        u, g = f'U{11 + (n - 1) // 4}', GATE_OF[(n - 1) % 4]
         oe, a, yo = GATE[g]
         c.append(part(u, '74AHCT125', '74HCT125', 'SOIC14', (x, y), 0,
                       {oe: 'MIDI_OE_N', a: 'MIDI_TX', yo: f'MIDI_OUT{n}'}, unit=g,
@@ -279,7 +305,7 @@ def circuit():
                   {'1': 'LCD_BL_N', '2': '+3V3', '3': 'LCD_BL'},
                   Note='LCD backlight high-side switch (works with modules that switch BL themselves or not)'))
     c.append(two('R26', 'R', '4.7k', 'R0603', (134.62, 386.08), '+3V3', 'LCD_BL_N', rot=0,
-                 Note='Backlight off until the firmware drives GPIO23 low (PWM dims it)'))
+                 Note='Backlight off until the firmware drives GPIO37 low (PWM dims it)'))
     # S3.1 (user's LCD: 1.54" 240 x 240 ST7789 module, BL pin): many of these modules pull BL up and switch the LEDs
     # with their own transistor, so a floating BL would keep the backlight on; R28 pulls it low while Q1 is off
     c.append(two('R28', 'R', '1k', 'R0603', (187.96, 398.78), 'LCD_BL', 'GND', rot=0,
@@ -336,7 +362,7 @@ def drawing():
     # MIDI OUT cells (S3): gate -> 220R -> J pin 3 (DIN 5); +5V -> 220R -> J pin 1 (DIN 4)
     for n in range(1, 17):
         x, y = OUT_X[(n - 1) // 8], OUT_Y0 + OUT_PITCH * ((n - 1) % 8)
-        u, yo = f'U{11 + (n - 1) // 4}', GATE[(n - 1) % 4 + 1][2]
+        u, yo = f'U{11 + (n - 1) // 4}', GATE[GATE_OF[(n - 1) % 4]][2]
         src, snk, j = f'R{99 + 2 * n}', f'R{100 + 2 * n}', f'J{10 + n}'
         W += [[f'{u}.{yo}', f'{snk}.1'], [f'{snk}.2', f'{j}.3'],
               [f'{src}.2', (x + 40.64, y - 7.62), (x + 40.64, y - 2.54), f'{j}.1']]
@@ -377,6 +403,7 @@ SOURCING = {
     ('C', '100n', 'C0402'): dict(LCSC='C1525', MPN='CL05B104KO5NNNC', Manufacturer='Samsung'),
     ('C', '4.7u', 'C0402'): dict(LCSC='C23733', MPN='CL05A475MP5NRNC', Manufacturer='Samsung'),
     ('C', '4.7u', 'C0402S'): dict(LCSC='C23733', MPN='CL05A475MP5NRNC', Manufacturer='Samsung'),
+    ('C', '4.7u', 'C0603'): dict(LCSC='C19666', MPN='CL10A475KO8NNNC', Manufacturer='Samsung'),      # S6: C20, Basic
     ('C', '15p', 'C0402'): dict(LCSC='C1548', MPN='0402CG150J500NT', Manufacturer='FH (Guangdong Fenghua)'),
     ('C', '100n', 'C0603'): dict(LCSC='C14663', MPN='CC0603KRX7R9BB104', Manufacturer='YAGEO'),
     ('C', '10n', 'C0603'): dict(LCSC='C57112', MPN='0603B103K500NT', Manufacturer='FH (Guangdong Fenghua)'),
@@ -398,7 +425,7 @@ SOURCING = {
 }
 
 TEXTS = [
-    ((20.32, 20.32), 'BIG MODULAR CLOCK CENTER - main board, S5 (USB on its own board, 17 wired DIN-512H panel sockets on 2x3 IDC harnesses). '
+    ((20.32, 20.32), 'BIG MODULAR CLOCK CENTER - main board, S6 (USB on its own board, 17 wired DIN-512H panel sockets on 2x3 IDC harnesses). '
                      'RP2350B MIDI clock / transport hub: 16 x DIN MIDI OUT, DIN MIDI IN, USB-MIDI to the PC, USB-C power. '
                      'Spec: docs/spec.md', 2.5),
     ((20.32, 33.02), 'Stability first: core 1 runs only the clock engine (from SRAM, hardware timer); one stream, copied to '
@@ -407,21 +434,21 @@ TEXTS = [
     ((20.32, 40.64), 'DNP (S3.1) = hand-soldered with the user\'s own parts, not assembled by JLCPCB: J3 debug, J4 / J5 panel '
                      'IDC, J6 / J7 Preci-Dip, J10..J26 2x3 socket headers.', 1.27),
     ((20.32, 45.72), 'POWER IN from the USB board (J6): its USB-C (power only) -> PTC -> TVS -> +5V -> U1 AMS1117-3.3 -> +3V3', 1.4),
-    ((20.32, 144.78), 'PC USB from the USB board (J7, USBLC6 there): USB-MIDI (class compliant) + UF2 updates. VBUS sensed (GPIO38).', 1.4),
-    ((20.32, 271.78), 'MIDI IN (DIN-512H on the rear wall, J10 6-way harness): H11L1 opto -> GPIO17 UART0 RX. Its clock '
+    ((20.32, 144.78), 'PC USB from the USB board (J7, USBLC6 there): USB-MIDI (class compliant) + UF2 updates. VBUS sensed (GPIO4).', 1.4),
+    ((20.32, 271.78), 'MIDI IN (DIN-512H on the rear wall, J10 6-way harness): H11L1 opto -> GPIO45 UART0 RX. Its clock '
                       'and transport can drive the box.', 1.4),
     ((20.32, 368.3), 'FRONT PANEL over two IDC ribbons. J4 = LCD (SPI0, 33R terminations, Q1 backlight switch + R28 pull-down). '
                      'J5 = 6 buttons, 3 spares.', 1.4),
     ((132.08, 431.8), 'Buttons / spares: header -> 1k -> GPIO with 10k pull-up and 10n (buttons). '
-                      'GPIO24..29 PLAY STOP TEMPO- TEMPO+ TAP SOURCE, GPIO33..35 SPARE1..3', 1.1),
-    ((132.08, 520.7), 'S5: no panel LEDs (the LCD shows the state): GPIO30..32 and J5 pins 9..11 not connected', 1.1),
+                      'GPIO36..31 PLAY STOP TEMPO- TEMPO+ TAP SOURCE, GPIO30..28 SPARE1..3', 1.1),
+    ((132.08, 520.7), 'S5: no panel LEDs (the LCD shows the state): J5 pins 9..11 not connected', 1.1),
     ((190.5, 132.08), 'RP2350B minimal design (as modules/16bit):\n12 MHz crystal, internal core regulator (L1),\n'
                       'W25Q128JVSIQ QSPI flash, RESET + BOOTSEL,\nSWD / UART1 debug header J3', 1.1),
-    ((403.86, 33.02), 'MIDI OUT 1..16 (S3): one stream on GPIO0 (PIO lane or UART0 TX) -> R27 -> all 16 gates of 4 x '
+    ((403.86, 33.02), 'MIDI OUT 1..16 (S3): one stream on GPIO12 (PIO lane or UART0 TX) -> R27 220R -> all 16 gates of 4 x '
                       '74HCT125 (5 V, 4 ports per chip) -> 220R pair -> J11..J26 2x3 IDC -> 6-way harness -> DIN-512H', 1.4),
     ((403.86, 38.1), 'Harness (all 17 the same): wire 1 DIN 4, wire 2 DIN 2, wire 3 DIN 5, wire 4 shell tab, wires 5 / 6 '
                      'cut back. U11 rear OUT 1-4, U12 left 5-8, U13 front 9-12, U14 right 13-16.', 1.1),
-    ((403.86, 345.44), 'MIDI_OE_N (GPIO16, R18 pull-up): outputs high-Z (= idle, no loop current) from power-up and on '
+    ((403.86, 345.44), 'MIDI_OE_N (GPIO13, R18 pull-up): outputs high-Z (= idle, no loop current) from power-up and on '
                        'every reset until the firmware enables them.', 1.1),
 ]
 

@@ -1,0 +1,61 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.8",
+  "board": "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center.kicad_pcb",
+  "schematic": "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center.kicad_sch",
+  "source_sha256": {
+    "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center.kicad_pcb": "caa4135194696f38ca76c1f81a1fcd2eab6e14e5e0c031638e70cbc7c0ccd0f5",
+    "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center.kicad_sch": "d852bf341e284b38aa07d91d36868c10c7df0d43e9ace9b3bec2cbe3960b5610"
+  },
+  "layers": [
+    "F.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 2,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "top",
+  "include_through_hole": false,
+  "component_count": 130,
+  "bom_row_count": 32,
+  "excluded": {
+    "J3": "Do not populate",
+    "J4": "Do not populate",
+    "J5": "Do not populate",
+    "J6": "Do not populate",
+    "J7": "Do not populate",
+    "J10": "Do not populate",
+    "J11": "Do not populate",
+    "J12": "Do not populate",
+    "J13": "Do not populate",
+    "J14": "Do not populate",
+    "J15": "Do not populate",
+    "J16": "Do not populate",
+    "J17": "Do not populate",
+    "J18": "Do not populate",
+    "J19": "Do not populate",
+    "J20": "Do not populate",
+    "J21": "Do not populate",
+    "J22": "Do not populate",
+    "J23": "Do not populate",
+    "J24": "Do not populate",
+    "J25": "Do not populate",
+    "J26": "Do not populate"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "clock-center-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

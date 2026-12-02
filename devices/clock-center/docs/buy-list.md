@@ -11,7 +11,7 @@ an LCSC part is only usable if its free stock (`canPresaleNumber`) covers the or
 
 | Board | Order | Notes |
 |---|---|---|
-| Main board (4 layers) | PCB + PCBA, SMD only, bottom side none (all on F) | 130 placements, 29 LCSC codes (S5: the three 470R LED resistors and their C23179 row are gone); Extended types (S4): RP2350B, ABM8-272-T3, FTC201610S3R3MBCA, H11L1SM, 74HCT125D (5, was 7: R9 / R10 27R moved to C25190 Preferred Extended, SW1 / SW2 to TS-1088 C720477 Basic) |
+| Main board (2 layers since P8) | PCB + PCBA, SMD only, bottom side none (all on F) | 130 placements, 30 LCSC codes in 32 BOM rows (export 2026-12-02, `jlcpcb/main/`; S5: the three 470R LED resistors and their C23179 row are gone); Extended types (S4): RP2350B, ABM8-272-T3, FTC201610S3R3MBCA, H11L1SM, 74HCT125D (5, was 7: R9 / R10 27R moved to C25190 Preferred Extended, SW1 / SW2 to TS-1088 C720477 Basic) |
 | USB board (2 layers) | PCB + PCBA, 12 SMD on F (8 LCSC codes) | Extended: TYPE-C-31-M-12, nSMD075, SMAJ5.0A, USBLC6-2SC6 |
 | Panel board (2 layers) | **bare PCB**, nothing assembled | every part below is hand-fitted |
 

@@ -12,7 +12,7 @@ each has its own 6-way ribbon harness to a 2x3 IDC header on the main board. Sta
 | **USB-C PC** (USB board J2) | USB-MIDI (class compliant) and UF2 firmware updates. USBLC6 ESD on the USB board, main J7, 27R at the MCU. VBUS is sensed only and never powers the box |
 | **USB board link** (main J6 / J7) | Two Preci-Dip 1x5 machined sockets for the USB board's pin headers; two M3 x 8 standoffs (H7 / H8) hold it, so a worn USB-C is a two-screw swap |
 | **MIDI IN** (HOOYA DIN-512H on the rear wall; main J10 2x3 IDC) | DIN 4 / 5 on its 6-way harness to the H11L1 opto on the main board, then UART0 RX. DIN 2 and the shell stay open. The controller's clock and transport can drive the box |
-| **MIDI OUT 1..16** (16 x HOOYA DIN-512H; main J11..J26 2x3 IDC) | One stream on GPIO0 (one PIO lane) through R27 into all 16 gates of 4 x 74HCT125 at 5 V (one chip per wall), then a 220R pair per port on the main board (MIDI 1.0 current loop) and the port's own harness. All outputs are high-Z (idle) until the firmware enables them |
+| **MIDI OUT 1..16** (16 x HOOYA DIN-512H; main J11..J26 2x3 IDC) | One stream on GPIO12 (S6; one PIO lane) through R27 220R into all 16 gates of 4 x 74HCT125 at 5 V (one chip per wall), then a 220R pair per port on the main board (MIDI 1.0 current loop) and the port's own harness. All outputs are high-Z (idle) until the firmware enables them |
 | **LCD** (J4, 2x5 IDC) | To the panel board and its 1.54" 240 x 240 ST7789 module: SPI0 with 33R terminations, a backlight high-side switch with a 1k pull-down, 10u supply bulk |
 | **PANEL** (J5, 2x8 IDC) | To the panel board: PLAY, STOP, TEMPO−, TEMPO+, TAP, SOURCE buttons, three spares (S5: no LEDs, pins 9..11 not connected) |
 | **DEBUG** (J3, 1x5) | SWD and a UART1 console. Optional |
@@ -39,7 +39,10 @@ each has its own 6-way ribbon harness to a 2x3 IDC header on the main board. Sta
   Fit check PASS. Not test-printed.
 - **LCD UI:** `docs/ui/` (source chip with the clock icon + INTERNAL, big tempo, a full-width green / amber / dark
   transport bar). Product renders with the UI on the screen: `docs/renders/product-*.jpg`.
-- **Not done yet:** routing, JLCPCB export and firmware. Nothing is built. Open items: `docs/spec.md` section 9.
+- **Boards (2026-12-02):** all three routed by hand, the main board on 2 layers (P9: 100n capacitors at the RP2350B
+  pins, +1V1 ring under the chip). JLCPCB export in `jlcpcb/` (main and USB board with assembly, panel bare; every
+  part in stock on 2026-12-02, none pre-order). Not supplier-accepted.
+- **Not done yet:** firmware. Nothing is built. Open items: `docs/spec.md` section 9.
 
 | Path | Contents |
 |---|---|
@@ -52,7 +55,8 @@ each has its own 6-way ribbon harness to a 2x3 IDC header on the main board. Sta
 | `docs/ui/` | LCD UI states (240 x 240 RGB565 mock-ups, 3x, P7 monochrome) and `ui-states.png` |
 | `docs/clock-center{,-panel,-usb}-schematic.pdf` | Schematic PDFs |
 | `docs/schematic-symbols.json` | Provenance of the pinned symbols |
-| `hardware/clock-center{,-panel,-usb}.kicad_pcb`, `hardware/_kicad_models/` | P7 boards (generated, unrouted) and their vendored 3D models |
+| `hardware/clock-center{,-panel,-usb}.kicad_pcb`, `hardware/_kicad_models/` | Main board P9, USB / panel boards P8 (S6; **routed by hand, main board 2 layers**, see `AGENTS.md`) and their vendored 3D models |
+| `jlcpcb/` | JLCPCB upload sets (`main/`, `usb/`, `panel/`) + `README.md` (upload map, stock check, checks) |
 | `docs/geometry.json` | Placement / enclosure / harness / LCD / label contract (P7) |
 | `docs/renders/` | Product renders (`product-*.jpg`, Cycles), technical enclosure views, P7 board plots |
 | `enclosure/concept/` | Enclosure CAD (FreeCAD + STEP: base, lid and their label parts) |

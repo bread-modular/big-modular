@@ -168,7 +168,55 @@ Paths here are relative to `devices/clock-center/`.
   HOOYA DIN-504B-M5; Legion DIN-504 and SDS-50J kept). S2: `DIN-5_180deg_HOOYA_DIN-512H_PanelMount` drawn from the
   HOOYA drawing rev A2 (origin = socket axis, plated slots 2.4 x 0.9, tab 5.1 x 1.6, pegs NPTH 1.5). None checked
   against a physical socket. S3: `IDC-Header_2x03_P2.54mm_Vertical` (stock) added; no board uses a DIN footprint now.
-- **Not started:** routing, JLCPCB export, firmware.
+- **S6 + P9 + first JLCPCB export (2026-12-02, current state; user: the IOVDD caps away from the pins and the +1V1 run
+  on the back "are easily fixable ... Once you fix them, do the JLC stock check and adapt and re-export"):**
+  - **Main board P9** (schematic unchanged, S6; `research/route/route_main.py`, base unchanged): C11 at pin 24, C13 at pin 41,
+    C14 at pin 50 (pad gap 0.46 / 0.6 / 1.27 mm), C19 + C15 on the feed 3.3 / 5.2 mm from pins 59 / 60, C18 beside C16 at
+    pin 76; pin 64 gets a 0.9 mm wide link to pin 60 / C20 (~5.7 mm of path). **Pins 64, 68, 69 still have no capacitor at
+    the pin** (LX / FB / USB / QSPI on both sides; fed by the +3V3 ring). **+1V1 = a 0.4 mm ring on F under the package**
+    (half-side 2.35 mm, between the +3V3 ring and the exposed pad) + 22.6 mm on B in four straight 0.5 mm links (regulator
+    via at C22 -> pin 51 via 8.3 mm, then 4.85 / 4.25 / 5.25 mm to three vias on the ring; P8: 42.5 mm round the chip).
+    Bottom-left re-laid: crystal turned 180 deg (XIN ~4 mm, was 11), C28 / C29 at the crystal pads, DBG_RX beside DBG_TX;
+    RST / CS lanes 0.15 mm up, the four right-side key lanes turn 0.45 mm later; F pour kept out from under the package
+    (rule area). DRC 0 / unconnected 0 / parity 0 (fresh refill and saved fills, also with the five template-ignored DRC
+    checks switched on), ERC 0, 698 tracks (32 on B, 132 mm) / 77 vias, `audit.py` clean (`research/drc/*-p9*.json`,
+    `research/erc/*-p9.json`). USB / panel boards: copper unchanged (P8), title blocks corrected. Plot
+    `docs/renders/main-board-p9.png`.
+  - **Live stock check** (`research/jlc-p9/free_stock.py`, 2026-12-02 09:41..09:43 UTC, 5 boards): all 36 codes (main 30,
+    USB 8, two shared) have free stock above the need, `minPurchaseNum` 1, Economic flag, catalog MPN = BOM MPN: no
+    pre-order part, **nothing swapped**. Lowest free: H11L1SM C899473 1,681.
+  - **JLCPCB export `jlcpcb/`** (shared `export.py`; read `jlcpcb/README.md`): `main/` 130 parts / 32 rows top + Gerbers
+    (2 layers, 158 x 121.5 mm, smallest hole 0.3 mm), `usb/` 12 parts / 9 rows top, `panel/` bare PCB; manifests declared
+    as `source_manifest` in `tools/kicad-project*.json`. `research/jlc-p9/verify_export.py`: BOM = CPL = assembled SMD
+    footprints, CPL = board, drills = board, paste per pad, manifest hashes equal. **The shared `check` still stops on
+    the two missing stock 3D models (O8)**, so native kicad-cli ERC / DRC + that script stand in. Economic vs Standard
+    PCBA not checked; no JLCPCB preview; not supplier-accepted; not built.
+- **S6 + P8 (2026-12-02, base of P9 above; user: "review the schematics and update as needed. Then do the routing. See if
+  you can do a 2 layer board"):**
+  - **Schematic S6** (main; panel note only; USB stays S4): GPIO map by package side (GPIO4 PC_VBUS_DET, 12 MIDI stream,
+    13 MIDI_OE_N, 20 / 21 debug, 28..30 SPARE3..1, 31..36 SOURCE TAP T+ T- STOP PLAY, 37 LCD_BL_N, 38 SCK, 39 MOSI, 40 DC,
+    41 CS, 42 RST, 45 MIDI_RX, 46 V5_SENSE = ADC6; `docs/spec.md` §5), R27 220R 0603, gate per port by pin side
+    (`GATE_OF`), J3 order GND SWDIO SWCLK DBG_RX DBG_TX, C20 0603 C19666. Same 160 parts / 115 nets. ERC 0 all three
+    (`research/erc/*-s6.json`). C19666 taken from the catalog 2026-12-02, its free stock / pre-order status not recorded; no code re-checked
+    since S4: check all at the export.
+  - **P8 geometry:** main board **2 layers**; left-column and front-row 2x3 headers turned 180 deg (same centres /
+    shrouds), so the signal pins 1 / 3 / 5 are the inner row on all four walls.
+  - **All three boards routed by hand** (`research/route/route_main.py`, `route_usb.py`, `route_panel.py` on `rlib.py`;
+    every position / track / via written out there; bases `research/route/base-*.kicad_pcb`, `rebase.sh` after a
+    schematic or geometry change; notes in `research/route/STATE.md`). **The native PCBs own placement and copper now:
+    `tools/build_layout.py` only makes the unrouted bases.**
+    Main: DRC 0 / unconnected 0 / parity 0, 686 tracks (35 on B, 152 mm) / 77 vias, B GND pour one piece, F pour 29
+    tied pieces. USB: DRC 4 (accepted stock USB-C silk) / 0 / 0, 67 tracks / 14 vias. Panel: DRC 0 / 0 / 0, 119 tracks,
+    no vias (LCD + +3V3 on F, keys / spares on B). Reports `research/drc/*-p8.json`; `research/route/audit.py`: no via
+    in an SMD pad, smallest hole 0.3 mm, courtyards >= 1.0 mm from the edge (USB-C excepted), no SMD pad within 2 mm of a
+    hand-soldered pad.
+  - **2-layer compromises, not measured (P8; the first two are reworked in P9 above):** no capacitor right at IOVDD
+    pins 24 / 41 / 50 / 64 (six 100n grouped on the feed leg at X 83.9), +1V1 as ~45 mm of track on B under the MCU.
+    Still true: the +5V MIDI ring fed at one end, short B hops (U11 enable, +3V3 to R15, LCD_BL to J4.10, USB-board
+    VBUS_PC), and the LCD / key +3V3 strap fed through the ring and pin 41 by a 0.2 mm lane.
+  - **Stale after S6 / P8:** pin numbers in the older parts of `docs/spec.md` (§5 and the S6 block are current),
+    `README.md`, `Code.md`, `docs/buy-list.md` (R27 33R), and the enclosure fit report (not re-run for P8 / P9).
+- **Not started:** firmware. Enclosure fit check not re-run since P7 (header centres and outlines unchanged).
 - **Open:** `docs/spec.md` §9.
 
 ## Boundaries

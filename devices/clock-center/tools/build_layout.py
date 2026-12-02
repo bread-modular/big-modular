@@ -61,7 +61,7 @@ class Frame:
         return pcbnew.ToMM(v.x) - self.ox, pcbnew.ToMM(v.y) - self.oy
 
 
-def new_board(path, title, comments, rev='P7'):
+def new_board(path, title, comments, rev='P8'):
     board = pcbnew.NewBoard(str(path))
     tb = board.GetTitleBlock()
     tb.SetTitle(title)
@@ -262,7 +262,7 @@ def build_main():
     m = GEO['main_pcb']
     f = Frame(m['kicad_origin_mm'])
     board = new_board(path, 'Big Modular - Clock Center main board', [
-        'S5 schematic / P7 (= P4 placement; S5: no panel LED resistors): rough THT placement, SMD parked, UNROUTED - not released',
+        'S6 schematic / P8, 2 layers: THT placed from docs/geometry.json, SMD parked (start of the manual routing) - not released',
         'Inset from the left / front / right walls; J10 IN + J11..J26 OUT 1..16: 2x3 IDC, one 6-way harness per DIN-512H',
         'Geometry contract: docs/geometry.json; nets: hardware/clock-center.kicad_sch; Dwgs.User = planned SMD groups',
     ])
@@ -273,7 +273,9 @@ def build_main():
     for p in GEO['main_tht']:
         place(board, f, 'clock-center', p['ref'], comps[p['ref']], *p['XY'], p['rot'], anchor='centre')
         label = p.get('label', labels.get(p['ref']))
-        if label:                       # beside the shroud (rows) / past its end (upright columns)
+        if label and p['rot'] == 270:   # front row (P8): the port resistors sit on the inner side, label past the end
+            text(board, f, pcbnew.F_SilkS, label, p['XY'][0] - 9.6, p['XY'][1], 1.0, angle=90)
+        elif label:                     # beside the shroud (rows) / past its end (upright columns)
             dy = -6.0 if p['rot'] == 90 else (9.7 if '2x03' in p['footprint'] else 12.5)
             text(board, f, pcbnew.F_SilkS, label, p['XY'][0], p['XY'][1] + dy, 1.2 if len(label) < 6 else 1.0)
     for wall, w_ in GEO['walls'].items():   # every socket has its header on the board
@@ -365,7 +367,7 @@ def build_panel():
         'S5 schematic / P7: one key row, LCD above the first key (no LEDs), UNROUTED - not released. Bare PCB, nothing assembled',
         'F faces the lid: 1.54" LCD module, 6 x Cherry MX2A keys; B: the two IDC headers. All hand-soldered (DNP)',
         'Geometry contract: docs/geometry.json (LCD from the seller drawing; thickness assumed, open item O3)',
-    ], rev='P7')
+    ], rev='P8')
     board.SetCopperLayerCount(m['copper_layers'])
     x0, y0, x1, y1 = m['outline_mm']
     rect(board, f, pcbnew.Edge_Cuts, x0, y0, x1, y1)
