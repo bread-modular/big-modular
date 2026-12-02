@@ -17,7 +17,7 @@ each has its own 6-way ribbon harness to a 2x3 IDC header on the main board. Sta
 | **PANEL** (J5, 2x8 IDC) | To the panel board: PLAY, STOP, TEMPO−, TEMPO+, TAP, SOURCE buttons, three spares (S5: no LEDs, pins 9..11 not connected) |
 | **DEBUG** (J3, 1x5) | SWD and a UART1 console. Optional |
 
-**Status: S5 schematics + P7 print-ready enclosure concept (2026-11-29).**
+**Status: prototype fab files ready for supplier review (2026-12-02); P7 enclosure concept, not built.**
 
 - **S5 / P7 (user: no LEDs, integer BPM, "not professional", LCD above the keys with the logo to its right, TAP
   right-most, Torso S-4 as the reference):** panel LEDs and their resistors removed (ERC 0, parity 0); one row of six
@@ -39,7 +39,7 @@ each has its own 6-way ribbon harness to a 2x3 IDC header on the main board. Sta
   Fit check PASS. Not test-printed.
 - **LCD UI:** `docs/ui/` (source chip with the clock icon + INTERNAL, big tempo, a full-width green / amber / dark
   transport bar). Product renders with the UI on the screen: `docs/renders/product-*.jpg`.
-- **Boards (2026-12-02):** all three routed by hand, the main board on 2 layers (P9: 100n capacitors at the RP2350B
+- **Boards (2026-12-02):** all three routed by hand, the main board on 2 layers (P10: 10 µF C27 at the MCU rail entry; 100n capacitors at the RP2350B
   pins, +1V1 ring under the chip). JLCPCB export in `jlcpcb/` (main and USB board with assembly, panel bare; every
   part in stock on 2026-12-02, none pre-order). Not supplier-accepted.
 - **Not done yet:** firmware. Nothing is built. Open items: `docs/spec.md` section 9.
@@ -55,7 +55,7 @@ each has its own 6-way ribbon harness to a 2x3 IDC header on the main board. Sta
 | `docs/ui/` | LCD UI states (240 x 240 RGB565 mock-ups, 3x, P7 monochrome) and `ui-states.png` |
 | `docs/clock-center{,-panel,-usb}-schematic.pdf` | Schematic PDFs |
 | `docs/schematic-symbols.json` | Provenance of the pinned symbols |
-| `hardware/clock-center{,-panel,-usb}.kicad_pcb`, `hardware/_kicad_models/` | Main board P9, USB / panel boards P8 (S6; **routed by hand, main board 2 layers**, see `AGENTS.md`) and their vendored 3D models |
+| `hardware/clock-center{,-panel,-usb}.kicad_pcb`, `hardware/_kicad_models/` | Main board P10, USB P9, panel P8 (S6; **routed by hand, main board 2 layers**, see `AGENTS.md`) and their vendored 3D models |
 | `jlcpcb/` | JLCPCB upload sets (`main/`, `usb/`, `panel/`) + `README.md` (upload map, stock check, checks) |
 | `docs/geometry.json` | Placement / enclosure / harness / LCD / label contract (P7) |
 | `docs/renders/` | Product renders (`product-*.jpg`, Cycles), technical enclosure views, P7 board plots |

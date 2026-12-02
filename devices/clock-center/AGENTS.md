@@ -168,7 +168,8 @@ Paths here are relative to `devices/clock-center/`.
   HOOYA DIN-504B-M5; Legion DIN-504 and SDS-50J kept). S2: `DIN-5_180deg_HOOYA_DIN-512H_PanelMount` drawn from the
   HOOYA drawing rev A2 (origin = socket axis, plated slots 2.4 x 0.9, tab 5.1 x 1.6, pegs NPTH 1.5). None checked
   against a physical socket. S3: `IDC-Header_2x03_P2.54mm_Vertical` (stock) added; no board uses a DIN footprint now.
-- **S6 + P9 + first JLCPCB export (2026-12-02, current state; user: the IOVDD caps away from the pins and the +1V1 run
+- **Current prototype fab package (2026-12-02): main S6/P10, USB S4/P9, panel S5/P8.** C27 moved onto the MCU supply bend (19.8 → 7.7 mm along the rail to U3 pin 60); J1/J2 silk inset on USB. All three native ERC/DRC/opens/parity zero. See `jlcpcb/README.md` for verification, remaining model/bench/preview gates and upload files.
+- **S6 + P9 + first JLCPCB export (2026-12-02, superseded by P10; user: the IOVDD caps away from the pins and the +1V1 run
   on the back "are easily fixable ... Once you fix them, do the JLC stock check and adapt and re-export"):**
   - **Main board P9** (schematic unchanged, S6; `research/route/route_main.py`, base unchanged): C11 at pin 24, C13 at pin 41,
     C14 at pin 50 (pad gap 0.46 / 0.6 / 1.27 mm), C19 + C15 on the feed 3.3 / 5.2 mm from pins 59 / 60, C18 beside C16 at

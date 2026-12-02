@@ -2,13 +2,13 @@
   "generator": "bread-modular/kicad-jlcpcb",
   "kicad_cli": "10.0.8",
   "sources": {
-    "hardware/clock-center.kicad_pcb": "caa4135194696f38ca76c1f81a1fcd2eab6e14e5e0c031638e70cbc7c0ccd0f5",
+    "hardware/clock-center.kicad_pcb": "9cde4bf33b92b833a902de96e7ef8516d783a7f2a92a2b6b27336e67d6ac1f0c",
     "hardware/clock-center.kicad_pro": "792185cb8195496f9057e336f659a7649f247ffc27aa9e5a0aca494a5beb682a",
     "hardware/clock-center.kicad_sch": "d852bf341e284b38aa07d91d36868c10c7df0d43e9ace9b3bec2cbe3960b5610"
   },
   "exports": {
-    "jlcpcb/main/board/clock-center-gerbers.zip": "d155e7bb513f04c9b0bb8bd74afdde40da577f929fa795fcef2de1ab25bfdeae",
+    "jlcpcb/main/board/clock-center-gerbers.zip": "63239388358e155577503b0a7152b416c22b7a2ed725aa4d3be31e284193b4b0",
     "jlcpcb/main/board/bom.csv": "49a5fab600aaac081b99e60a37225146b6fb684f38e29e01fd771088bd58a8fe",
-    "jlcpcb/main/board/positions.csv": "b47a8d33bdb632af1ef4266d00a9acc58e18a3b9fe99fc7e4a1c8e16df8c253e"
+    "jlcpcb/main/board/positions.csv": "82559f9cb6c293e71a0370d3cc242e568f1a83c036dee7829a61df393a043795"
   }
 }

@@ -1,11 +1,11 @@
 {
   "generator": "bread-modular/kicad-jlcpcb",
   "kicad_version": "10.0.8",
-  "board": "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_pcb",
-  "schematic": "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_sch",
+  "board": "/home/azero/.okbrain/workspaces/big-modular/370/devices/clock-center/hardware/clock-center-usb.kicad_pcb",
+  "schematic": "/home/azero/.okbrain/workspaces/big-modular/370/devices/clock-center/hardware/clock-center-usb.kicad_sch",
   "source_sha256": {
-    "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_pcb": "eeb0d9ba4ad4e5d165a1d1c7a1936c28af68596557f7f3b0c1df7b4e40769f52",
-    "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_sch": "f79eeddbd865f95f1f8fe555b350b90ad9ff95d4589e4dc666b8e2dc2f9685f4"
+    "/home/azero/.okbrain/workspaces/big-modular/370/devices/clock-center/hardware/clock-center-usb.kicad_pcb": "6e1511fd6e8ac488faa59144fe70e68b523f336518fc0c6aba471b171a43ee1d",
+    "/home/azero/.okbrain/workspaces/big-modular/370/devices/clock-center/hardware/clock-center-usb.kicad_sch": "f79eeddbd865f95f1f8fe555b350b90ad9ff95d4589e4dc666b8e2dc2f9685f4"
   },
   "layers": [
     "F.Cu",

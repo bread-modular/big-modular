@@ -1,10 +1,11 @@
-# Clock Center: project spec (S6 / P9)
+# Clock Center: project spec (S6 / P10)
 
 A standalone MIDI clock and transport hub built around an RP2350B. It generates MIDI clock and
 transport itself, or follows a computer over USB or a DIN MIDI controller, and sends the result to
 16 DIN MIDI outputs. Stability comes first.
 
-- **S6 / P9 + JLCPCB export (2026-12-02, current; user: the capacitors away from the pins and the +1V1 run on the
+- **Current PCB fabrication set:** main S6/P10 (C27 at the MCU supply bend), USB S4/P9 (connector silk inset), panel S5/P8. See [fabrication review and upload map](../jlcpcb/README.md). No schematic or enclosure geometry changes.
+- **S6 / P9 + first JLCPCB export (2026-12-02; user: the capacitors away from the pins and the +1V1 run on the
   back "are easily fixable ... do the JLC stock check and adapt and re-export"):** main board re-worked round the RP2350B,
   schematic unchanged.
   - **100n at the pins:** C11 at pin 24, C13 at pin 41, C14 at pin 50 (0.5..1.3 mm pad to pad); C19 / C15 on the feed
