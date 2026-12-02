@@ -19,6 +19,28 @@ plays a PC-made copy of the mix to the USB 1 / USB 2 jacks.
 lin / log), the CC law of the knobs (`cc` lin / log / ilog) and each return's source (`rtna` / `rtnb`
 jack / usb / both). Defaults = 0.3.0's behaviour. Compiled + PC-tested, **not flashed**.
 
+**0.4.1 (2026-12-02): bench fixes for the settings page.** The `cfg` query starts with `cfg fw=<version>`;
+`cfg save` tells a failed flash write (`cfg err flash write`) from a bad read-back (`cfg err verify`). Bug
+fixed: in 0.4.0 a name shorter than the one before it (e.g. `cfg name Bench Test` over the default) left the
+old name's tail after the NUL in RAM, so the read-back compare failed and `cfg save` answered `cfg err save
+failed` although the record **was** written (it loads at the next start). The read-back now compares the name
+as a string and `cfg name` clears the buffer. PC test `tools/test_settings.c` (stub flash). **New factory
+defaults** (user, 2026-12-02): `pot lin` (unchanged), `cc ilog` (CC = 127 x cbrt(p), so a DAW fader follows about
+the travel of the module's linear mix), `rtna` / `rtnb` `jack` (the returns play the RTN jacks only, the host's
+RTN A / RTN B channels are ignored); name unchanged. They apply to a module with a blank (or bad) settings page and
+after `cfg reset`; a saved record keeps its values. The console's help chunk with the `cfg` lines went over the
+512-byte print buffer and lost its last lines (`cfg save ... ~0.5 s)`, `cfg reset`); split in two.
+
+**0.4.1 on the bench (2026-12-02, `./flash.sh`, `tools/console.py`).** The module ran 0.4.0, and its settings page
+already held a record the user's 0.4.0 save had written (name `BM Multi Mix 1`, `cc lin`, both returns `jack`) although
+0.4.0 had answered an error: the shorter-name bug above. Under 0.4.1: `cfg` starts with `cfg fw=0.4.1`; `cfg name BM
+Multi Mix 1` + `cfg save` -> `cfg ok save` (record already equal, no write); `cfg reset` -> pot lin, cc ilog, rtna /
+rtnb jack, `cfg save` -> `cfg ok save` (written, 18,987 us); `cfg name BM Multi Mix 1`, `cfg cc log`, `cfg rtn b both`
+over the default name + `cfg save` (18,992 us) survived `reboot` and a re-flash with `./flash.sh`, and the USB
+product string read `BM Multi Mix 1` after the reboot; the defaults saved again at the end survive `reboot`
+(`status`: flash saved). Audio restarted after each write (TDM ovr / udr / slip 0). Not tried: the web page,
+macOS / Windows names, a write failure (none seen).
+
 ```sh
 ./setup.sh      # once: RISC-V GCC, TinyUSB, WCH SDK, wchisp (pinned)
 ./compile.sh    # -> multi-mix/.build/multi-mix.bin
@@ -31,6 +53,7 @@ tools/mixtest.py         # mixer bench test: routing (DAC zero flags), levels fr
 monitor/run.sh           # the monitor page on http://localhost:3010 (holds the sound card while it runs)
 cc -std=c11 -O1 -Wall -Wextra -Imulti-mix/src tools/test_mixer.c multi-mix/src/mixer.c -lm -o /tmp/m && /tmp/m
 cc -std=c11 -Wall -Wextra -Imulti-mix/src tools/test_midi_stream.c multi-mix/src/midi_stream.c -o /tmp/t && /tmp/t
+cc -std=gnu11 -Wall -Wextra -Imulti-mix/src tools/test_settings.c -o /tmp/s && /tmp/s
 ```
 
 USB IDs (pid.codes **test** PIDs, development only): firmware `1209:0005`, DFU bootloader
@@ -43,8 +66,8 @@ Azero OS's `63-azero-flash.rules` carries it.
 
 | Interface | |
 |---|---|
-| USB Audio Class 2 (driverless: Linux, macOS, Windows 10 1703+) | **6 in**: IN 1-4, RTN A, RTN B, straight from the jacks (before any knob: the DAW gets the knobs as MIDI). **4 out**: USB 1, USB 2 (the two jacks), RTN A, RTN B (the return feeds of the mixer; by setting `rtna` / `rtnb`: added to the RTN jack's signal (`both`, default), alone (`usb`) or unused (`jack`); patch detect (step 4) is still open). 24-bit in 32-bit slots, 48 kHz only, asynchronous: the codec oscillator is the clock, the host follows it through the feedback endpoint. Channels named as on the panel. No MAIN mix to the host (user, 2026-12-01) |
-| USB-MIDI 1.0 | port 1 **Knobs** (the 15 knobs as CCs on change: mixer channel n on MIDI channel n with VOL = CC7, SEND A = CC91, SEND B = CC93; MIDI channel 5: MAIN = CC7, RETURN A = CC91, RETURN B = CC93; 7-bit, law by setting `cc`: linear by default), port 2 **MIDI IN** (the panel's MIDI IN jack, forwarded as received). Linux names them "Bread Modular Multi-Mix Knobs" / "... MIDI IN" (the product name, setting `name`). From the host only **`F0 7D 4D 4D 01 F7`** on the Knobs port is used (7D = non-commercial ID, "MM", 01 = send every knob): all 15 CCs go out with their current values (`monitor/` sends it when it opens the port); everything else is counted and dropped. **Nothing piles up while no program reads the ports** (Linux polls the endpoint only while a port is open; 0.2.0 queued about 260 old CCs): a changed knob waits as one value, its latest, and goes out when the endpoint has no transfer waiting; MIDI IN messages are dropped once a transfer has waited 100 ms (counted in `midi`). A program opening the port gets at most the one transfer that was waiting (Linux dropped it on the bench), then the current values |
+| USB Audio Class 2 (driverless: Linux, macOS, Windows 10 1703+) | **6 in**: IN 1-4, RTN A, RTN B, straight from the jacks (before any knob: the DAW gets the knobs as MIDI). **4 out**: USB 1, USB 2 (the two jacks), RTN A, RTN B (the return feeds of the mixer; by setting `rtna` / `rtnb`: added to the RTN jack's signal (`both`, 0.3.0 / 0.4.0 default), alone (`usb`) or unused (`jack`, default since 0.4.1); patch detect (step 4) is still open). 24-bit in 32-bit slots, 48 kHz only, asynchronous: the codec oscillator is the clock, the host follows it through the feedback endpoint. Channels named as on the panel. No MAIN mix to the host (user, 2026-12-01) |
+| USB-MIDI 1.0 | port 1 **Knobs** (the 15 knobs as CCs on change: mixer channel n on MIDI channel n with VOL = CC7, SEND A = CC91, SEND B = CC93; MIDI channel 5: MAIN = CC7, RETURN A = CC91, RETURN B = CC93; 7-bit, law by setting `cc`: inverse log (cbrt) by default since 0.4.1, linear before), port 2 **MIDI IN** (the panel's MIDI IN jack, forwarded as received). Linux names them "Bread Modular Multi-Mix Knobs" / "... MIDI IN" (the product name, setting `name`). From the host only **`F0 7D 4D 4D 01 F7`** on the Knobs port is used (7D = non-commercial ID, "MM", 01 = send every knob): all 15 CCs go out with their current values (`monitor/` sends it when it opens the port); everything else is counted and dropped. **Nothing piles up while no program reads the ports** (Linux polls the endpoint only while a port is open; 0.2.0 queued about 260 old CCs): a changed knob waits as one value, its latest, and goes out when the endpoint has no transfer waiting; MIDI IN messages are dropped once a transfer has waited 100 ms (counted in `midi`). A program opening the port gets at most the one transfer that was waiting (Linux dropped it on the bench), then the current values |
 | CDC serial ("Multi-Mix console", any baud) | commands below |
 
 Product string (iProduct): the `name` setting, default "Bread Modular Multi-Mix". The audio-control and
@@ -92,8 +115,8 @@ power cycle without it goes back to the saved (or default) values.
 |---|---|---|---|
 | `name` | 1..32 printable ASCII (0x20..0x7E), no `=`; leading / trailing spaces trimmed | `Bread Modular Multi-Mix` | USB product string (iProduct). Served from RAM at every descriptor request, so it shows after the next enumeration (re-plug or USB reset), no rebuild. Hosts may cache names per VID:PID |
 | `pot` | `lin`, `log` | `lin` | mix gain law on every path: `lin` gain = p, `log` gain = p^3 |
-| `cc` | `lin`, `log`, `ilog` | `lin` | outgoing knob CC value = round(127 x p), round(127 x p^3), round(127 x cbrt(p)); CC numbers, channels and the hysteresis unchanged; a knob whose value changes with the law sends its new CC at its next reading |
-| `rtna`, `rtnb` | `jack`, `usb`, `both` | `both` | what feeds RETURN A / B: only the RTN jack, only the host's RTN channel, or both added (0.3.0). The returns stay out of the sends |
+| `cc` | `lin`, `log`, `ilog` | `ilog` (0.4.1; `lin` in 0.4.0) | outgoing knob CC value = round(127 x p), round(127 x p^3), round(127 x cbrt(p)); CC numbers, channels and the hysteresis unchanged; a knob whose value changes with the law sends its new CC at its next reading |
+| `rtna`, `rtnb` | `jack`, `usb`, `both` | `jack` (0.4.1; `both` in 0.4.0) | what feeds RETURN A / B: only the RTN jack, only the host's RTN channel, or both added (as 0.3.0). The returns stay out of the sends |
 
 p = knob position 0..1 (after the dead zones). The curves at 0 / 25 / 50 / 75 / 100 %:
 
@@ -110,14 +133,14 @@ p = knob position 0..1 (after the dead zones). The curves at 0 / 25 / 50 / 75 / 
 
 | Send | Reply |
 |---|---|
-| `cfg` | `cfg name=<name>`, `cfg pot=<lin\|log>`, `cfg cc=<lin\|log\|ilog>`, `cfg rtna=<jack\|usb\|both>`, `cfg rtnb=<jack\|usb\|both>`, `cfg end` (one line each, this order) |
+| `cfg` | `cfg fw=<version>` (0.4.1+, the firmware version, e.g. `0.4.1`), `cfg name=<name>`, `cfg pot=<lin\|log>`, `cfg cc=<lin\|log\|ilog>`, `cfg rtna=<jack\|usb\|both>`, `cfg rtnb=<jack\|usb\|both>`, `cfg end` (one line each, this order) |
 | `cfg name <text>` | `cfg ok name` |
 | `cfg pot <lin\|log>` | `cfg ok pot` |
 | `cfg cc <lin\|log\|ilog>` | `cfg ok cc` |
 | `cfg rtn a <jack\|usb\|both>`, `cfg rtn b <...>` | `cfg ok rtn a`, `cfg ok rtn b` |
-| `cfg save` | `cfg ok save`: written to flash and read back (decoded and compared with RAM); nothing is written when flash already holds the same record |
+| `cfg save` | `cfg ok save`: written to flash and read back (decoded and compared with RAM); nothing is written when flash already holds the same record. `cfg err flash write`: erase / program / page compare failed (0.4.1+); `cfg err verify`: the page does not decode to the live settings (0.4.1+) |
 | `cfg reset` | `cfg ok reset`: RAM back to the defaults, flash untouched until `cfg save` |
-| anything wrong | `cfg err <reason>`: `name empty`, `name too long`, `name not printable ascii`, `name has =`, `pot must be lin or log`, `cc must be lin, log or ilog`, `rtn must be a or b`, `rtn must be jack, usb or both`, `save takes no value`, `reset takes no value`, `unknown setting`, `line too long` (over 95 characters), `save failed` |
+| anything wrong | `cfg err <reason>`: `name empty`, `name too long`, `name not printable ascii`, `name has =`, `pot must be lin or log`, `cc must be lin, log or ilog`, `rtn must be a or b`, `rtn must be jack, usb or both`, `save takes no value`, `reset takes no value`, `unknown setting`, `line too long` (over 95 characters), `flash write`, `verify`, `save failed` (live settings out of range, nothing written; 0.4.0: every save failure) |
 
 **Flash.** One packed 52-byte record (magic `MMFG`, version 1, size, name NUL-padded to 33 bytes, the four
 codes, 3 reserved bytes, CRC-32 of the bytes before it) at the start of the **settings page, flash
@@ -155,8 +178,9 @@ ALSA through libasound with ctypes, nothing else to install) serves a page on **
 - **MIDI IN:** a decoded log of the MIDI IN port (notes, CCs, program, bend, transport, SysEx), activity, message
   count and the clock tempo (clock and active sensing are counted, not logged).
 - **PC mix to USB:** the firmware's mix law (`src/mixer.h`) computed on the PC from the 6 inputs and the knob CCs
-  (CC / 127, linear; gains ramped over each 5 ms block; it assumes the default `cfg pot lin` / `cc lin`: with
-  other laws its PC mix no longer matches the module's), scaled so 1 V in is 1 V out: OUT, SEND A, SEND B. Each
+  (CC / 127, linear; gains ramped over each 5 ms block; it assumes `cfg pot lin` / `cc lin`: with
+  other laws its PC mix no longer matches the module's; since 0.4.1 the default CC law is `ilog`, so set `cfg cc lin`
+  first), scaled so 1 V in is 1 V out: OUT, SEND A, SEND B. Each
   USB jack plays one of: PC OUT (default for both), PC SEND A / SEND B, one input straight, a 1 kHz 1 V test tone,
   or nothing. The host's RTN A / RTN B feeds get silence, so the module's own SEND A / SEND B / OUT jacks are
   unchanged.

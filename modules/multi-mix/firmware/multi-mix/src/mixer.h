@@ -4,7 +4,7 @@
 //   SEND B = sum(IN n x VOL n x SEND B n)
 //   OUT    = MAIN x (sum(IN n x VOL n) + RTN A x RETURN A + RTN B x RETURN B)
 //   RTN A  = the RTN A jack and / or the host's RTN A channel (RTN B alike),
-//            per return source setting (MIX_RTN_*, default both added)
+//            per return source setting (MIX_RTN_*, default the jack only since 0.4.1)
 //
 // Knob law (setting `pot`, 0.4.0): linear (the 50k B pots, user 2026-12-01):
 // gain = knob position p, or log (audio taper): gain = p^3; 0 at fully CCW

@@ -447,6 +447,7 @@ static void cmd_cfg(char *args) {
   char *p = args;
   char *const key = word(&p);
   if (!*key) {
+    out("cfg fw=%s\r\n", FW_VERSION);
     out("cfg name=%s\r\n", settings.name);
     out("cfg pot=%s\r\n", settings_law_name(settings.pot));
     out("cfg cc=%s\r\n", settings_law_name(settings.cc));
@@ -465,6 +466,7 @@ static void cmd_cfg(char *args) {
       out("cfg err %s\r\n", err);
       return;
     }
+    memset(settings.name, 0, sizeof(settings.name));   // no bytes of a longer name left after the NUL
     strcpy(settings.name, p);
     out("cfg ok name\r\n");
     return;
@@ -473,7 +475,11 @@ static void cmd_cfg(char *args) {
     if (*word(&p)) {
       out("cfg err %s takes no value\r\n", key);
     } else if (key[1] == 'a') {
-      out(settings_save() ? "cfg ok save\r\n" : "cfg err save failed\r\n");
+      settings_save_t const r = settings_save();
+      out(r == SETTINGS_SAVE_OK       ? "cfg ok save\r\n"
+          : r == SETTINGS_SAVE_FLASH  ? "cfg err flash write\r\n"
+          : r == SETTINGS_SAVE_VERIFY ? "cfg err verify\r\n"
+                                      : "cfg err save failed\r\n");
     } else {
       settings_defaults(&settings);
       out("cfg ok reset\r\n");
@@ -531,12 +537,12 @@ static void cmd_help(void) {
       "  knob <k> <v>  set knob k (1v 1a 1b .. 4v 4a 4b, rtna, rtnb, main, all) to v %% (0-100) instead of its\r\n"
       "                pot, or `auto` = back to the pot; sends its CC like the pot would\r\n");
   out("  midi          MIDI IN jack and USB-MIDI counters, the last bytes received\r\n");
-  out("  cfg           settings, one `cfg <key>=<value>` line each, then `cfg end`\r\n"
+  out("  cfg           settings: `cfg fw=<version>`, one `cfg <key>=<value>` line each, then `cfg end`\r\n"
       "  cfg name <text>          USB product name, 1-32 printable ASCII, no '=' (after re-enumeration)\r\n"
-      "  cfg pot <lin|log>        mix gain law: gain = p or p^3\r\n"
-      "  cfg cc <lin|log|ilog>    knob CC law: 127 x p, p^3 or cbrt(p)\r\n"
-      "  cfg rtn <a|b> <jack|usb|both>  what feeds the return: jack, host channel or both\r\n"
-      "  cfg save      write the settings to flash (audio restarts, ~0.5 s)\r\n"
+      "  cfg pot <lin|log>        mix gain law: gain = p or p^3 (default lin)\r\n"
+      "  cfg cc <lin|log|ilog>    knob CC law: 127 x p, p^3 or cbrt(p) (default ilog)\r\n"
+      "  cfg rtn <a|b> <jack|usb|both>  what feeds the return: jack, host channel or both (default jack)\r\n");
+  out("  cfg save      write the settings to flash (audio restarts, ~0.5 s)\r\n"
       "  cfg reset     settings back to the defaults (flash unchanged until `cfg save`)\r\n");
   out("  misses        USB events captured up to the first missed iso packet since the last `misses`\r\n");
   out("  restart [s]   reset + restart codec and TDM (codec held in reset s seconds)\r\n"

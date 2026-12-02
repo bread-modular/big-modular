@@ -5,7 +5,8 @@
 // record with a version and a CRC-32 in the settings page (board.h: the last
 // 256 bytes of the application area, 0x0003FF00..0x0003FFFF, which neither the
 // application image, the DFU bootloader nor `blwrite` ever writes). At start-up
-// a blank or bad record gives the defaults.
+// a blank or bad record gives the defaults (0.4.1: name "Bread Modular
+// Multi-Mix", pot lin, cc ilog, rtna / rtnb jack).
 #ifndef SETTINGS_H_
 #define SETTINGS_H_
 
@@ -36,10 +37,17 @@ typedef enum { SETTINGS_FROM_FLASH, SETTINGS_FROM_BLANK, SETTINGS_FROM_BAD } set
 void settings_init(void);
 settings_source_t settings_source(void);
 void settings_defaults(settings_t *s);
+// Result of settings_save (console: `cfg ok save` / `cfg err ...`).
+typedef enum {
+  SETTINGS_SAVE_OK,        // flash holds the live settings (written, or already equal)
+  SETTINGS_SAVE_INVALID,   // live settings out of range: nothing written
+  SETTINGS_SAVE_FLASH,     // board_settings_write failed (erase / program / page compare)
+  SETTINGS_SAVE_VERIFY,    // the page read back does not decode to the live settings
+} settings_save_t;
 // Writes the live settings to flash when they differ from the saved record
 // (the audio stops for the write and restarts, about 0.5 s of silence), then
-// reads the record back and checks it. False if the write or the check failed.
-bool settings_save(void);
+// reads the record back and checks it. OK only if both held.
+settings_save_t settings_save(void);
 // True when the flash record holds exactly the live settings.
 bool settings_saved(void);
 // Flash erase + program time of the last write that changed the page, us (0: none since start).
