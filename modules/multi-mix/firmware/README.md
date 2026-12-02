@@ -11,7 +11,8 @@ SEND A, SEND B and OUT from IN 1-4 and the returns, with the 15 knobs read throu
 MIDI CCs. Not calibrated (nominal levels). Patch detect is not done yet, so an RTN input plays the jack
 and the host's RTN channel added together, and an empty input is not muted. 0.3.0 adds a SysEx request
 for every knob's CC and keeps old CCs / MIDI IN messages from piling up while no program reads the
-ports. **`monitor/`** is a PC program (web page) that shows the 6 inputs, the 15 knobs and MIDI IN, and
+ports. **0.4.2 (first as 0.3.1) sends every knob's CC when a program opens the Knobs / MIDI IN port** (below), so a DAW
+learns the knob positions without a request. **`monitor/`** is a PC program (web page) that shows the 6 inputs, the 15 knobs and MIDI IN, and
 plays a PC-made copy of the mix to the USB 1 / USB 2 jacks.
 
 **0.4.0 (2026-12-02): settings** saved in flash and set over the console (`cfg`, section
@@ -67,7 +68,7 @@ Azero OS's `63-azero-flash.rules` carries it.
 | Interface | |
 |---|---|
 | USB Audio Class 2 (driverless: Linux, macOS, Windows 10 1703+) | **6 in**: IN 1-4, RTN A, RTN B, straight from the jacks (before any knob: the DAW gets the knobs as MIDI). **4 out**: USB 1, USB 2 (the two jacks), RTN A, RTN B (the return feeds of the mixer; by setting `rtna` / `rtnb`: added to the RTN jack's signal (`both`, 0.3.0 / 0.4.0 default), alone (`usb`) or unused (`jack`, default since 0.4.1); patch detect (step 4) is still open). 24-bit in 32-bit slots, 48 kHz only, asynchronous: the codec oscillator is the clock, the host follows it through the feedback endpoint. Channels named as on the panel. No MAIN mix to the host (user, 2026-12-01) |
-| USB-MIDI 1.0 | port 1 **Knobs** (the 15 knobs as CCs on change: mixer channel n on MIDI channel n with VOL = CC7, SEND A = CC91, SEND B = CC93; MIDI channel 5: MAIN = CC7, RETURN A = CC91, RETURN B = CC93; 7-bit, law by setting `cc`: inverse log (cbrt) by default since 0.4.1, linear before), port 2 **MIDI IN** (the panel's MIDI IN jack, forwarded as received). Linux names them "Bread Modular Multi-Mix Knobs" / "... MIDI IN" (the product name, setting `name`). From the host only **`F0 7D 4D 4D 01 F7`** on the Knobs port is used (7D = non-commercial ID, "MM", 01 = send every knob): all 15 CCs go out with their current values (`monitor/` sends it when it opens the port); everything else is counted and dropped. **Nothing piles up while no program reads the ports** (Linux polls the endpoint only while a port is open; 0.2.0 queued about 260 old CCs): a changed knob waits as one value, its latest, and goes out when the endpoint has no transfer waiting; MIDI IN messages are dropped once a transfer has waited 100 ms (counted in `midi`). A program opening the port gets at most the one transfer that was waiting (Linux dropped it on the bench), then the current values |
+| USB-MIDI 1.0 | port 1 **Knobs** (the 15 knobs as CCs on change: mixer channel n on MIDI channel n with VOL = CC7, SEND A = CC91, SEND B = CC93; MIDI channel 5: MAIN = CC7, RETURN A = CC91, RETURN B = CC93; 7-bit, law by setting `cc`: inverse log (cbrt) by default since 0.4.1, linear before), port 2 **MIDI IN** (the panel's MIDI IN jack, forwarded as received). Linux names them "Bread Modular Multi-Mix Knobs" / "... MIDI IN" (the product name, setting `name`). From the host only **`F0 7D 4D 4D 01 F7`** on the Knobs port is used (7D = non-commercial ID, "MM", 01 = send every knob): all 15 CCs go out with their current values (`monitor/` sends it when it opens the port); everything else is counted and dropped. **Nothing piles up while no program reads the ports** (Linux polls the endpoint only while a port is open; 0.2.0 queued about 260 old CCs): a changed knob waits as one value, its latest, and goes out when the endpoint has no transfer waiting; MIDI IN messages are dropped once a transfer has waited 100 ms (counted in `midi`). A program opening the port gets at most the one transfer that was waiting (Linux dropped it on the bench), then the current values. **0.4.2 (first as 0.3.1): every knob on port open.** While nothing else goes out, a zero-length transfer is queued on the endpoint 20 ms after the last one was taken (0 bytes, no MIDI for the host); it waits while no program reads, and when the host takes it after not reading (a program opened a port: on Linux the endpoint is polled only then) all 15 CCs go out with their current values. Nothing repeats, so MIDI learn, recording and automation see only real knob moves. macOS reads the endpoint all the time (expected, not tested): there the dump goes out once at enumeration, and a DAW started later still needs the SysEx request. Windows not tested |
 | CDC serial ("Multi-Mix console", any baud) | commands below |
 
 Product string (iProduct): the `name` setting, default "Bread Modular Multi-Mix". The audio-control and
@@ -103,7 +104,7 @@ Open the CDC port (e.g. `picocom /dev/ttyACM0`) and press Enter, or `tools/conso
 | `knobs` | the 15 knobs: averaged ADC reading (min..max of single reads since the last `knobs`), position, CC value, pot or console |
 | `knob <k> <v>` | set knob `k` (`1v 1a 1b` .. `4v 4a 4b`, `rtna`, `rtnb`, `main`, `all`) to `v` % instead of its pot (its CC is sent as from the pot), `auto` = back to the pot |
 | `cfg` ... | the settings, [below](#settings) |
-| `midi` | MIDI counters (jack bytes, packets, dropped while the host was not reading, host reading yes / no, dump requests) and the last 16 bytes from the jack |
+| `midi` | MIDI counters (jack bytes, packets, dropped while the host was not reading, host reading yes / no, port opens (every knob sent), empty probes, dump requests) and the last 16 bytes from the jack |
 | `regs`, `raw`, `align`, `misses`, `restart [s]`, `reboot`, `dfu`, `blwrite` | as modules/usb-audio-max |
 
 ## Settings
@@ -260,6 +261,10 @@ measured at a jack. Flashed with `./flash.sh` (no buttons).
 - Not tested: real pots (floating wipers now, so without `knob` overrides the gains and CCs follow the
   noise), anything at the jacks, patch detect (not written), MIDI IN from a source, the clock link.
 
+### Firmware 0.4.2 (2026-12-02): every knob's CC when a program opens the port, on 0.4.1
+
+The 0.3.1 change below, merged onto 0.4.1 (main). Clean `./compile.sh` without warnings (application 69,824 bytes); `tools/test_mixer.c`, `tools/test_settings.c` and `tools/test_midi_stream.c` pass; **not flashed** (the board runs 0.4.1).
+
 ### Firmware 0.4.0 (2026-12-02): settings, PC only
 
 Not flashed, nothing run on the board (it stays on 0.3.0).
@@ -278,6 +283,16 @@ Not flashed, nothing run on the board (it stays on 0.3.0).
   failed`.
 - Not verified: anything on the hardware (flash write and its time, the audio restart around it, the name after
   re-enumeration on Linux / macOS / Windows, the laws by ear).
+
+### Firmware 0.3.1 (2026-12-01): every knob's CC when a program opens the port (branch build, now in 0.4.2)
+
+User: the DAW did not know the knobs' start positions. Every knob goes out when the host starts reading the
+MIDI IN endpoint (zero-length probe, above), instead of a periodic resend (that would catch MIDI learn, write
+into recordings and fight automation). Compiled (no warnings), `tools/test_midi_stream.c` and
+`tools/test_mixer.c` pass. **Flashed 2026-12-01** with `./flash.sh` (monitor stopped first): `amidi -p hw:2,0,0
+-d -t 1.5` opened three times in a row got all 15 CCs each time (`B0 07 4F` .. `B4 07 7F`, the knobs as set);
+`midi` counted 6 port opens (the three above plus three earlier `amidi` runs) and 455 empty probes. Not yet
+tried in a DAW; macOS / Windows not tested.
 
 ### Firmware 0.3.0 + monitor (2026-12-01): pots and jacks soldered, audio patched by the user
 
