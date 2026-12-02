@@ -90,3 +90,6 @@ Shared tools stay in `../../opt/`. Use `tools/kicad-project.json` (carrier) and
 `research/`. Placement and routing are manual, group by group, straight on the boards (root
 `AGENTS.md`); once that starts, do not rerun `tools/build_layout.py`. No merges, pushes, orders or
 uploads.
+
+Holes under 0.3 mm on the carrier: the 36 x 0.2 / 0.5 mm PCM3168A thermal holes. Exported before the root 0.3 mm hole rule and inside JLCPCB's free range
+(4-layer, >= 0.5 mm pads): do not re-route just for this, bring them to 0.3 mm when the board is next changed.

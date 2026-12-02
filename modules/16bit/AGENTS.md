@@ -73,3 +73,6 @@ Module paths are module-relative.
 Shared tools stay in `../../opt/`. Use `tools/kicad-project.json` for doctor/check.
 Raw reports and caches go in the ignored `research/`. Bread Modular is read-only.
 No merges, pushes, orders or uploads.
+
+Holes under 0.3 mm: the nine 0.25 / 0.6 mm RP2350 exposed-pad thermal vias. Exported before the root 0.3 mm hole rule and inside JLCPCB's free range
+(4-layer, >= 0.5 mm pads): do not re-route just for this, bring them to 0.3 mm when the board is next changed.
