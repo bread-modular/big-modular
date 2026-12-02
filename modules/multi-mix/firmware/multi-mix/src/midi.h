@@ -7,7 +7,10 @@
 // Nothing piles up while no program reads the ports (Linux polls the endpoint
 // only while one is open): the knobs send only when the endpoint has no
 // transfer waiting (a changed knob keeps just its latest value meanwhile), and
-// jack messages are dropped once a transfer has waited HOST_IDLE_MS.
+// jack messages are dropped once a transfer has waited HOST_IDLE_MS. An empty
+// (zero-length) transfer keeps the endpoint probed while nothing else goes out;
+// when the host takes one after not reading (a program opened the port), every
+// knob's CC goes out (knobs_request_dump).
 #ifndef MIDI_H_
 #define MIDI_H_
 
@@ -23,7 +26,8 @@ bool midi_knobs_ready(void);
 // Writes up to `n` USB-MIDI packets (knobs cable) when midi_knobs_ready();
 // returns how many went into the FIFO.
 uint32_t midi_knobs_write(const uint8_t packets[][4], uint32_t n);
-// The host took a MIDI IN transfer within the last HOST_IDLE_MS.
+// The host took a MIDI IN transfer within the last HOST_IDLE_MS (none since the
+// mount: not reading).
 bool midi_host_reading(void);
 
 // Console: one status line, and the last bytes from the jack.

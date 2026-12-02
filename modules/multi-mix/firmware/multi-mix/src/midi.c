@@ -15,6 +15,12 @@
 // messages are then dropped instead of queued, so a program opening the port
 // later does not get a burst of old notes.
 #define HOST_IDLE_MS 100u
+// While nothing else goes out, a zero-length transfer is queued on the MIDI IN
+// endpoint this long after the last one was taken: it carries no MIDI (the
+// host's driver gets 0 bytes), but it waits while no program reads the port
+// and is taken as soon as one opens it. That change (not reading -> reading)
+// sends every knob's CC, so a DAW opening the port learns where the knobs are.
+#define PROBE_MS 20u
 
 // Jack bytes, USART1 RX interrupt -> main loop (single producer / consumer)
 #define RING_SIZE 256u   // power of two: 82 ms of back-to-back MIDI
@@ -25,8 +31,11 @@ static volatile uint8_t last[16];
 static volatile uint32_t last_pos;
 
 // Counters (main loop)
-static uint32_t jack_packets, jack_dropped, jack_unread, host_packets, host_dumps;
-static uint32_t ep_free_ms;   // last time the MIDI IN endpoint was seen without a waiting transfer
+static uint32_t jack_packets, jack_dropped, jack_unread, host_packets, host_dumps, host_opens, probes;
+// MIDI IN endpoint: had a transfer waiting when last looked at; last time a
+// waiting transfer was seen taken (since the mount: ep_taken)
+static bool ep_was_busy, ep_taken, host_was_reading;
+static uint32_t ep_taken_ms;
 static midi_sysex_t host_sysex;
 
 static midi_stream_t jack_stream;   // parser state (main loop)
@@ -69,8 +78,24 @@ static bool ep_busy(void) {
   return usbd_edpt_busy(0, EPNUM_MIDI_IN);
 }
 
+// Called before every use of the endpoint state: a transfer seen waiting and
+// then gone was taken by the host. (Transfers chained in the USB callback are
+// not seen one by one; the endpoint is free again once the FIFO is empty.)
+static void ep_poll(void) {
+  if (!tud_mounted()) {
+    ep_was_busy = ep_taken = false;
+    return;
+  }
+  bool const busy = ep_busy();
+  if (ep_was_busy && !busy) {
+    ep_taken = true;
+    ep_taken_ms = board_millis();
+  }
+  ep_was_busy = busy;
+}
+
 bool midi_host_reading(void) {
-  return tud_mounted() && board_millis() - ep_free_ms < HOST_IDLE_MS;
+  return tud_mounted() && ep_taken && board_millis() - ep_taken_ms < HOST_IDLE_MS;
 }
 
 static void send_jack(uint8_t cin, uint8_t b0, uint8_t b1, uint8_t b2) {
@@ -85,6 +110,7 @@ static void send_jack(uint8_t cin, uint8_t b0, uint8_t b1, uint8_t b2) {
 }
 
 bool midi_knobs_ready(void) {
+  ep_poll();
   return tud_mounted() && !ep_busy();
 }
 
@@ -93,8 +119,30 @@ uint32_t midi_knobs_write(const uint8_t packets[][4], uint32_t n) {
   return tud_midi_n_packet_write_n(0, &packets[0][0], n);
 }
 
+// The zero-length probe (PROBE_MS), when the endpoint has nothing waiting.
+static void probe(void) {
+  static uint8_t none[4] __attribute__((aligned(4)));   // DMA address only, 0 bytes sent
+  if (!tud_mounted() || ep_busy()) return;
+  if (ep_taken && board_millis() - ep_taken_ms < PROBE_MS) return;
+  if (!usbd_edpt_claim(0, EPNUM_MIDI_IN)) return;
+  if (usbd_edpt_xfer(0, EPNUM_MIDI_IN, none, 0, false)) {
+    probes++;
+    ep_was_busy = true;
+  } else {
+    usbd_edpt_release(0, EPNUM_MIDI_IN);
+  }
+}
+
 void midi_task(void) {
-  if (!tud_mounted() || !ep_busy()) ep_free_ms = board_millis();
+  ep_poll();
+  // A program opened the port: every knob's CC (knobs.c sends it once the
+  // endpoint is free).
+  bool const reading = midi_host_reading();
+  if (reading && !host_was_reading) {
+    host_opens++;
+    knobs_request_dump();
+  }
+  host_was_reading = reading;
   while (ring_rd != ring_wr) {
     midi_stream_byte(&jack_stream, ring[ring_rd & (RING_SIZE - 1u)], send_jack);
     ring_rd++;
@@ -112,6 +160,7 @@ void midi_task(void) {
       knobs_request_dump();
     }
   }
+  probe();
 }
 
 void midi_print_status(void) {
@@ -120,8 +169,10 @@ void midi_print_status(void) {
                  (unsigned long) rx_bytes, (unsigned long) rx_overruns, (unsigned long) rx_framing,
                  (unsigned long) rx_ring_full, (unsigned long) jack_packets, (unsigned long) jack_dropped,
                  (unsigned long) jack_unread);
-  console_printf("       host reading the MIDI IN endpoint: %s; from the host %lu packets, knob dump requests %lu\r\n",
-                 midi_host_reading() ? "yes" : "no", (unsigned long) host_packets, (unsigned long) host_dumps);
+  console_printf("       host reading the MIDI IN endpoint: %s (port opened %lu times: every knob sent; %lu empty probes);"
+                 " from the host %lu packets, knob dump requests %lu\r\n",
+                 midi_host_reading() ? "yes" : "no", (unsigned long) host_opens, (unsigned long) probes,
+                 (unsigned long) host_packets, (unsigned long) host_dumps);
 }
 
 void midi_print_last(void) {

@@ -156,7 +156,7 @@ static void cmd_status(void) {
       TDM_ORDER_WAIT_US, (unsigned long) tdm_err_order);
   tdm_order_wait_max = 0;
   out("Knobs: %d of %d set from the console (`knobs`), CCs sent %lu, replaced before the host read them %lu,"
-      " dumps on request %lu\r\n",
+      " dumps (port opened or requested) %lu\r\n",
       knobs_overridden(), MIX_KNOBS,
       (unsigned long) knobs_cc_sent, (unsigned long) knobs_cc_merged, (unsigned long) knobs_dumps);
   midi_print_status();
