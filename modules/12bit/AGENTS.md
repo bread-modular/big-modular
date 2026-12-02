@@ -34,3 +34,6 @@ Raw reports and caches go in the ignored `research/`. Routing follows the root m
 divide-and-conquer rules; now that it is routed the native PCB owns placement and copper and
 `tools/build_layout.py` must not be rerun over it (it refuses a board with tracks).
 No merges, pushes, orders or uploads.
+
+U2 is still the single MCP6001 (C29429, plain Extended). The root parts rule prefers the MCP6002 (C7377):
+swap it only when the user asks, it is a schematic + routing change.

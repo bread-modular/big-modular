@@ -83,3 +83,7 @@ Shared tools stay in `../../opt/`. `tools/kicad-project.json` / `kicad-project-m
 profiles of the two boards (shared `check` runs since P1).
 Raw reports go in the ignored `research/`. Placement and routing are manual, group by
 group, straight on the boards (root `AGENTS.md`); the through-hole parts stay where they are. No merges, pushes, orders or uploads.
+
+Holes under 0.3 mm on the carrier: the 36 x 0.2 / 0.5 mm PCM3168A thermal holes and ten 0.2 / 0.5 mm routed
+vias at the codec. Exported before the root 0.3 mm hole rule and inside JLCPCB's free range
+(4-layer, >= 0.5 mm pads): do not re-route just for this, bring them to 0.3 mm when the board is next changed.
