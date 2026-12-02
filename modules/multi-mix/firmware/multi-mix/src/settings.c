@@ -30,9 +30,9 @@ static uint32_t save_us;
 void settings_defaults(settings_t *s) {
   memset(s, 0, sizeof(*s));
   strcpy(s->name, SETTINGS_NAME_DEFAULT);
-  s->pot = KNOB_LAW_LIN;
-  s->cc = KNOB_LAW_LIN;
-  s->rtn[0] = s->rtn[1] = MIX_RTN_BOTH;
+  s->pot = KNOB_LAW_LIN;            // mix gain = p
+  s->cc = KNOB_LAW_ILOG;            // CC = 127 x cbrt(p): a DAW fader follows about the travel of the mix
+  s->rtn[0] = s->rtn[1] = MIX_RTN_JACK;   // returns from the RTN jacks only, host RTN channels ignored
 }
 
 const char *settings_name_check(const char *name) {
@@ -51,6 +51,13 @@ static bool valid(settings_t const *s) {
   return s->name[SETTINGS_NAME_MAX] == 0 && !settings_name_check(s->name) &&
          (s->pot == KNOB_LAW_LIN || s->pot == KNOB_LAW_LOG) && s->cc < KNOB_LAWS && s->rtn[0] >= MIX_RTN_JACK &&
          s->rtn[0] <= MIX_RTN_BOTH && s->rtn[1] >= MIX_RTN_JACK && s->rtn[1] <= MIX_RTN_BOTH;
+}
+
+// Same settings: the name compared as a string, so bytes after its NUL (left
+// over from a longer name in the live copy) do not count.
+static bool same(settings_t const *a, settings_t const *b) {
+  return !strncmp(a->name, b->name, sizeof(a->name)) && a->pot == b->pot && a->cc == b->cc &&
+         a->rtn[0] == b->rtn[0] && a->rtn[1] == b->rtn[1];
 }
 
 static void to_rec(settings_t const *s, settings_rec_t *r) {
@@ -104,8 +111,8 @@ bool settings_saved(void) {
   return !memcmp(&r, board_settings(), sizeof(r));
 }
 
-bool settings_save(void) {
-  if (!valid(&settings)) return false;
+settings_save_t settings_save(void) {
+  if (!valid(&settings)) return SETTINGS_SAVE_INVALID;
   settings_rec_t r;
   to_rec(&settings, &r);
   if (memcmp(&r, board_settings(), sizeof(r))) {
@@ -115,11 +122,12 @@ bool settings_save(void) {
     bool const ok = board_settings_write(&r, sizeof(r));
     save_us = board_settings_write_us;
     audio_restart(0);
-    if (!ok) return false;
+    if (!ok) return SETTINGS_SAVE_FLASH;
   }
   // Read back as at start-up: the record must decode to the live settings.
   settings_t back;
-  return from_flash(&back) == SETTINGS_FROM_FLASH && !memcmp(&back, &settings, sizeof(back));
+  if (from_flash(&back) != SETTINGS_FROM_FLASH || !same(&back, &settings)) return SETTINGS_SAVE_VERIFY;
+  return SETTINGS_SAVE_OK;
 }
 
 uint32_t settings_save_us(void) {
