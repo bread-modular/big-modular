@@ -21,8 +21,8 @@ NE5532 op-amps and a resistor-divider reference instead of the VCOM buffer), MCU
 board S1/R2 unchanged (both 4-layer).** ERC 0, native DRC 0 violations / 0 unconnected / parity 0 on
 both boards, no vias in SMD pads; JLCPCB export in `jlcpcb/` (`main/` carrier 88 parts + panel, `mcu/`
 23 parts; Economic PCBA, carrier bottom, MCU board top; see `jlcpcb/README.md`); not
-supplier-accepted, S5 not built. Firmware 1.1.0 in `firmware/` ([README](firmware/README.md)) is for
-the first (CS4270) boards; the CS4272 driver is not written yet.
+supplier-accepted, S5 not built. Firmware 1.1.1 in `firmware/` ([README](firmware/README.md); 1.1.0 is what the
+first board was tested with, 1.1.1 is compiled only) is for the first (CS4270) boards; the CS4272 driver is not written yet.
 
 Scoped repair details and test limits: [USB / output-resistor repair](docs/usb-output-fix.md).
 

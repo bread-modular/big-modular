@@ -38,4 +38,17 @@ bool codec_read(uint8_t reg, uint8_t *val);
 bool codec_write(uint8_t reg, uint8_t val);
 const char *codec_state_name(codec_state_t s);
 
+// I2C transfers that failed (`status`): each one is followed by a bus clear and
+// a peripheral reset. `step` of the last one: 1 bus not free, 2 START,
+// 3 address + W, 4 register address, 5 value, 6 bus not free before the read,
+// 7 START of the read, 8 address + R, 9 data byte; STAR1 / STAR2 / CTLR1 as they
+// were then.
+typedef struct {
+  uint32_t fails;         // failed transfers
+  uint8_t step;
+  uint16_t star1, star2, ctlr1;
+  uint32_t ms;            // board_millis() of the last failed transfer
+} codec_i2c_t;
+extern codec_i2c_t codec_i2c;
+
 #endif

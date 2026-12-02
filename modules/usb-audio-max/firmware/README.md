@@ -88,7 +88,10 @@ reads the result from the codec's I2C address (ADR1 = buffered LINK_N; the MCU b
 | S2 carrier | 0x44 | Clock master (no link on that board) |
 
 While it runs, the codec is read once a second: a ribbon plugged into CLK IN moves the address, the audio
-restarts and the unit is found a slave (the ADC is never made a master against the link receiver).
+restarts and the unit is found a slave (the ADC is never made a master against the link receiver). Since
+1.1.1 a read that fails is tried 3 times, then the other S3 address is tried: an answer there restarts the
+audio at once (`Last: codec address changed ...`), no answer at either address only after 3 checks in a row
+(3 s, `Last: codec stopped answering on I2C, restarted`).
 
 Open, needs a linked pair on the bench: starting the TDM slaves on a clock that is already running. The
 CH32V307 I2S slaves start their words on the first BCK edge after they are enabled (`tdm.h`); as a master
@@ -104,7 +107,7 @@ Open the CDC port (e.g. `picocom /dev/ttyACM0`) and press Enter, or use `tools/c
 
 | Command | |
 |---|---|
-| `status` / Enter | firmware, uptime + last reset cause, USB (+ VBUS dips / unplugs), codec, TDM frame position, calibration summary, stream buffers + feedback, error counters, iso packets / missed since the last status, worker timing, output sources |
+| `status` / Enter | firmware, uptime + last reset cause, USB (+ VBUS dips / unplugs), codec, TDM frame position, calibration summary, stream buffers + feedback, error counters, the reason of the last audio restart (`Last:`), codec I2C failures (`I2C:`, 1.1.1), iso packets / missed since the last status, worker timing, output sources |
 | `meter` | toggle a 2 Hz line: frame rate, IN 1-6 mean and peak-to-peak volts (calibrated) |
 | `cal`, `cal in`, `cal out`, `cal ref <n> <volts>`, `cal erase`, `looptest` | calibration (above) |
 | `tone [n\|all]` | 1 kHz sine at half scale on OUT n (default all) instead of USB |
@@ -113,6 +116,7 @@ Open the CDC port (e.g. `picocom /dev/ttyACM0`) and press Enter, or use `tools/c
 | `regs` | PCM3168A registers 40h-5Eh (45h = DAC zero flags, 56h = ADC overflow flags) |
 | `raw` / `align` | 24 received TDM words / measure the frame position again with the bit maps |
 | `misses` | the USB events captured up to the first missed iso packet since the last `misses` (time, microframe, token / endpoint, NAK flag, length) |
+| `i2cfail <n>` | bench test (1.1.1): the next n codec I2C transfers fail without touching the bus. 1-8 must not restart the audio, 9 (three codec checks of three tries) must |
 | `restart [s]`, `reboot`, `dfu`, `blwrite` | as modules/usb-audio (`dfu` / `blwrite` are used by `flash.sh`; `blwrite` receives into the IN ring, the audio stops meanwhile) |
 
 `status` counters, as modules/usb-audio: `OUT underruns` = the host sent too little,
@@ -181,3 +185,23 @@ DOUT2 / DIN2), OUT 1 / OUT 2 calibration (unpatched in this run).
 Codec address probing (0x47 / 0x45 / 0x44) and the clock-link handling above. Compiled only: not
 flashed, not run on the S2 board (it should find 0x44 after two unanswered probes), and there is no S3
 carrier yet.
+
+### Firmware 1.1.1 (2026-12-02): the modules/multi-mix codec I2C fix
+
+1.1.0's once-a-second codec read is the code that gave modules/multi-mix a click + 0.7 s of silence about
+every 20-30 min of USB streaming (its `firmware/README.md`, 0.4.3: `codec_read()` set the ACK bit again
+while its STOP was still going out; with an interrupt in that read-modify-write of `CTLR1` a second STOP
+request stayed pending, every read after it failed, and one failed read restarted the audio). The first
+board runs 1.0.1, which has no such check, so it never had this dropout; 1.1.0 would have.
+
+- `src/codec.c`: the multi-mix 0.4.3 I2C transfers, the same code (ACK never enabled, `CTLR1` not written
+  while a STOP is pending, a START waits for STOP + BUSY clear, flags polled in `STAR1` only, bus clear +
+  peripheral reset after a failed transfer). An address that does not answer while the codec is looked for
+  is not counted as a failed transfer.
+- `src/audio.c`: the check as described under Clock link (3 tries, the other S3 address, 3 checks in a row).
+- `status` has the `I2C:` line, `i2cfail <n>` is the bench test.
+
+Clean `./compile.sh` without warnings (application text 65,956 bytes). **Compiled only, not flashed**: no
+usb-audio-max board was connected. To check on a board: `status` (`I2C: failed transfers 0`), `regs` in a
+loop while streaming, `i2cfail 6` (no restart) and `i2cfail 9` (one restart), and on an S3 carrier a ribbon
+into CLK IN (restart within about 1 s, then found a slave).

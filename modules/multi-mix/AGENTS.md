@@ -77,6 +77,17 @@ are relative to the module.
   no-backlog checked with `amidi`; PC OUT on USB 1 / 2 within 0.5 % of the module's OUT peak (7-bit CCs), tone
   1.000 V, IN 2 straight 1:1; streaming clean. MIDI IN still not tried with a source.
 
+- **Firmware 0.4.3** (2026-12-02, uncommitted, `firmware/README.md`; 0.4.0-0.4.2 are described there too): fixes
+  the click + about 0.7 s of silence the user had in a set (about every 20-30 min of USB streaming). It was the
+  firmware restarting the codec after one failed read of its once-a-second I2C check; the read failed because
+  `CTLR1` was written while a STOP was pending, which left a second STOP request behind (an interrupt race, so
+  only under USB streaming load). `src/codec.c` I2C transfers rewritten (ACK never enabled, `STAR2` read only to
+  clear ADDR, bus clear + peripheral reset after a failed transfer), the restart needs 3 failed checks in a row,
+  `status` has an `I2C:` line, `i2cfail <n>` is the bench test. Flashed on the first board: 164,207 reads while
+  streaming, 0 failed (0.4.1: 9 in 18,693); then 30 min with the user playing into it: 0 restarts, every counter 0,
+  no gap in the recording. Ported to modules/usb-audio-max 1.1.1 (same code and check) and
+  modules/usb-audio 1.1.1 (same read, no check): both compiled only, not flashed.
+
 ## Boundaries
 
 Shared tools stay in `../../opt/`. `tools/kicad-project.json` / `kicad-project-mcu.json` are the shared-tool

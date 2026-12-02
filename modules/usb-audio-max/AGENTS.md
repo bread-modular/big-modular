@@ -24,7 +24,10 @@ Module paths are module-relative.
   C47546; C211-C216 moved from pre-order C33353 to C107043; every code free stock > need, minimum order 1), `mcu/`
   unchanged. **Firmware 1.1.0** finds the codec address and runs as a master; a linked (slave) unit is detected but
   **not started** (TDM slaves cannot be armed on a clock that already runs; planned BCK-counter start in
-  `firmware/README.md`), compiled, not flashed. Not built; link signal quality, slave start, JLC preview open.
+  `firmware/README.md`), compiled, not flashed. **Firmware 1.1.1** (2026-12-02, uncommitted): the
+  modules/multi-mix 0.4.3 codec I2C fix (1.1.0's once-a-second codec read could fail under USB streaming and one
+  failed read restarted the audio: a click + silence; the first board's 1.0.1 has no such check), compiled, not
+  flashed. Not built; link signal quality, slave start, JLC preview open.
 - **S2 schematics, final** (2026-11-05), ERC 0 both: carrier `hardware/usb-audio-max.kicad_sch` (±12 V power,
   2 x 33R + discrete LM358/BCP56 regulator (REF5050 reference, MMBT3904 current limit) -> +5VA (precision DC
   reference for every channel), FB2 + 2.2R input filter -> TPS562208 FCCM buck (~580 kHz at every load, molded

@@ -27,6 +27,9 @@ static const uint8_t jack_slot[AUDIO_JACK_OUTS] = {4, 2, 3, 0, 1};
 static audio_state_t state = AUDIO_STOPPED;
 static uint32_t retry_at, settle_at, restarts;
 static int align_tries;
+// Codec checks failed in a row (audio_task); the audio restarts at CODEC_SILENT_CHECKS.
+#define CODEC_SILENT_CHECKS 3
+static int codec_silent;
 static const char *last_error = "";
 // Audio passes between USB and the codec (frame position known).
 static volatile bool live;
@@ -398,6 +401,7 @@ static void go_stopped(void) {
   // TDM is stopped: the mixer's ADC pairing starts over with the next start.
   adc_fresh[0] = adc_fresh[1] = false;
   mix_synced = false;
+  codec_silent = 0;
   state = AUDIO_STOPPED;
 }
 
@@ -483,11 +487,17 @@ void audio_task(void) {
     retry_at = now + 200;
     return;
   }
-  // Once a second, see that the codec still answers.
+  // Once a second, see that the codec still answers. The stream has its own
+  // checks (tdm_check: a codec that has reset stops its clocks), so only a codec
+  // that stays silent for CODEC_SILENT_CHECKS checks in a row (each one tries
+  // CODEC_ALIVE_TRIES times) restarts the audio: up to 0.4.2 one failed read
+  // did, a click and about a second of silence each time.
   static uint32_t alive_at;
   if ((int32_t) (now - alive_at) >= 0) {
     alive_at = now + 1000;
-    if (!codec_alive()) {
+    if (codec_alive()) {
+      codec_silent = 0;
+    } else if (++codec_silent >= CODEC_SILENT_CHECKS) {
       last_error = "codec stopped answering on I2C, restarted";
       tdm_stop();
       codec_stop();

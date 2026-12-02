@@ -46,7 +46,7 @@ Open the CDC port (e.g. `picocom /dev/ttyACM0`, `screen /dev/ttyACM0`) and press
 
 | Command | |
 |---|---|
-| `status` / Enter | firmware, USB speed, codec state / chip ID / rate, input offsets, I2S, stream and buffer state, feedback, error counters (below) |
+| `status` / Enter | firmware, USB speed, codec state / chip ID / rate, input offsets, I2S, stream and buffer state, feedback, error counters (below), codec I2C failures (`I2C:`, 1.1.1) |
 | `meter` | toggle a 2 Hz line: measured LRCK, IN / OUT DC and peak volts |
 | `cal` | measure the input DC offsets and save them (unpatch IN 1/2 first; the audio stops for a moment). `cal erase` forgets the saved offsets |
 | `tone` | toggle a 1 kHz test tone at half scale on OUT 1/2 instead of the USB audio |
@@ -100,6 +100,26 @@ time, every 10 ms window of the recording fitted against the sine:
 - Offsets: the same values after three resets; `cal` saves them and they
   survive a reset; `cal` with a tone on the inputs is rejected after 10 s and
   the old offsets stay; `cal erase` returns to the power-up measurement.
+
+## Firmware 1.1.1 (2026-12-02): codec I2C transfers as modules/multi-mix 0.4.3
+
+modules/multi-mix had a click + 0.7 s of silence about every 20-30 min of USB streaming: its once-a-second
+codec read failed and restarted the audio (its `firmware/README.md`, 0.4.3). The cause was in the I2C read
+this firmware shares: `codec_read()` set the ACK bit again while its STOP was still going out, and with an
+interrupt in that read-modify-write of `CTLR1` a second STOP request stayed pending, so every transfer
+after it failed until the peripheral was reset.
+
+- **This firmware never had that dropout**: it reads the codec only at a codec start (chip ID) and for
+  `regs`, not while it plays, and a failed read restarts nothing. The worst case here was a codec start
+  2 s late (`Last: no I2C answer at 0x48`, then the retry resets the bus) or `regs` failing until the next
+  restart.
+- `src/codec.c` now has the multi-mix transfers for the CS4270 sequence (MAP write, STOP, one-byte read):
+  ACK never enabled, `CTLR1` not written while a STOP is pending, each START waits for STOP + BUSY clear,
+  flags polled in `STAR1` only, bus clear + peripheral reset after a failed transfer. `status` has an `I2C:`
+  line (failed transfers; step and registers of the last one).
+- Clean `./compile.sh` without warnings (application text 50,456 bytes). **Compiled only, not flashed**: no
+  usb-audio board was connected. To check on a board: codec found at power-up, `regs` in a loop while
+  streaming, `status` with `I2C: failed transfers 0`.
 
 ## Not done / limits
 

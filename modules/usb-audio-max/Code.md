@@ -124,6 +124,8 @@
 - 12HP FR4 panel DRC 0, its 14 jack holes coaxial with the carrier jacks; printed panel regenerated.
 - JLCPCB `main/` set re-exported, strict-live audit and free-stock check: `jlcpcb/README.md`.
 - Firmware 1.1.0 (codec address probing, no start as a link slave) compiled, not flashed.
+- Firmware 1.1.1 (2026-12-02: the modules/multi-mix 0.4.3 codec I2C fix on 1.1.0, `firmware/README.md`)
+  compiled, not flashed.
 - Not done: nothing of S3 is built; link signal quality, the slave-mode TDM start, JLCPCB part /
   rotation preview. The MCU board files are unchanged.
 
