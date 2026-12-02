@@ -190,6 +190,15 @@ def din512h_footprint():
 THERMAL_VIA_DRILL = {'QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias': (0.2, 0.3, 9)}
 
 
+def inset_usb_silk(data, instances=1):
+    # At the rear wall local y=3.65 is Edge.Cuts. Keep the shell outline
+    # on Fab; pull only its three front silkscreen strokes onto the PCB.
+    pattern = rb'(\((?:start|end) -?4\.7 )3\.9(\))'
+    data, n = re.subn(pattern, rb'\g<1>3.2\2', data)
+    assert n == 4 * instances, n
+    return data
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -214,6 +223,9 @@ def main():
         edit = 'byte copy, unedited'
         if src.parent == PINNED_16BIT:
             edit = f'byte copy of the modules/16bit pinned footprint (its edits: {pinned[name].get("edits")})'
+        if name == 'USB_C_Receptacle_HRO_TYPE-C-31-M-12':
+            data = inset_usb_silk(data)
+            edit += '; Clock Center: inset the three front silkscreen lines by 0.7 mm; connector lands and shell geometry unchanged'
         if name in THERMAL_VIA_DRILL:
             old, new, count = THERMAL_VIA_DRILL[name]
             text, n = re.subn(rf'\(drill {old}\)', f'(drill {new})', data.decode())

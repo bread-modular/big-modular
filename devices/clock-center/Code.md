@@ -1,10 +1,11 @@
-# clock-center contract (S5 schematics, P7 placement and print-ready enclosure)
+# clock-center contract (main S6/P10, USB S4/P9, panel S5/P8; P7 enclosure)
 
 | | |
 |---|---|
 | KiCad projects | `hardware/clock-center.kicad_{pro,sch}` (main board), `hardware/clock-center-panel.kicad_{pro,sch}` (front panel board), `hardware/clock-center-usb.kicad_{pro,sch}` (USB board, S1.2). The S2 wall and IN boards are retired (S3; sources in the ignored `research/retired-s2/`) |
 | Libraries | `hardware/CLOCK.kicad_sym`, `hardware/CLOCK.pretty` (+ `PROVENANCE.json`), shared by the three boards |
 | Generators | `tools/build_schematic.py` + `tools/circuit_{main,panel,usb}.py`, `tools/import_footprints.py`, `tools/build_project.py` |
+| Prototype fabrication / assembly | `jlcpcb/README.md` (upload map, checks and open order gates) |
 | Circuit intent and decisions | `docs/spec.md` |
 | Placement / mechanics | `docs/geometry.json` -> `tools/build_layout.py` (P7 boards), `tools/build_enclosure.py` (print-ready box, labels, harnesses + fit check, `enclosure/print/`), `tools/render_product.py` + `tools/render_enclosure.py`, `tools/plot_boards.py` |
 | LCD UI | `tools/render_ui.py` -> `docs/ui/` (screen contract `docs/spec.md` §7.6) |

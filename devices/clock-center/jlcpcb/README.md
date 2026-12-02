@@ -1,9 +1,8 @@
-# clock-center — manufacturing export (main S6 / P9, USB S4 / P8, panel S5 / P8)
+# clock-center — manufacturing export (main S6 / P10, USB S4 / P9, panel S5 / P8)
 
-Exported on 2026-12-02 with the shared `opt/kicad-tools/jlcpcb/export.py` exporter, on user direction
-("fix them, do the JLC stock check and adapt and re-export"). First export of this device. Three
-separate PCB orders, two of them with assembly. Never hand-edit these files: change the sources, then
-re-export with the commands at the end.
+Three separate prototype PCB orders, two with top-side assembly. The main and USB packages were regenerated
+on 2026-12-02 with the shared exporter. The unchanged panel package was verified against its sources.
+Use the upload map below; never edit the production files by hand.
 
 Nothing is built or measured. This is not an order approval: the JLCPCB previews (part matches, pin 1,
 rotations, DFM) are still to be checked by hand.
@@ -55,7 +54,31 @@ assembled parts are on one side.
 The exporter excluded exactly these refs as "Do not populate": 22 on the main board, 2 on the USB board,
 10 on the panel (`*/board/export-report.json`). Mounting holes carry no reference in the BOM.
 
-## Changes in P9 (main board, the reason for this export)
+## Current fabrication review — main P10, USB P9, panel P8 (2026-12-02)
+
+- **Main:** C27 is the 10 µF bulk capacitor across the RP2350B's +3V3 supply, not its +1V1 regulator output.
+  Pad 1 now sits at the bend of the supply feed; the front-copper path from pad centre to U3 pin 60 is
+  **7.7 mm instead of 19.8 mm**. The GND pad has its own 1.25 mm connection to a via outside the pad. The
+  pin decouplers and regulator loop were left alone. C3 stays at the LDO input, C44 at the MIDI buffers and
+  C45 at the LCD header. No schematic, BOM, connector placement or outline change. 699 tracks / 77 vias.
+- **USB:** inset the edge-facing silkscreen of J1/J2 by 0.7 mm in the pinned footprint and board. No changes
+  to shell position, lands, slots or copper. **Panel:** no changes.
+- **All three:** native KiCad 10.0.8 ERC, DRC (including refill, warnings and exclusions), opens and schematic
+  parity all zero, including on a check copy with the five inherited optional rules enabled. Independent
+  XML/pad comparison: USB exact; main has only three escaped slashes in NC names (U3 pins 54/55/58);
+  panel adds only the four board-only, netless NPTH LCD mounting holes MH1–MH4. No electrical differences.
+- Main: one bottom GND contour, closest component courtyard to edge 1.005 mm, closest SMD copper to a hand-
+  soldered connector pad 2.05 mm. No routed via overlaps an SMD pad. The footprint's own thermal holes remain.
+- Verified the three source/export manifests, upload ZIP copies and all 11 members of each ZIP against the
+  unpacked files. Drill and paste counts match the boards; BOM refs, part counts, positions, rotations and
+  assembly sides match the PCB footprints. Only C27 moved in the CPL. The two missing stock 3D models still
+  prevent the shared full-project check on this host; no enclosure fit or bench test is claimed.
+- **Stock rechecked at export, 10:09 UTC:** all 36 exact BOM codes/MPNs have free stock for five sets, minimum
+  purchase 1. Lowest free stock: 1,681 H11L1SM (five fitted). Recheck stock, attrition, Gerbers, drill/slots,
+  pin 1 and rotations in the supplier preview before ordering. On first articles, check +3V3/+1V1 start-up
+  and ripple under load; the pin 64/68/69 placement compromise described below is unchanged.
+
+## Changes in P9 (historical main-board layout)
 
 - **100n capacitors at the RP2350B pins.** C11 at pin 24, C13 at pin 41 and C14 at pin 50 now sit 0.5..1.3 mm
   from their pin (they were grouped 8..12 mm away on the +3V3 feed). C19 and C15 are on the feed 3.3 and
@@ -87,7 +110,7 @@ catalog MPN equals the BOM MPN: **no pre-order part, nothing had to be swapped.*
 
 Public stock is not a reservation: check again right before ordering.
 
-## Checks at the export (2026-12-02)
+## Checks at the first (P9 main / P8 USB) export (2026-12-02)
 
 - Native `kicad-cli` ERC, every check on: 0 on all three schematics (`research/erc/*-p9.json`).
 - Native DRC, all severities, with schematic parity, fresh refill and saved fills: main 0 / unconnected 0 /
@@ -109,7 +132,7 @@ Public stock is not a reservation: check again right before ordering.
 ## Reproduce from the repository root
 
 ```sh
-python3 -B devices/clock-center/research/route/route_main.py     # rebuilds the routed main board from its base
+# Start with the checked-in, routed hardware/*.kicad_pcb files. Do not rebuild the unrouted bases.
 
 for s in main:clock-center usb:clock-center-usb panel:clock-center-panel; do
   d=${s%%:*}; b=${s##*:}
@@ -126,10 +149,7 @@ for d in main usb; do
      devices/clock-center/jlcpcb/$d/assembly/
 done
 
-python3 -B devices/clock-center/research/jlc-p9/free_stock.py \
-  devices/clock-center/jlcpcb/main/board/bom.csv devices/clock-center/jlcpcb/usb/board/bom.csv
-(cd devices/clock-center && python3 -B research/jlc-p9/verify_export.py)
 ```
 
-The routing and check scripts live in the ignored `research/` folder of the workspace that made this
-export. `tools/build_layout.py` only makes the unrouted bases: never run it over the routed boards.
+The prior P9 routing script and one-off research checks are not part of a fresh checkout. The routed
+native boards are authoritative. `tools/build_layout.py` only makes the unrouted bases.

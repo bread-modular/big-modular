@@ -9,9 +9,9 @@
 	(paper "A4")
 	(title_block
 		(title "Big Modular - Clock Center USB board")
-		(rev "P8")
+		(rev "P9")
 		(company "Big Modular")
-		(comment 1 "S4 schematic / P8: placed and routed by hand (research/route/route_usb.py); J3 / J4 Preci-Dip DNP - not built")
+		(comment 1 "S4 / P9: rear connector silk inset; P8 copper unchanged; J3 / J4 Preci-Dip DNP - not built")
 		(comment 2 "Rear edge = main rear edge: USB-C PC (J2) + POWER (J1). J3 / J4 Preci-Dip pins on B into main J6 / J7")
 		(comment 3 "Two M3 x 8 hex standoffs (H1 / H2 over main H7 / H8). Geometry contract: docs/geometry.json usb_pcb")
 	)
@@ -1198,7 +1198,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 4.7 2)
-			(end 4.7 3.9)
+			(end 4.7 3.2)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1217,8 +1217,8 @@
 			(uuid "29e914a6-1291-4107-8fac-61e2fb80f13f")
 		)
 		(fp_line
-			(start -4.7 3.9)
-			(end 4.7 3.9)
+			(start -4.7 3.2)
+			(end 4.7 3.2)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1228,7 +1228,7 @@
 		)
 		(fp_line
 			(start -4.7 2)
-			(end -4.7 3.9)
+			(end -4.7 3.2)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3211,7 +3211,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 4.7 2)
-			(end 4.7 3.9)
+			(end 4.7 3.2)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3230,8 +3230,8 @@
 			(uuid "6645656e-9608-4a76-ba95-3c6ce0e86696")
 		)
 		(fp_line
-			(start -4.7 3.9)
-			(end 4.7 3.9)
+			(start -4.7 3.2)
+			(end 4.7 3.2)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3241,7 +3241,7 @@
 		)
 		(fp_line
 			(start -4.7 2)
-			(end -4.7 3.9)
+			(end -4.7 3.2)
 			(stroke
 				(width 0.12)
 				(type solid)

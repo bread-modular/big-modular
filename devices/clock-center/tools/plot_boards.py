@@ -1,4 +1,4 @@
-"""Plot the P9 main board and the P8 USB / panel boards to PNG for docs/renders (KiCad's Python + kicad-cli + rsvg-convert).
+"""Plot the P10 main, P9 USB and P8 panel boards to PNG for docs/renders (KiCad's Python + kicad-cli + rsvg-convert).
 
 Run from devices/clock-center:  python3 -B tools/plot_boards.py
 
@@ -18,8 +18,8 @@ HW = MODULE / 'hardware'
 RES = MODULE / 'research/render/pcb'
 DOCS = MODULE / 'docs/renders'
 BOARDS = {  # board -> (png name, layers, px per mm)
-    'clock-center': ('main-board-p9', 'B.Cu,F.Cu,F.SilkS,F.Fab,F.CrtYd,Dwgs.User,Edge.Cuts', 9),
-    'clock-center-usb': ('usb-board-p8', 'F.Cu,B.Cu,F.Fab,B.Fab,F.SilkS,Dwgs.User,Edge.Cuts', 20),
+    'clock-center': ('main-board-p10', 'B.Cu,F.Cu,F.SilkS,F.Fab,F.CrtYd,Dwgs.User,Edge.Cuts', 9),
+    'clock-center-usb': ('usb-board-p9', 'F.Cu,B.Cu,F.Fab,B.Fab,F.SilkS,Dwgs.User,Edge.Cuts', 20),
     'clock-center-panel': ('panel-board-p8', 'B.Cu,F.Cu,F.SilkS,F.Fab,Dwgs.User,Edge.Cuts', 9),
 }
 
