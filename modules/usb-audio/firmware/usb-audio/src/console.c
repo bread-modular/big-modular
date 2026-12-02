@@ -96,6 +96,12 @@ static void cmd_status(void) {
       (unsigned long) i2s_err_udr, (unsigned long) i2s_err_slip, (unsigned long) i2s_err_stall,
       (unsigned long) i2s_err_late);
   if (st.last_error[0]) out("Last:  %s\r\n", st.last_error);
+  out("I2C:   failed transfers %lu", (unsigned long) codec_i2c.fails);
+  if (codec_i2c.fails) {
+    out(" (last at %lu s: step %u, STAR1 %04X STAR2 %04X CTLR1 %04X)", (unsigned long) (codec_i2c.ms / 1000),
+        codec_i2c.step, codec_i2c.star1, codec_i2c.star2, codec_i2c.ctlr1);
+  }
+  out("\r\n");
 
   static uint32_t iso_ms;
   audio_iso_stats_t iso;

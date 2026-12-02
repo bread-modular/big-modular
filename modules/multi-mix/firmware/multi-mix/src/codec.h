@@ -54,12 +54,30 @@ codec_state_t codec_state(void);
 uint8_t codec_address(void);
 // CLK IN connected (LINK_N low): never call codec_run().
 bool codec_linked(void);
-// One register read: false when the codec no longer answers.
+// One register read, up to CODEC_ALIVE_TRIES tries: false when the codec does
+// not answer any of them.
+#define CODEC_ALIVE_TRIES 3
 bool codec_alive(void);
 bool codec_read(uint8_t reg, uint8_t *val);
 bool codec_write(uint8_t reg, uint8_t val);
 const char *codec_state_name(codec_state_t s);
 // Register that failed the CODEC_BAD_REGS check, and what it read.
 void codec_bad_reg(uint8_t *reg, uint8_t *got, uint8_t *want);
+
+// I2C transfers that failed (`status`): each one is followed by a bus clear and
+// a peripheral reset. `step` of the last one: 1 bus not free, 2 START,
+// 3 address + W, 4 register address, 5 value, 6 repeated START, 7 address + R,
+// 8 data byte, 9 made to fail (codec_i2c_inject); STAR1 / STAR2 / CTLR1 as they
+// were then.
+typedef struct {
+  uint32_t fails;         // failed transfers
+  uint32_t check_fails;   // codec_alive() calls with every try failed
+  uint8_t step;
+  uint16_t star1, star2, ctlr1;
+  uint32_t ms;            // board_millis() of the last failed transfer
+} codec_i2c_t;
+extern codec_i2c_t codec_i2c;
+// Bench test: the next `transfers` transfers fail without touching the bus.
+void codec_i2c_inject(uint32_t transfers);
 
 #endif

@@ -124,6 +124,13 @@ static void cmd_status(void) {
       (unsigned long) tdm_err_udr, (unsigned long) tdm_err_slip, (unsigned long) tdm_err_stall,
       (unsigned long) tdm_err_late);
   if (st.last_error[0]) out("Last:  %s\r\n", st.last_error);
+  out("I2C:   failed transfers %lu, codec checks failed %lu", (unsigned long) codec_i2c.fails,
+      (unsigned long) codec_i2c.check_fails);
+  if (codec_i2c.fails) {
+    out(" (last at %lu s: step %u, STAR1 %04X STAR2 %04X CTLR1 %04X)", (unsigned long) (codec_i2c.ms / 1000),
+        codec_i2c.step, codec_i2c.star1, codec_i2c.star2, codec_i2c.ctlr1);
+  }
+  out("\r\n");
 
   static uint32_t iso_ms;
   audio_iso_stats_t iso;
@@ -358,6 +365,8 @@ static void cmd_help(void) {
       "  cal ref <n> <volts>  after `dc <n> 4`: the meter reading at OUT n (optional)\r\n"
       "  cal erase     forget the calibration\r\n");
   out("  misses        USB events captured up to the first missed iso packet since the last `misses`\r\n");
+  out("  i2cfail <n>   test: the next n codec I2C transfers fail (a codec check tries 3 times, once a second;\r\n"
+      "                3 failed checks in a row restart the audio)\r\n");
   out("  restart [s]   reset + restart codec and TDM (codec held in reset s seconds)\r\n"
       "  reboot        reset the MCU\r\n"
       "  dfu           reset into the DFU bootloader (../flash.sh uses a 1200 baud touch)\r\n"
@@ -444,6 +453,10 @@ static void run(char *cmd) {
     unsigned long const hold = strtoul(cmd + 7, NULL, 10);
     audio_restart((uint32_t) (hold > 60 ? 60 : hold) * 1000);
     out("codec restart\r\n");
+  } else if (!strncmp(cmd, "i2cfail ", 8)) {
+    unsigned long const n = strtoul(cmd + 8, NULL, 10);
+    codec_i2c_inject(n > 1000 ? 1000 : (uint32_t) n);
+    out("the next %lu codec I2C transfers fail\r\n", n > 1000 ? 1000ul : n);
   } else if (!strcmp(cmd, "reboot")) {
     out("rebooting\r\n");
     board_delay_ms(20);

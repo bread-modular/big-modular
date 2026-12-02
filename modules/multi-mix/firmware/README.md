@@ -42,6 +42,35 @@ product string read `BM Multi Mix 1` after the reboot; the defaults saved again 
 (`status`: flash saved). Audio restarted after each write (TDM ovr / udr / slip 0). Not tried: the web page,
 macOS / Windows names, a write failure (none seen).
 
+**0.4.3 (2026-12-02): no more click + silence from the codec check.** User, during a set: now and then a
+crackle and about a second of silence, on the OUT jack and in the USB recording of every channel, while another
+module recorded at the same time was clean. `status` after that set (0.4.1, 55 min up, 31 min of USB streaming)
+said `restarts 2` and `Last: codec stopped answering on I2C, restarted` with every stream, TDM, USB and mixer
+counter at 0: the audio path and the CPU load were fine, the firmware itself had reset the codec after **one**
+failed read of its once-a-second codec check (0.71 s of silence in the recording, measured below).
+
+- **Cause** (traced on the board): `codec_read()` set the ACK bit again right after the data byte, a
+  read-modify-write of the I2C `CTLR1` register while the STOP of that read was still going out. The controller
+  clears the STOP bit when the STOP has been sent; when an interrupt fell between the read and the write of that
+  update, the old value put the bit back. This second STOP request stayed pending on the idle bus (`CTLR1` 0601h
+  before the next START), ended the next transfer right after its address byte, and the abort then asked for a
+  STOP again, so every read failed until the restart reset the peripheral. With USB audio streaming (17 USB
+  interrupts per ms) about one read in 1000-2000 left a STOP behind: one dropout per 20-30 min of streaming.
+  Without streaming 9300 reads passed. Not a hardware fault: both lines were high and the codec ran on.
+- **Fix** (`src/codec.c`): ACK is never enabled (master, one data byte per read), so `CTLR1` is not written
+  while a STOP is pending, and a START waits until the STOP bit and BUSY are clear; the flags are polled in
+  `STAR1` only (`STAR2`, read after `STAR1`, clears an ADDR flag that was set in between: it is read only to
+  clear ADDR); a failed transfer is followed by a bus clear + peripheral reset instead of a STOP request.
+- **One failed read no longer restarts the audio** (`src/audio.c`): a codec check tries 3 times, and only 3
+  failed checks in a row (3 s) restart the codec. A codec that has really reset stops its clocks, which
+  `tdm_check` sees within 20 ms as before.
+- `status` has an `I2C:` line (failed transfers, failed codec checks, step and registers of the last failure);
+  `i2cfail <n>` makes the next n transfers fail (bench test of the two points above).
+
+modules/usb-audio-max 1.1.0 has the same `codec_read()` and the same check: ported there as 1.1.1.
+modules/usb-audio 1.1.0 has the same `codec_read()` but no check while it plays (no dropout there): its
+transfers are rewritten the same way as 1.1.1. Both compiled only, not flashed (their READMEs).
+
 ```sh
 ./setup.sh      # once: RISC-V GCC, TinyUSB, WCH SDK, wchisp (pinned)
 ./compile.sh    # -> multi-mix/.build/multi-mix.bin
@@ -96,7 +125,7 @@ Open the CDC port (e.g. `picocom /dev/ttyACM0`) and press Enter, or `tools/conso
 
 | Command | |
 |---|---|
-| `status` / Enter | firmware, uptime + reset cause, USB, codec + LINK_N, TDM frame position, stream buffers + feedback, error counters, iso packets, worker timing, MIDI counters, settings (`Cfg:` line: the five values, saved or not, the last flash write time), jack output sources |
+| `status` / Enter | firmware, uptime + reset cause, USB, codec + LINK_N, TDM frame position, stream buffers + feedback, error counters, the reason of the last audio restart (`Last:`), codec I2C failures (`I2C:`, 0.4.3), iso packets, worker timing, MIDI counters, settings (`Cfg:` line: the five values, saved or not, the last flash write time), jack output sources |
 | `meter` | toggle a 2 Hz line: frame rate, IN 1-4 / RTN A / RTN B mean and peak-to-peak volts, and the peak volts sent to each jack output (nominal scale) |
 | `tone [jack]` | 1 kHz sine at half scale (3.6 V peak) on a jack output instead of its signal, default all. Jacks: `senda`, `sendb`, `out` (or `main`), `usb1`, `usb2`, `1`-`5`, `all` |
 | `dc <jack> <volts>` | DC on a jack output (nominal scale; the outputs are DC-coupled) |
@@ -105,6 +134,7 @@ Open the CDC port (e.g. `picocom /dev/ttyACM0`) and press Enter, or `tools/conso
 | `knob <k> <v>` | set knob `k` (`1v 1a 1b` .. `4v 4a 4b`, `rtna`, `rtnb`, `main`, `all`) to `v` % instead of its pot (its CC is sent as from the pot), `auto` = back to the pot |
 | `cfg` ... | the settings, [below](#settings) |
 | `midi` | MIDI counters (jack bytes, packets, dropped while the host was not reading, host reading yes / no, port opens (every knob sent), empty probes, dump requests) and the last 16 bytes from the jack |
+| `i2cfail <n>` | bench test (0.4.3): the next n codec I2C transfers fail without touching the bus. 1-8 must not restart the audio, 9 (three codec checks of three tries) must |
 | `regs`, `raw`, `align`, `misses`, `restart [s]`, `reboot`, `dfu`, `blwrite` | as modules/usb-audio-max |
 
 ## Settings
@@ -260,6 +290,42 @@ measured at a jack. Flashed with `./flash.sh` (no buttons).
   RX <= 194 us / TX <= 354 us (of 1 ms); TX half waited <= 1.9 us for its RX half, never missed it.
 - Not tested: real pots (floating wipers now, so without `knob` overrides the gains and CCs follow the
   noise), anything at the jacks, patch detect (not written), MIDI IN from a source, the clock link.
+
+### Firmware 0.4.3 (2026-12-02): codec I2C fix, on the board
+
+Host: Linux, `arecord` 6 ch + `aplay` 4 ch (silence) on `hw:` for the streaming runs; the console's `regs`
+(31 codec reads) looped at about 110 reads/s as the load on the I2C code (the firmware itself reads once a
+second). Flashed with `./flash.sh`; the board now runs 0.4.3 (0.4.2's port-open CC dump came with it, not
+checked again here).
+
+- **Before, 0.4.1 as the user played it:** streaming, 18,693 good reads in 176 s: **9 failures, 9 audio restarts**
+  (`restarts` 1 -> 10, `Last: codec stopped answering on I2C`), each one the read that failed and every read after
+  it until the restart. Not streaming: 9,300 reads, 0 failed.
+- **Trace build** (0.4.2 + the state kept at each failed transfer), streaming: first failure after 1,240 and after
+  310 reads. Every failed transfer (11 and 23) had `CTLR1` 0601h **before its START** (STOP pending on an idle
+  bus), failed at the address byte with `STAR1` 0000 / `STAR2` 0000 (no longer master, bus not busy), SCL and SDA
+  high, and had `CTLR1` 0601h again after the abort's STOP request.
+- **0.4.3, streaming:** 21,700 reads, then a 21.5 min soak with 142,507 reads: **0 failed transfers, 0 restarts**;
+  OUT / IN underruns and overruns 0, TDM errors 0, missed iso packets 0, worker halves RX <= 168 / TX <= 344 us.
+  (Three `regs` commands of the soak got no reply within 3 s on the console; nothing counted in the firmware.)
+- **`i2cfail`**, streaming: 1, 3 and 6 failed transfers (0, 1 and 2 failed codec checks) did not restart the
+  audio; 9 (three checks in a row) did. The 6-channel recording made over that test has one gap, at the forced
+  restart: **710 ms** of digital silence. Reads after each injected failure worked (bus clear + peripheral reset
+  with the codec running).
+- Clean `./compile.sh` without warnings (application text 69,900 bytes); `tools/test_mixer.c`,
+  `tools/test_settings.c` and `tools/test_midi_stream.c` pass.
+- **30 min with the user playing into it** (2026-12-02, 0.4.3, music on IN 1 / 2 / 4 and both returns, IN 3
+  without a signal; `arecord` 6 ch + `aplay` 4 ch of silence, `status` every minute; script and log in
+  `research/live-watch/`): **0 audio restarts, 0 failed I2C transfers** (`restarts` 2 and `I2C: failed
+  transfers 19` stayed as the `i2cfail` test above left them), OUT / IN underruns and overruns 0, TDM errors 0,
+  missed iso packets 0, VBUS dips / unplugs 0, mixer clipped samples 0, host xruns 0. In the 30.0 min recording
+  no stretch of 3 or more samples in which no channel changed, after the 12 zero samples of the stream start
+  (a restart sends 710 ms of them); IN 3 (noise only, 10 ms blocks at -76 dBFS median) had no block above
+  -69 dBFS; peaks IN 1 -4.6 dBFS, the others -23.7 to -28.5 dBFS. Clicks inside the music itself were not looked
+  for by the script (drum hits look the same); the user listened.
+- Not tested: a long set by the user without this PC, macOS / Windows hosts. While the module was on this PC it
+  left USB twice (16:48:24 and 16:48:56) and the second time came back with `last reset: power on`: the user
+  changed the power supply then.
 
 ### Firmware 0.4.2 (2026-12-02): every knob's CC when a program opens the port, on 0.4.1
 

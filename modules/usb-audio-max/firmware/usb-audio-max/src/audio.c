@@ -20,6 +20,9 @@
 static audio_state_t state = AUDIO_STOPPED;
 static uint32_t retry_at, settle_at, restarts;
 static int align_tries;
+// Codec checks failed in a row (audio_task); the audio restarts at CODEC_SILENT_CHECKS.
+#define CODEC_SILENT_CHECKS 3
+static int codec_silent;
 static const char *last_error = "";
 // Audio passes between USB and the codec (frame position known).
 static volatile bool live;
@@ -351,6 +354,7 @@ static void streams_flush(void) {
 static void go_stopped(void) {
   live = false;
   streams_flush();
+  codec_silent = 0;
   state = AUDIO_STOPPED;
 }
 
@@ -426,12 +430,21 @@ void audio_task(void) {
   }
   // The codec address follows the clock link (ADR1 = LINK_N): once a second,
   // see that it still answers where it was found. A ribbon plugged into CLK IN
-  // moves it, and the restart then finds the unit a clock slave.
+  // moves it (codec_moved), and the restart then finds the unit a clock slave.
+  // A codec that answers at neither address restarts the audio only after
+  // CODEC_SILENT_CHECKS checks in a row (each one tries CODEC_ALIVE_TRIES
+  // times): up to 1.1.0 one failed read did, a click and about a second of
+  // silence each time. The stream has its own checks (tdm_check: a codec that
+  // has reset stops its clocks).
   static uint32_t alive_at;
   if ((int32_t) (now - alive_at) >= 0) {
     alive_at = now + 1000;
-    if (!codec_alive()) {
-      last_error = "codec address changed (clock link plugged / unplugged?), restarted";
+    bool moved = false;
+    if (codec_alive()) {
+      codec_silent = 0;
+    } else if ((moved = codec_moved()) || ++codec_silent >= CODEC_SILENT_CHECKS) {
+      last_error = moved ? "codec address changed (clock link plugged / unplugged), restarted"
+                         : "codec stopped answering on I2C, restarted";
       tdm_stop();
       codec_stop();
       go_stopped();
