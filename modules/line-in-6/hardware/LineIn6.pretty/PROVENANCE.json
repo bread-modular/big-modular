@@ -1,0 +1,81 @@
+{
+  "footprints": {
+    "SOIC-8_3.9x4.9mm_P1.27mm": {
+      "source": "/usr/share/kicad/footprints/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "source_sha256": "074ecb2092b24fa4b4b9cdd7c926fc587b0d7d6d21e7341e57935fd42d36894f",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "8cca32e39b06ce08f83525168b9c76485c460d706ebabc98b44e96a768afab0b"
+    },
+    "D_SOD-123": {
+      "source": "/usr/share/kicad/footprints/Diode_SMD.pretty/D_SOD-123.kicad_mod",
+      "source_sha256": "fd16785935b01254e1076f490e12f0f096da73cf087adefce51225585c62557a",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "57eb6b187a6110c08d0e68d79883896deb3ce641ab63a6fc042001f1cdfac896"
+    },
+    "R_0603_1608Metric": {
+      "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "source_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "929e4601138fda5a2c51e53c331045a6c3afd280a0cc445935574ce5a9a3641b"
+    },
+    "R_1206_3216Metric": {
+      "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_1206_3216Metric.kicad_mod",
+      "source_sha256": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "a2a46d741e20757894fcec8207db69bcb649c06afe3057cdb970d6c0015d0117"
+    },
+    "C_0603_1608Metric": {
+      "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "source_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "a8434220dfd1e65c7fcff71c240cbe843936c2032f74bf91551939caea8bebe7"
+    },
+    "C_0805_2012Metric": {
+      "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "source_sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "72009913f7769385716546d6073f56aec9d23eade4aafbf8d9fe14775db63622"
+    },
+    "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm": {
+      "source": "/usr/share/kicad/footprints/Jumper.pretty/SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm.kicad_mod",
+      "source_sha256": "ee61fee64af9a2c8c3f7ed04f7ffe3208cd01647fa310d5edf1f2a13e5157b35",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "23d8d10e44fbf7ba4a69989074e0d95f2ee2858fa0410dd1c91890c2c37f9fd5"
+    },
+    "SolderWire-0.5sqmm_1x02_P4.8mm_D0.9mm_OD2.3mm": {
+      "source": "/usr/share/kicad/footprints/Connector_Wire.pretty/SolderWire-0.5sqmm_1x02_P4.8mm_D0.9mm_OD2.3mm.kicad_mod",
+      "source_sha256": "3b659bccc6186c16318581a323212f48f42588063a5d7eee2db4d4e409407dc0",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "3D model reference removed (KiCad ships no Connector_Wire model); pads unchanged",
+      "output_sha256": "fbdc4f03a53bd28af6417aa7dd7de548c316cd3acfcf91cca4a79a381a3dead0"
+    },
+    "IDC-Header_2x05_P2.54mm_Vertical": {
+      "source": "/usr/share/kicad/footprints/Connector_IDC.pretty/IDC-Header_2x05_P2.54mm_Vertical.kicad_mod",
+      "source_sha256": "b605d7a816a5b5681d09bd120b547ac748d74440e7d55a8371007b9c53afb092",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "4d6ff58b01137679bbb97a52d8c43c45d4a8151a8d6db903f327d54c066e398e"
+    },
+    "IDC-Header_2x08_P2.54mm_Vertical": {
+      "source": "/usr/share/kicad/footprints/Connector_IDC.pretty/IDC-Header_2x08_P2.54mm_Vertical.kicad_mod",
+      "source_sha256": "0c00fadc79e443c032fb621251557a751dfc0f5d8e62995b12a7fe30de7da12a",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "d563fdcb6fb301c3a45625c6d380b3033809628884b79fa2ab27f2a395498f7c"
+    },
+    "MountingHole_3.2mm_M3": {
+      "source": "/usr/share/kicad/footprints/MountingHole.pretty/MountingHole_3.2mm_M3.kicad_mod",
+      "source_sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2",
+      "license": "KiCad library CC-BY-SA-4.0-with-exception",
+      "edits": "none (native load/save only)",
+      "output_sha256": "3268ddc12eb5740aec31db55a1e7a45c7e42b6d3a3bcfc6b4cb2f4108a2e5b84"
+    }
+  }
+}
