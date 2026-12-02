@@ -1,0 +1,41 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.8",
+  "board": "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_pcb",
+  "schematic": "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_sch",
+  "source_sha256": {
+    "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_pcb": "eeb0d9ba4ad4e5d165a1d1c7a1936c28af68596557f7f3b0c1df7b4e40769f52",
+    "/home/azero/.okbrain/workspaces/big-modular/367/devices/clock-center/hardware/clock-center-usb.kicad_sch": "f79eeddbd865f95f1f8fe555b350b90ad9ff95d4589e4dc666b8e2dc2f9685f4"
+  },
+  "layers": [
+    "F.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 2,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "top",
+  "include_through_hole": false,
+  "component_count": 12,
+  "bom_row_count": 9,
+  "excluded": {
+    "J3": "Do not populate",
+    "J4": "Do not populate"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "clock-center-usb-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

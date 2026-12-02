@@ -6,9 +6,9 @@
 	(paper "A1")
 	(title_block
 		(title "Big Modular - Clock Center main board")
-		(rev "S5")
+		(rev "S6")
 		(company "Big Modular")
-		(comment 1 "SCHEMATIC S5 - RP2350B MIDI clock: power + USB-MIDI from the USB board (2 x Preci-Dip 1x5), MIDI IN opto (H11L1), one MIDI stream fanned out by 4 x 74HCT125 + 220R pairs to 16 outputs; 17 x 2x3 IDC headers to the wired DIN-512H sockets, IDC sockets to the front panel; hand-soldered connectors DNP; no panel LEDs")
+		(comment 1 "SCHEMATIC S6 - RP2350B MIDI clock: power + USB-MIDI from the USB board (2 x Preci-Dip 1x5), MIDI IN opto (H11L1), one MIDI stream fanned out by 4 x 74HCT125 + 220R pairs to 16 outputs; 17 x 2x3 IDC headers to the wired DIN-512H sockets, IDC sockets to the front panel; hand-soldered connectors DNP; no panel LEDs")
 		(comment 2 "Circuit intent: docs/spec.md (devices/clock-center)")
 	)
 	(lib_symbols
@@ -6601,7 +6601,7 @@
 		)
 		(uuid "2b4be4fb-ed15-539a-991f-bfab15f47bea")
 	)
-	(text "BIG MODULAR CLOCK CENTER - main board, S5 (USB on its own board, 17 wired DIN-512H panel sockets on 2x3 IDC harnesses). RP2350B MIDI clock / transport hub: 16 x DIN MIDI OUT, DIN MIDI IN, USB-MIDI to the PC, USB-C power. Spec: docs/spec.md"
+	(text "BIG MODULAR CLOCK CENTER - main board, S6 (USB on its own board, 17 wired DIN-512H panel sockets on 2x3 IDC harnesses). RP2350B MIDI clock / transport hub: 16 x DIN MIDI OUT, DIN MIDI IN, USB-MIDI to the PC, USB-C power. Spec: docs/spec.md"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -6612,7 +6612,7 @@
 		)
 		(uuid "43aafac4-3094-5993-925e-7ca52635f3d8")
 	)
-	(text "MIDI OUT 1..16 (S3): one stream on GPIO0 (PIO lane or UART0 TX) -> R27 -> all 16 gates of 4 x 74HCT125 (5 V, 4 ports per chip) -> 220R pair -> J11..J26 2x3 IDC -> 6-way harness -> DIN-512H"
+	(text "MIDI OUT 1..16 (S3): one stream on GPIO12 (PIO lane or UART0 TX) -> R27 220R -> all 16 gates of 4 x 74HCT125 (5 V, 4 ports per chip) -> 220R pair -> J11..J26 2x3 IDC -> 6-way harness -> DIN-512H"
 		(exclude_from_sim no)
 		(at 403.86 33.02 0)
 		(effects
@@ -6634,7 +6634,7 @@
 		)
 		(uuid "57212730-65c5-5c44-8a5a-2c28dd22797f")
 	)
-	(text "PC USB from the USB board (J7, USBLC6 there): USB-MIDI (class compliant) + UF2 updates. VBUS sensed (GPIO38)."
+	(text "PC USB from the USB board (J7, USBLC6 there): USB-MIDI (class compliant) + UF2 updates. VBUS sensed (GPIO4)."
 		(exclude_from_sim no)
 		(at 20.32 144.78 0)
 		(effects
@@ -6645,7 +6645,7 @@
 		)
 		(uuid "59497fe1-d4ae-5c1c-8c73-18dc2b41bd62")
 	)
-	(text "MIDI_OE_N (GPIO16, R18 pull-up): outputs high-Z (= idle, no loop current) from power-up and on every reset until the firmware enables them."
+	(text "MIDI_OE_N (GPIO13, R18 pull-up): outputs high-Z (= idle, no loop current) from power-up and on every reset until the firmware enables them."
 		(exclude_from_sim no)
 		(at 403.86 345.44 0)
 		(effects
@@ -6667,7 +6667,7 @@
 		)
 		(uuid "7f4f0ee1-4eba-5f47-87ce-4d946edffdf1")
 	)
-	(text "Buttons / spares: header -> 1k -> GPIO with 10k pull-up and 10n (buttons). GPIO24..29 PLAY STOP TEMPO- TEMPO+ TAP SOURCE, GPIO33..35 SPARE1..3"
+	(text "Buttons / spares: header -> 1k -> GPIO with 10k pull-up and 10n (buttons). GPIO36..31 PLAY STOP TEMPO- TEMPO+ TAP SOURCE, GPIO30..28 SPARE1..3"
 		(exclude_from_sim no)
 		(at 132.08 431.8 0)
 		(effects
@@ -6678,7 +6678,7 @@
 		)
 		(uuid "844f9a92-37c2-59b4-a48c-3bdc4b1abc29")
 	)
-	(text "S5: no panel LEDs (the LCD shows the state): GPIO30..32 and J5 pins 9..11 not connected"
+	(text "S5: no panel LEDs (the LCD shows the state): J5 pins 9..11 not connected"
 		(exclude_from_sim no)
 		(at 132.08 520.7 0)
 		(effects
@@ -6700,7 +6700,7 @@
 		)
 		(uuid "c3448cc6-8290-5286-a876-3c303da5bc94")
 	)
-	(text "MIDI IN (DIN-512H on the rear wall, J10 6-way harness): H11L1 opto -> GPIO17 UART0 RX. Its clock and transport can drive the box."
+	(text "MIDI IN (DIN-512H on the rear wall, J10 6-way harness): H11L1 opto -> GPIO45 UART0 RX. Its clock and transport can drive the box."
 		(exclude_from_sim no)
 		(at 20.32 271.78 0)
 		(effects
@@ -7261,20 +7261,8 @@
 		(uuid "05de7d84-a223-58f2-83be-6840312d66a2")
 	)
 	(no_connect
-		(at 317.5 167.64)
-		(uuid "080745f2-8ad3-5d11-b1b2-72459d59079b")
-	)
-	(no_connect
-		(at 266.7 251.46)
-		(uuid "1b432adc-27e3-5eeb-ba93-cbaaaa2fd194")
-	)
-	(no_connect
 		(at 58.42 297.18)
 		(uuid "1db9fd65-a3b8-5124-a6cf-859810f4ed85")
-	)
-	(no_connect
-		(at 317.5 256.54)
-		(uuid "2017c185-4cbd-595d-8c25-d66fff91661b")
 	)
 	(no_connect
 		(at 490.22 157.48)
@@ -7285,8 +7273,8 @@
 		(uuid "23d1292f-ef8f-540f-bdc4-4ff25bd32410")
 	)
 	(no_connect
-		(at 317.5 236.22)
-		(uuid "24990ea7-8eb0-5d5c-a327-06c88f9b6076")
+		(at 317.5 198.12)
+		(uuid "28864af4-1bd6-5c6f-8137-279548660eaf")
 	)
 	(no_connect
 		(at 490.22 248.92)
@@ -7311,6 +7299,10 @@
 	(no_connect
 		(at 566.42 279.4)
 		(uuid "38e75121-c38a-587b-859e-24b52850862d")
+	)
+	(no_connect
+		(at 317.5 213.36)
+		(uuid "39d0b8ed-3c2b-566d-8dd1-5ef72270b7a7")
 	)
 	(no_connect
 		(at 579.12 66.04)
@@ -7341,8 +7333,8 @@
 		(uuid "5b45cbfb-551d-5142-a336-86dcaa0110a2")
 	)
 	(no_connect
-		(at 317.5 238.76)
-		(uuid "5ddc1f6d-bbb9-581a-bda1-46d33d6739c3")
+		(at 317.5 157.48)
+		(uuid "64b7f28c-e381-5294-b03b-f8a6c3845205")
 	)
 	(no_connect
 		(at 317.5 175.26)
@@ -7369,12 +7361,12 @@
 		(uuid "710bb261-4821-5488-8698-0bc615bb7de3")
 	)
 	(no_connect
-		(at 45.72 467.36)
-		(uuid "759c19d6-60d0-57d8-a5a4-c583a1b72695")
+		(at 317.5 205.74)
+		(uuid "721185a4-0365-5565-84f5-dcbd5936bb98")
 	)
 	(no_connect
-		(at 266.7 254)
-		(uuid "768041a5-e8d0-5eca-8a1f-603472e229ce")
+		(at 45.72 467.36)
+		(uuid "759c19d6-60d0-57d8-a5a4-c583a1b72695")
 	)
 	(no_connect
 		(at 45.72 469.9)
@@ -7389,12 +7381,12 @@
 		(uuid "7f0d1e6b-6fd3-5554-a4da-d60eb626d6d1")
 	)
 	(no_connect
-		(at 566.42 96.52)
-		(uuid "8078dda6-792d-532c-8d1b-238548d6d709")
+		(at 317.5 223.52)
+		(uuid "80457b11-c1c1-5004-a0f4-b0beadccaa4c")
 	)
 	(no_connect
-		(at 317.5 187.96)
-		(uuid "812e4545-1f14-5a0a-9548-365b2b6322bb")
+		(at 566.42 96.52)
+		(uuid "8078dda6-792d-532c-8d1b-238548d6d709")
 	)
 	(no_connect
 		(at 58.42 467.36)
@@ -7405,16 +7397,16 @@
 		(uuid "834faa5c-8eff-5c5c-b100-0abf73dd84b2")
 	)
 	(no_connect
-		(at 317.5 190.5)
-		(uuid "877015a1-59b0-588d-8fe8-2aff3082bd69")
+		(at 317.5 215.9)
+		(uuid "8dea3b53-1e71-5d34-8ac9-1d5f342d2520")
+	)
+	(no_connect
+		(at 317.5 203.2)
+		(uuid "91b81dd0-8816-5153-afd0-6c1b357c2f65")
 	)
 	(no_connect
 		(at 477.52 96.52)
 		(uuid "9302a65b-3af5-5fc0-83d3-9bde27cbc5d3")
-	)
-	(no_connect
-		(at 317.5 233.68)
-		(uuid "9567554e-dec1-5e3f-b0a1-1a3b499e7480")
 	)
 	(no_connect
 		(at 266.7 246.38)
@@ -7473,12 +7465,8 @@
 		(uuid "c0ccff46-83c5-551b-a0e2-75c73454a525")
 	)
 	(no_connect
-		(at 266.7 243.84)
-		(uuid "c1724688-d41c-5188-a20f-d12e4640879b")
-	)
-	(no_connect
-		(at 266.7 241.3)
-		(uuid "c29ff3a6-2863-5247-98e3-716a1f6adfb9")
+		(at 317.5 200.66)
+		(uuid "c4d9d171-3c8b-543d-987a-7d60cc0bdc59")
 	)
 	(no_connect
 		(at 317.5 172.72)
@@ -7495,6 +7483,18 @@
 	(no_connect
 		(at 317.5 170.18)
 		(uuid "d8e8fde5-8fed-59f2-a60f-e4022afd6341")
+	)
+	(no_connect
+		(at 317.5 220.98)
+		(uuid "d99dd251-c10b-53f7-b052-d2f5984eb3fa")
+	)
+	(no_connect
+		(at 317.5 218.44)
+		(uuid "df1bb7e8-96ee-5c0b-bb5c-e1a7c4367b23")
+	)
+	(no_connect
+		(at 317.5 226.06)
+		(uuid "e243a314-269c-5460-8a45-7198fd39a696")
 	)
 	(no_connect
 		(at 266.7 256.54)
@@ -7862,16 +7862,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 223.52) (xy 320.04 223.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e973e0e-b17c-5322-8557-4b6172e81ac3")
-	)
-	(wire
-		(pts
 			(xy 245.11 220.98) (xy 247.65 220.98)
 		)
 		(stroke
@@ -7972,16 +7962,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 203.2) (xy 320.04 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11d01795-6bd5-5683-9943-79117bb62c03")
-	)
-	(wire
-		(pts
 			(xy 243.84 83.82) (xy 243.84 86.36)
 		)
 		(stroke
@@ -8049,6 +8029,16 @@
 			(type default)
 		)
 		(uuid "13a4031c-5dbf-5f11-a2f9-eb4d7317b5d0")
+	)
+	(wire
+		(pts
+			(xy 317.5 238.76) (xy 320.04 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13b1a4ad-940d-5a9a-9fa5-1f5f71285e71")
 	)
 	(wire
 		(pts
@@ -8242,6 +8232,16 @@
 	)
 	(wire
 		(pts
+			(xy 264.16 243.84) (xy 266.7 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b3403d6-2caa-5103-9d2c-cbca9837391e")
+	)
+	(wire
+		(pts
 			(xy 110.49 401.32) (xy 113.03 401.32)
 		)
 		(stroke
@@ -8402,6 +8402,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 187.96) (xy 320.04 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23da931f-87ae-593e-81dc-9c7d6c5f79a9")
+	)
+	(wire
+		(pts
 			(xy 162.56 58.42) (xy 165.1 58.42)
 		)
 		(stroke
@@ -8409,16 +8419,6 @@
 			(type default)
 		)
 		(uuid "242c95e7-a91a-5707-8352-d668f278f335")
-	)
-	(wire
-		(pts
-			(xy 317.5 226.06) (xy 320.04 226.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2455a6d9-0068-505d-ba70-4bcb2bb7bb17")
 	)
 	(wire
 		(pts
@@ -8619,6 +8619,16 @@
 			(type default)
 		)
 		(uuid "2d5605e1-5ff3-5c07-aa17-64d40bcf8abc")
+	)
+	(wire
+		(pts
+			(xy 264.16 251.46) (xy 266.7 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e882b7d-93a5-5e93-8310-374310873e9f")
 	)
 	(wire
 		(pts
@@ -9012,26 +9022,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 200.66) (xy 320.04 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f02dd8b-2f53-5fb0-a712-3cca51f4ff07")
-	)
-	(wire
-		(pts
-			(xy 317.5 213.36) (xy 320.04 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fa14cc3-fa2c-5e8c-8e7e-5eb79502f574")
-	)
-	(wire
-		(pts
 			(xy 549.91 208.28) (xy 551.18 208.28)
 		)
 		(stroke
@@ -9119,6 +9109,16 @@
 			(type default)
 		)
 		(uuid "44c7c8a2-43ab-55a0-b21c-ab1b9d7c11c2")
+	)
+	(wire
+		(pts
+			(xy 317.5 167.64) (xy 320.04 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44f89793-95db-5b44-88ec-586008c84a0a")
 	)
 	(wire
 		(pts
@@ -9319,6 +9319,16 @@
 			(type default)
 		)
 		(uuid "50a10ca3-a5db-5130-aa82-ca4557e2c280")
+	)
+	(wire
+		(pts
+			(xy 317.5 236.22) (xy 320.04 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5201ad8d-8fed-5d29-82f4-4795b2db822f")
 	)
 	(wire
 		(pts
@@ -9712,6 +9722,16 @@
 	)
 	(wire
 		(pts
+			(xy 264.16 254) (xy 266.7 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "624bd693-73c7-58d9-bb3f-7df609bc883f")
+	)
+	(wire
+		(pts
 			(xy 58.42 398.78) (xy 60.96 398.78)
 		)
 		(stroke
@@ -9799,16 +9819,6 @@
 			(type default)
 		)
 		(uuid "65a556db-c6e1-5933-bde8-eefe5210243e")
-	)
-	(wire
-		(pts
-			(xy 317.5 198.12) (xy 320.04 198.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6649a1b5-26b6-5abf-8a1d-d79aa0f4250a")
 	)
 	(wire
 		(pts
@@ -10202,6 +10212,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 256.54) (xy 320.04 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77ffde7b-53a7-537f-bcb2-2fc055d33daf")
+	)
+	(wire
+		(pts
 			(xy 490.22 276.86) (xy 492.76 276.86)
 		)
 		(stroke
@@ -10549,16 +10569,6 @@
 			(type default)
 		)
 		(uuid "84746d2a-96c7-54ab-96c3-be1a04a70d0b")
-	)
-	(wire
-		(pts
-			(xy 317.5 218.44) (xy 320.04 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85202407-a7e2-5c3a-82aa-6ba06bc3fe9c")
 	)
 	(wire
 		(pts
@@ -10942,6 +10952,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 233.68) (xy 320.04 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97fba117-35db-533d-b20a-b33c40b80379")
+	)
+	(wire
+		(pts
 			(xy 579.12 276.86) (xy 581.66 276.86)
 		)
 		(stroke
@@ -11102,6 +11122,16 @@
 	)
 	(wire
 		(pts
+			(xy 264.16 241.3) (xy 266.7 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e4d81e0-96e5-5cb9-984b-1903f3a984d0")
+	)
+	(wire
+		(pts
 			(xy 187.96 443.23) (xy 198.12 443.23)
 		)
 		(stroke
@@ -11212,6 +11242,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 190.5) (xy 320.04 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5e1cac0-a7c2-539b-a950-844ff8e12ffb")
+	)
+	(wire
+		(pts
 			(xy 363.22 129.54) (xy 363.22 132.08)
 		)
 		(stroke
@@ -11229,16 +11269,6 @@
 			(type default)
 		)
 		(uuid "a7037f1d-f296-5908-a65e-9bd4556ee05e")
-	)
-	(wire
-		(pts
-			(xy 317.5 205.74) (xy 320.04 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8d3d964-4c9a-5d17-9c8a-833bbb064a41")
 	)
 	(wire
 		(pts
@@ -11792,16 +11822,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 157.48) (xy 320.04 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc06033a-d951-59da-bd3e-905a6a8fd4b6")
-	)
-	(wire
-		(pts
 			(xy 317.5 243.84) (xy 320.04 243.84)
 		)
 		(stroke
@@ -11859,16 +11879,6 @@
 			(type default)
 		)
 		(uuid "bed95618-5a08-5dc1-aeaf-8ed8e82c8ed0")
-	)
-	(wire
-		(pts
-			(xy 317.5 220.98) (xy 320.04 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf6c08f7-beb0-56e5-9db3-2fd2f7d55bd4")
 	)
 	(wire
 		(pts
@@ -13072,16 +13082,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 215.9) (xy 320.04 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f23b807b-3f3c-5b2e-9818-eea884c1b533")
-	)
-	(wire
-		(pts
 			(xy 177.8 443.23) (xy 187.96 443.23)
 		)
 		(stroke
@@ -13400,7 +13400,7 @@
 		)
 		(uuid "ff4b48a0-23e2-5a9b-adff-375f9cccdbac")
 	)
-	(label "SWCLK"
+	(label "SWDIO"
 		(at 218.44 251.46 180)
 		(effects
 			(font
@@ -13500,8 +13500,8 @@
 		)
 		(uuid "0bec0d95-b284-5806-971d-a752c4efffe9")
 	)
-	(label "BTN_SOURCE_M"
-		(at 320.04 231.14 0)
+	(label "BTN_TEMPO_UP_M"
+		(at 320.04 241.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13610,8 +13610,8 @@
 		)
 		(uuid "1b2d8ba3-7666-57e6-a22e-b29ffff307bd")
 	)
-	(label "LCD_SCK_M"
-		(at 320.04 203.2 0)
+	(label "VREG_LX"
+		(at 297.18 147.32 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13670,7 +13670,7 @@
 		)
 		(uuid "2946605f-aff5-5b7c-a3ed-a94ff503b47f")
 	)
-	(label "V5_SENSE"
+	(label "LCD_DC_M"
 		(at 264.16 238.76 180)
 		(effects
 			(font
@@ -13720,8 +13720,8 @@
 		)
 		(uuid "33dabc28-8ebb-5faa-91cc-cabea0f0c4b3")
 	)
-	(label "LCD_RST_M"
-		(at 320.04 213.36 0)
+	(label "DBG_TX"
+		(at 320.04 208.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13800,8 +13800,8 @@
 		)
 		(uuid "3e5f7826-672e-511b-8a21-2897b662877b")
 	)
-	(label "LCD_MOSI_M"
-		(at 320.04 205.74 0)
+	(label "PC_VBUS_DET"
+		(at 320.04 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13830,8 +13830,8 @@
 		)
 		(uuid "42231419-6e03-5d3f-a936-76a0e9444be6")
 	)
-	(label "MIDI_RX"
-		(at 320.04 200.66 0)
+	(label "VREG_AVDD"
+		(at 274.32 147.32 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13980,8 +13980,8 @@
 		)
 		(uuid "5169cb14-0951-5ad5-bb3c-a7d8a6017fae")
 	)
-	(label "LCD_DC_M"
-		(at 320.04 208.28 0)
+	(label "MIDI_TX_M"
+		(at 320.04 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14010,8 +14010,8 @@
 		)
 		(uuid "5449afb7-5164-5b61-99ba-34bcde21747c")
 	)
-	(label "PC_VBUS_DET"
-		(at 320.04 254 0)
+	(label "LCD_MOSI_M"
+		(at 320.04 256.54 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14030,8 +14030,8 @@
 		)
 		(uuid "552c6ac8-b827-583a-8783-e556aa291418")
 	)
-	(label "DBG_TX"
-		(at 320.04 248.92 0)
+	(label "LCD_BL_N"
+		(at 320.04 251.46 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14120,8 +14120,8 @@
 		)
 		(uuid "602a4bd4-163c-5f94-8feb-e4097a308bd5")
 	)
-	(label "DBG_RX"
-		(at 320.04 251.46 0)
+	(label "LCD_SCK_M"
+		(at 320.04 254 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14230,13 +14230,13 @@
 		)
 		(uuid "706c9d17-2fc9-5787-963b-2e504cb76aaa")
 	)
-	(label "MIDI_OE_N"
-		(at 320.04 198.12 0)
+	(label "V5_SENSE"
+		(at 264.16 254 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "71c5c9ee-5f77-5c83-b6aa-2ff85eb2c8e8")
 	)
@@ -14260,8 +14260,8 @@
 		)
 		(uuid "7352dd0f-ae2f-5f3e-a04e-b690b0aeed8f")
 	)
-	(label "SPARE1_M"
-		(at 320.04 241.3 0)
+	(label "BTN_TEMPO_DN_M"
+		(at 320.04 243.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14280,7 +14280,7 @@
 		)
 		(uuid "76e829f9-2508-57c6-9262-ad39beab464d")
 	)
-	(label "SWDIO"
+	(label "SWCLK"
 		(at 218.44 248.92 180)
 		(effects
 			(font
@@ -14310,8 +14310,8 @@
 		)
 		(uuid "79877a93-84a5-5606-9986-9dcd8d71150f")
 	)
-	(label "SPARE2_M"
-		(at 320.04 243.84 0)
+	(label "BTN_STOP_M"
+		(at 320.04 246.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14340,7 +14340,7 @@
 		)
 		(uuid "7de71d1f-09bb-5db9-bf2b-e4d1c9c3e546")
 	)
-	(label "DBG_TX"
+	(label "DBG_RX"
 		(at 218.44 246.38 180)
 		(effects
 			(font
@@ -14471,7 +14471,7 @@
 		(uuid "8bd9b94a-c4e4-5402-b8ef-a87edf5e59b5")
 	)
 	(label "BTN_TAP_M"
-		(at 320.04 228.6 0)
+		(at 320.04 238.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14520,8 +14520,8 @@
 		)
 		(uuid "9090190f-7a18-5f8f-a83f-6ad678eabb16")
 	)
-	(label "SPARE3_M"
-		(at 320.04 246.38 0)
+	(label "BTN_PLAY_M"
+		(at 320.04 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14530,8 +14530,8 @@
 		)
 		(uuid "90e74126-c91b-52ba-8e81-549741a02e30")
 	)
-	(label "BTN_PLAY_M"
-		(at 320.04 218.44 0)
+	(label "SPARE3_M"
+		(at 320.04 228.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14550,7 +14550,7 @@
 		)
 		(uuid "924dcabc-15ac-5583-86a4-b28af5a59e03")
 	)
-	(label "DBG_RX"
+	(label "DBG_TX"
 		(at 218.44 243.84 180)
 		(effects
 			(font
@@ -14640,8 +14640,8 @@
 		)
 		(uuid "9ad8cd40-0ae7-598c-a04a-e08028207735")
 	)
-	(label "LCD_CS_M"
-		(at 320.04 210.82 0)
+	(label "MIDI_OE_N"
+		(at 320.04 190.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14880,8 +14880,8 @@
 		)
 		(uuid "b66e0613-c3e9-5fef-a75d-03743780d460")
 	)
-	(label "BTN_TEMPO_UP_M"
-		(at 320.04 226.06 0)
+	(label "BTN_SOURCE_M"
+		(at 320.04 236.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15110,8 +15110,8 @@
 		)
 		(uuid "c4d82eee-1f64-5391-b3b9-e12e662870a4")
 	)
-	(label "BTN_TEMPO_DN_M"
-		(at 320.04 223.52 0)
+	(label "SPARE1_M"
+		(at 320.04 233.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15180,13 +15180,13 @@
 		)
 		(uuid "d02d6f95-7217-505f-978f-658dbaf5d977")
 	)
-	(label "MIDI_TX_M"
-		(at 320.04 157.48 0)
+	(label "MIDI_RX"
+		(at 264.16 251.46 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "d0c10a3f-a276-5eb8-8730-76045438c8a9")
 	)
@@ -15200,13 +15200,13 @@
 		)
 		(uuid "d0c4d91e-0299-5160-89f2-1098d2f4f949")
 	)
-	(label "VREG_AVDD"
-		(at 274.32 147.32 90)
+	(label "LCD_CS_M"
+		(at 264.16 241.3 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "d2e89644-f7d5-57a3-a7b8-76a1001cbd1d")
 	)
@@ -15270,13 +15270,13 @@
 		)
 		(uuid "d74ac925-1219-5703-adbc-c613dc521819")
 	)
-	(label "VREG_LX"
-		(at 297.18 147.32 90)
+	(label "LCD_RST_M"
+		(at 264.16 243.84 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "d7794c95-2788-5e5e-80b1-88e79e4ba09a")
 	)
@@ -15330,8 +15330,8 @@
 		)
 		(uuid "dd5dbaf3-543e-5acf-881a-4322951de889")
 	)
-	(label "LCD_BL_N"
-		(at 320.04 215.9 0)
+	(label "DBG_RX"
+		(at 320.04 210.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15550,8 +15550,8 @@
 		)
 		(uuid "f84b2cb9-0f36-50d8-b3d8-7361753193d7")
 	)
-	(label "BTN_STOP_M"
-		(at 320.04 220.98 0)
+	(label "SPARE2_M"
+		(at 320.04 231.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20672,7 +20672,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 185.42 0)
+		(at 520.7 246.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20682,7 +20682,7 @@
 		(dnp no)
 		(uuid "26af70ab-ec97-555b-92b8-a6e017222b1b")
 		(property "Reference" "U14"
-			(at 520.7 184.15 0)
+			(at 520.7 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20692,7 +20692,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 186.69 0)
+			(at 520.7 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20702,7 +20702,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 185.42 0)
+			(at 520.7 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20713,7 +20713,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 185.42 0)
+			(at 520.7 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20724,7 +20724,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 185.42 0)
+			(at 520.7 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20735,7 +20735,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 185.42 0)
+			(at 520.7 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20746,7 +20746,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 185.42 0)
+			(at 520.7 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20757,7 +20757,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 185.42 0)
+			(at 520.7 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20768,7 +20768,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 185.42 0)
+			(at 520.7 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21647,7 +21647,7 @@
 				)
 			)
 		)
-		(property "Note" "+5V monitor: 10k / 10k -> 2.5 V at ADC0 (GPIO40); the LCD warns below 4.5 V"
+		(property "Note" "+5V monitor: 10k / 10k -> 2.5 V at ADC6 (GPIO46); the LCD warns below 4.5 V"
 			(at 233.68 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -23806,7 +23806,7 @@
 				)
 			)
 		)
-		(property "Note" "SWD + UART1 debug console (Raspberry Pi Debug Probe). Hand-soldered, optional"
+		(property "Note" "SWD + UART1 debug console (Raspberry Pi Debug Probe, flying leads). S6 pin order: GND, SWDIO, SWCLK, DBG_RX (GPIO21, into the MCU), DBG_TX (GPIO20, out of the MCU). Hand-soldered, optional"
 			(at 226.06 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -24133,7 +24133,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 276.86 0)
+		(at 431.8 215.9 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24143,7 +24143,7 @@
 		(dnp no)
 		(uuid "417b02c3-896d-5842-a42e-5aaf51c66e5c")
 		(property "Reference" "U12"
-			(at 431.8 275.59 0)
+			(at 431.8 214.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24153,7 +24153,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 278.13 0)
+			(at 431.8 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24163,7 +24163,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 276.86 0)
+			(at 431.8 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24174,7 +24174,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 276.86 0)
+			(at 431.8 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24185,7 +24185,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 276.86 0)
+			(at 431.8 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24196,7 +24196,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 276.86 0)
+			(at 431.8 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24207,7 +24207,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 276.86 0)
+			(at 431.8 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24218,7 +24218,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 276.86 0)
+			(at 431.8 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24229,7 +24229,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 276.86 0)
+			(at 431.8 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25522,7 +25522,7 @@
 				)
 			)
 		)
-		(property "Value" "33"
+		(property "Value" "220"
 			(at 406.4 53.34 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25532,7 +25532,7 @@
 				)
 			)
 		)
-		(property "Footprint" "CLOCK:R_0402_1005Metric"
+		(property "Footprint" "CLOCK:R_0603_1608Metric"
 			(at 406.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -25565,7 +25565,7 @@
 				)
 			)
 		)
-		(property "Note" "The one MIDI stream (GPIO0: PIO lane or UART0 TX) into all 16 buffer inputs: source termination for the trace that visits the four 74HCT125"
+		(property "Note" "The one MIDI stream (GPIO12: PIO lane or UART0 TX) into all 16 buffer inputs. S6: 220R (was 33R 0402) with the ~90 pF of the 16 inputs and the trace gives a ~20 ns edge: no ringing on the long 2-layer trace that visits the four 74HCT125, far inside their input-slope limit"
 			(at 406.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -25576,7 +25576,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25105"
+		(property "LCSC" "C22962"
 			(at 406.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -25587,7 +25587,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF330JTCE"
+		(property "MPN" "0603WAF2200T5E"
 			(at 406.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -26737,7 +26737,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 246.38 0)
+		(at 431.8 185.42 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26747,7 +26747,7 @@
 		(dnp no)
 		(uuid "51f7bdf9-bc90-533e-8000-da53429bd798")
 		(property "Reference" "U12"
-			(at 431.8 245.11 0)
+			(at 431.8 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26757,7 +26757,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 247.65 0)
+			(at 431.8 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26767,7 +26767,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 246.38 0)
+			(at 431.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26778,7 +26778,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 246.38 0)
+			(at 431.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26789,7 +26789,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 246.38 0)
+			(at 431.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26800,7 +26800,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 246.38 0)
+			(at 431.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26811,7 +26811,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 246.38 0)
+			(at 431.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26822,7 +26822,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 246.38 0)
+			(at 431.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26833,7 +26833,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 246.38 0)
+			(at 431.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27903,7 +27903,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 93.98 0)
+		(at 431.8 154.94 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27913,7 +27913,7 @@
 		(dnp no)
 		(uuid "5ce1a092-881d-5279-ba6a-6f572c9fa205")
 		(property "Reference" "U11"
-			(at 431.8 92.71 0)
+			(at 431.8 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27923,7 +27923,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 95.25 0)
+			(at 431.8 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27933,7 +27933,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 93.98 0)
+			(at 431.8 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27944,7 +27944,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 93.98 0)
+			(at 431.8 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27955,7 +27955,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 93.98 0)
+			(at 431.8 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27966,7 +27966,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 93.98 0)
+			(at 431.8 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27977,7 +27977,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 93.98 0)
+			(at 431.8 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27988,7 +27988,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 93.98 0)
+			(at 431.8 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27999,7 +27999,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 93.98 0)
+			(at 431.8 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28139,7 +28139,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 124.46 0)
+		(at 520.7 63.5 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28149,7 +28149,7 @@
 		(dnp no)
 		(uuid "5e134aaf-d596-521f-b9bc-d41e8172c16a")
 		(property "Reference" "U13"
-			(at 520.7 123.19 0)
+			(at 520.7 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28159,7 +28159,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 125.73 0)
+			(at 520.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28169,7 +28169,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 124.46 0)
+			(at 520.7 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28180,7 +28180,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 124.46 0)
+			(at 520.7 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28191,7 +28191,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 124.46 0)
+			(at 520.7 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28202,7 +28202,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 124.46 0)
+			(at 520.7 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28213,7 +28213,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 124.46 0)
+			(at 520.7 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28224,7 +28224,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 124.46 0)
+			(at 520.7 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28235,7 +28235,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 124.46 0)
+			(at 520.7 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28868,7 +28868,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 246.38 0)
+		(at 520.7 185.42 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28878,7 +28878,7 @@
 		(dnp no)
 		(uuid "68ac1b2d-49b2-5d12-ae0a-892539c8603c")
 		(property "Reference" "U14"
-			(at 520.7 245.11 0)
+			(at 520.7 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28888,7 +28888,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 247.65 0)
+			(at 520.7 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28898,7 +28898,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 246.38 0)
+			(at 520.7 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28909,7 +28909,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 246.38 0)
+			(at 520.7 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28920,7 +28920,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 246.38 0)
+			(at 520.7 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28931,7 +28931,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 246.38 0)
+			(at 520.7 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28942,7 +28942,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 246.38 0)
+			(at 520.7 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28953,7 +28953,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 246.38 0)
+			(at 520.7 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28964,7 +28964,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 246.38 0)
+			(at 520.7 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29711,7 +29711,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 154.94 0)
+		(at 520.7 93.98 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29721,7 +29721,7 @@
 		(dnp no)
 		(uuid "6dfe9373-6fce-5a2b-beee-7882417e9906")
 		(property "Reference" "U13"
-			(at 520.7 153.67 0)
+			(at 520.7 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29731,7 +29731,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 156.21 0)
+			(at 520.7 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29741,7 +29741,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 154.94 0)
+			(at 520.7 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29752,7 +29752,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 154.94 0)
+			(at 520.7 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29763,7 +29763,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 154.94 0)
+			(at 520.7 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29774,7 +29774,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 154.94 0)
+			(at 520.7 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29785,7 +29785,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 154.94 0)
+			(at 520.7 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29796,7 +29796,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 154.94 0)
+			(at 520.7 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29807,7 +29807,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 154.94 0)
+			(at 520.7 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30102,7 +30102,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 63.5 0)
+		(at 431.8 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30112,7 +30112,7 @@
 		(dnp no)
 		(uuid "7270b51d-62fc-5995-b42e-a3f37b8192ad")
 		(property "Reference" "U11"
-			(at 431.8 62.23 0)
+			(at 431.8 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30122,7 +30122,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 64.77 0)
+			(at 431.8 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30132,7 +30132,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 63.5 0)
+			(at 431.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30143,7 +30143,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 63.5 0)
+			(at 431.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30154,7 +30154,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 63.5 0)
+			(at 431.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30165,7 +30165,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 63.5 0)
+			(at 431.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30176,7 +30176,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 63.5 0)
+			(at 431.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30187,7 +30187,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 63.5 0)
+			(at 431.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30198,7 +30198,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 63.5 0)
+			(at 431.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30680,7 +30680,7 @@
 				)
 			)
 		)
-		(property "Note" "Backlight off until the firmware drives GPIO23 low (PWM dims it)"
+		(property "Note" "Backlight off until the firmware drives GPIO37 low (PWM dims it)"
 			(at 134.62 386.08 0)
 			(hide yes)
 			(show_name no)
@@ -31154,7 +31154,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 124.46 0)
+		(at 431.8 63.5 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31164,7 +31164,7 @@
 		(dnp no)
 		(uuid "7c8a8dc4-75bb-5aea-b1ac-c0ec9c726189")
 		(property "Reference" "U11"
-			(at 431.8 123.19 0)
+			(at 431.8 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31174,7 +31174,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 125.73 0)
+			(at 431.8 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31184,7 +31184,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 124.46 0)
+			(at 431.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31195,7 +31195,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 124.46 0)
+			(at 431.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31206,7 +31206,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 124.46 0)
+			(at 431.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31217,7 +31217,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 124.46 0)
+			(at 431.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31228,7 +31228,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 124.46 0)
+			(at 431.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31239,7 +31239,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 124.46 0)
+			(at 431.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31250,7 +31250,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 124.46 0)
+			(at 431.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32846,7 +32846,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 185.42 0)
+		(at 431.8 246.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32856,7 +32856,7 @@
 		(dnp no)
 		(uuid "8f8b6707-9f90-53a9-a3b7-3d538ad79953")
 		(property "Reference" "U12"
-			(at 431.8 184.15 0)
+			(at 431.8 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32866,7 +32866,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 186.69 0)
+			(at 431.8 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32876,7 +32876,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 185.42 0)
+			(at 431.8 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32887,7 +32887,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 185.42 0)
+			(at 431.8 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32898,7 +32898,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 185.42 0)
+			(at 431.8 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32909,7 +32909,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 185.42 0)
+			(at 431.8 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32920,7 +32920,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 185.42 0)
+			(at 431.8 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32931,7 +32931,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 185.42 0)
+			(at 431.8 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32942,7 +32942,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 185.42 0)
+			(at 431.8 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34231,7 +34231,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 215.9 0)
+		(at 431.8 276.86 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34241,7 +34241,7 @@
 		(dnp no)
 		(uuid "9dd0f9ae-0bdf-5f9a-894e-a8e45a14bfcc")
 		(property "Reference" "U12"
-			(at 431.8 214.63 0)
+			(at 431.8 275.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34251,7 +34251,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 217.17 0)
+			(at 431.8 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34261,7 +34261,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 215.9 0)
+			(at 431.8 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34272,7 +34272,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 215.9 0)
+			(at 431.8 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34283,7 +34283,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 215.9 0)
+			(at 431.8 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34294,7 +34294,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 215.9 0)
+			(at 431.8 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34305,7 +34305,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 215.9 0)
+			(at 431.8 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34316,7 +34316,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 215.9 0)
+			(at 431.8 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34327,7 +34327,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 215.9 0)
+			(at 431.8 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34390,7 +34390,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 63.5 0)
+		(at 520.7 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34400,7 +34400,7 @@
 		(dnp no)
 		(uuid "9e720fe5-480a-5112-8cef-4d6f8d18c691")
 		(property "Reference" "U13"
-			(at 520.7 62.23 0)
+			(at 520.7 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34410,7 +34410,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 64.77 0)
+			(at 520.7 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34420,7 +34420,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 63.5 0)
+			(at 520.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34431,7 +34431,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 63.5 0)
+			(at 520.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34442,7 +34442,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 63.5 0)
+			(at 520.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34453,7 +34453,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 63.5 0)
+			(at 520.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34464,7 +34464,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 63.5 0)
+			(at 520.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34475,7 +34475,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 63.5 0)
+			(at 520.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34486,7 +34486,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 63.5 0)
+			(at 520.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35104,7 +35104,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 431.8 154.94 0)
+		(at 431.8 93.98 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -35114,7 +35114,7 @@
 		(dnp no)
 		(uuid "a745d1b0-9448-5534-865a-dbb584636b28")
 		(property "Reference" "U11"
-			(at 431.8 153.67 0)
+			(at 431.8 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35124,7 +35124,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 431.8 156.21 0)
+			(at 431.8 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35134,7 +35134,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 431.8 154.94 0)
+			(at 431.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35145,7 +35145,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 431.8 154.94 0)
+			(at 431.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35156,7 +35156,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 431.8 154.94 0)
+			(at 431.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35167,7 +35167,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 431.8 154.94 0)
+			(at 431.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35178,7 +35178,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 431.8 154.94 0)
+			(at 431.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35189,7 +35189,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 431.8 154.94 0)
+			(at 431.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35200,7 +35200,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 431.8 154.94 0)
+			(at 431.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35588,7 +35588,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 93.98 0)
+		(at 520.7 154.94 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -35598,7 +35598,7 @@
 		(dnp no)
 		(uuid "ab0a0499-004d-521c-9cbf-9bf82728f6b9")
 		(property "Reference" "U13"
-			(at 520.7 92.71 0)
+			(at 520.7 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35608,7 +35608,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 95.25 0)
+			(at 520.7 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35618,7 +35618,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 93.98 0)
+			(at 520.7 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35629,7 +35629,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 93.98 0)
+			(at 520.7 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35640,7 +35640,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 93.98 0)
+			(at 520.7 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35651,7 +35651,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 93.98 0)
+			(at 520.7 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35662,7 +35662,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 93.98 0)
+			(at 520.7 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35673,7 +35673,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 93.98 0)
+			(at 520.7 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35684,7 +35684,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 93.98 0)
+			(at 520.7 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36019,7 +36019,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 276.86 0)
+		(at 520.7 215.9 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -36029,7 +36029,7 @@
 		(dnp no)
 		(uuid "ac78b003-e7c8-5f1b-b291-6c6a39dc6ca2")
 		(property "Reference" "U14"
-			(at 520.7 275.59 0)
+			(at 520.7 214.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36039,7 +36039,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 278.13 0)
+			(at 520.7 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36049,7 +36049,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 276.86 0)
+			(at 520.7 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36060,7 +36060,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 276.86 0)
+			(at 520.7 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36071,7 +36071,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 276.86 0)
+			(at 520.7 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36082,7 +36082,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 276.86 0)
+			(at 520.7 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36093,7 +36093,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 276.86 0)
+			(at 520.7 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36104,7 +36104,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 276.86 0)
+			(at 520.7 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36115,7 +36115,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 276.86 0)
+			(at 520.7 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38027,7 +38027,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK:74AHCT125")
-		(at 520.7 215.9 0)
+		(at 520.7 276.86 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -38037,7 +38037,7 @@
 		(dnp no)
 		(uuid "babd6604-187e-55d6-9465-67ef6719b03f")
 		(property "Reference" "U14"
-			(at 520.7 214.63 0)
+			(at 520.7 275.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38047,7 +38047,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 520.7 217.17 0)
+			(at 520.7 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38057,7 +38057,7 @@
 			)
 		)
 		(property "Footprint" "CLOCK:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 520.7 215.9 0)
+			(at 520.7 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38068,7 +38068,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 520.7 215.9 0)
+			(at 520.7 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38079,7 +38079,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 520.7 215.9 0)
+			(at 520.7 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38090,7 +38090,7 @@
 			)
 		)
 		(property "Note" "MIDI OUT buffer at 5 V, four ports per chip (<= 21 mA per chip with four receivers); every gate drives its own port, so a shorted cable only loads its own gate"
-			(at 520.7 215.9 0)
+			(at 520.7 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38101,7 +38101,7 @@
 			)
 		)
 		(property "LCSC" "C5962"
-			(at 520.7 215.9 0)
+			(at 520.7 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38112,7 +38112,7 @@
 			)
 		)
 		(property "MPN" "74HCT125D,653"
-			(at 520.7 215.9 0)
+			(at 520.7 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38123,7 +38123,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 520.7 215.9 0)
+			(at 520.7 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41432,7 +41432,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "CLOCK:C_0402_1005Metric_small_pads"
+		(property "Footprint" "CLOCK:C_0603_1608Metric"
 			(at 378.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -41465,7 +41465,7 @@
 				)
 			)
 		)
-		(property "Voltage" "10V"
+		(property "Voltage" "16V"
 			(at 378.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -41487,7 +41487,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23733"
+		(property "LCSC" "C19666"
 			(at 378.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -41498,7 +41498,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05A475MP5NRNC"
+		(property "MPN" "CL10A475KO8NNNC"
 			(at 378.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -42425,7 +42425,7 @@
 				)
 			)
 		)
-		(property "Note" "PC VBUS sense: 5 V -> 3.0 V at GPIO38 (USB attach detect)"
+		(property "Note" "PC VBUS sense: 5 V -> 3.0 V at GPIO4 (USB attach detect)"
 			(at 124.46 205.74 0)
 			(hide yes)
 			(show_name no)

@@ -52,8 +52,8 @@ MERGE_GAP = 15.24   # neighbouring rail stubs closer than this share one bar and
 
 # Projects built by this script: circuit module -> (project name, title, revision, comment, paper)
 PROJECTS = {
-    'circuit_main': ('clock-center', 'Big Modular - Clock Center main board', 'S5',
-                     'SCHEMATIC S5 - RP2350B MIDI clock: power + USB-MIDI from the USB board (2 x Preci-Dip 1x5), '
+    'circuit_main': ('clock-center', 'Big Modular - Clock Center main board', 'S6',
+                     'SCHEMATIC S6 - RP2350B MIDI clock: power + USB-MIDI from the USB board (2 x Preci-Dip 1x5), '
                      'MIDI IN opto (H11L1), one MIDI stream fanned out by 4 x 74HCT125 + 220R pairs to 16 outputs; '
                      '17 x 2x3 IDC headers to the wired DIN-512H sockets, IDC sockets to the front panel; '
                      'hand-soldered connectors DNP; no panel LEDs', 'A1'),

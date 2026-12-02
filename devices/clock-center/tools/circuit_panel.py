@@ -67,7 +67,7 @@ def circuit():
                            'the lid). Pulled up, filtered and debounced on the main board. Hand-soldered'))
     c.append(part('J4', 'Conn_01x05', 'SPARE', 'H1x5', (233.68, 154.94), 0,
                   {'1': '+3V3', '2': 'SPARE1', '3': 'SPARE2', '4': 'SPARE3', '5': 'GND'},
-                  Note='Spare inputs (GPIO33..35 on the main board, 1k series + 10k pull-up there): e.g. a later '
+                  Note='Spare inputs (GPIO30..28 on the main board, 1k series + 10k pull-up there): e.g. a later '
                        'encoder or footswitch. Not fitted'))
     for i in range(4):
         c.append(part(f'H{i + 1}', 'MountingHole', 'M3', 'M3', (330.2 + 12.7 * i, 254.0), 0, {},

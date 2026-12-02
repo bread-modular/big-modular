@@ -620,8 +620,8 @@ for t in GEO['main_tht']:
         add('preci_socket', strip(p.x, p.y, 5, MZT, USTK['main_socket_height']), MAIN_SOCKETS)
     else:
         n = next(v for k, v in IDC_WAYS.items() if k in t['footprint'])
-        along = V(1, 0, 0) if t['rot'] == 90 else V(0, 1, 0)
-        side = V(0, 1, 0) if t['rot'] == 90 else V(1, 0, 0)
+        along = V(1, 0, 0) if t['rot'] in (90, 270) else V(0, 1, 0)
+        side = V(0, 1, 0) if t['rot'] in (90, 270) else V(1, 0, 0)
         hdr, plug = idc_shapes(n, along, V(0, 0, 1), side, V(p.x, p.y, MZT))
         add('idc', hdr, IDC_MAIN)
         add('idc_plug__pull' if t['ref'] == PULL_HDR else 'idc_plug', plug, IDC_MAIN)

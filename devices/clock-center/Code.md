@@ -78,10 +78,10 @@
 - **USB board link (S1.2):** main J6 = 1, 2 +5V / 3, 4, 5 GND; main J7 = 1 VBUS_PC, 2 GND, 3 D+, 4 D-, 5 GND
   (USB board J3 / J4, pin 1 to pin 1, same positions: `build_layout.py` asserts it). Connector protection
   (CC Rd, PTC, TVS, USBLC6) stays on the USB board, the 27R and the VBUS sense at the MCU.
-- **Output timing (S2):** one stream on GPIO0 (one PIO lane or UART0 TX) through R27 to the A input of all 16 gates;
+- **Output timing (S2):** one stream on GPIO12 (S6, was GPIO0; one PIO lane or UART0 TX) through R27 220R to the A input of all 16 gates;
   every output is its own 5 V 74HCT125 gate, four ports per chip, one chip per wall, so all ports switch together and a
   fault on one cable stays on its own gate.
-- **Output gating:** every output buffer enable is on MIDI_OE_N (GPIO16), with a pull-up that
+- **Output gating:** every output buffer enable is on MIDI_OE_N (GPIO13 since S6), with a pull-up that
   defeats the RP2350 reset pull-down. The outputs are high-Z (idle line) from power-up and through
   every reset until the firmware enables them.
 - **Current loop (S3: on the main board again):** MIDI OUT uses MIDI 1.0 5 V values: R(99+2n) 220R from +5V to DIN 4,
