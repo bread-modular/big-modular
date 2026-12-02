@@ -1,0 +1,32 @@
+{
+ "jack_overlap_mm3": 0.0,
+ "slot_overlap_mm3": 0.0,
+ "part_courtyard_overlap_mm3": 0.0,
+ "board_body_overlap_mm3": 0.0,
+ "boss_holes_panel_y_depth": {
+  "H1": [
+   13.5,
+   5.5
+  ],
+  "H2": [
+   48.0,
+   39.0
+  ],
+  "H3": [
+   114.5,
+   5.5
+  ]
+ },
+ "envelope_mm": [
+  54.6,
+  109.3,
+  42.5
+ ],
+ "volume_cm3": 20.13,
+ "print_bed_footprint_mm": [
+  54.6,
+  109.3
+ ],
+ "print_height_mm": 42.5,
+ "mesh_facets": 7178
+}

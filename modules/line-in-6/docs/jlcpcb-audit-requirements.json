@@ -1,0 +1,1625 @@
+{
+ "defaults": {},
+ "components": {
+  "C1": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "+12V bulk after D1 (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C101": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 1 hot DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C102": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 1 cold DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C103": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U1A feedback 100p (receiver output swing <= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C104": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U1A (+) leg 100p to GND, matches C103; C0G",
+   "reviews": {}
+  },
+  "C105": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U1B feedback 100p across RF; C0G",
+   "reviews": {}
+  },
+  "C106": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U1 V+ decoupling 100n",
+   "reviews": {}
+  },
+  "C107": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U1 V- decoupling 100n",
+   "reviews": {}
+  },
+  "C2": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "-12V bulk after D2 (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C201": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 2 hot DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C202": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 2 cold DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C203": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U2A feedback 100p (receiver output swing <= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C204": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U2A (+) leg 100p to GND, matches C203; C0G",
+   "reviews": {}
+  },
+  "C205": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U2B feedback 100p across RF; C0G",
+   "reviews": {}
+  },
+  "C206": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U2 V+ decoupling 100n",
+   "reviews": {}
+  },
+  "C207": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U2 V- decoupling 100n",
+   "reviews": {}
+  },
+  "C301": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 3 hot DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C302": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 3 cold DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C303": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U3A feedback 100p (receiver output swing <= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C304": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U3A (+) leg 100p to GND, matches C303; C0G",
+   "reviews": {}
+  },
+  "C305": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U3B feedback 100p across RF; C0G",
+   "reviews": {}
+  },
+  "C306": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U3 V+ decoupling 100n",
+   "reviews": {}
+  },
+  "C307": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U3 V- decoupling 100n",
+   "reviews": {}
+  },
+  "C401": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 4 hot DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C402": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 4 cold DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C403": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U4A feedback 100p (receiver output swing <= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C404": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U4A (+) leg 100p to GND, matches C403; C0G",
+   "reviews": {}
+  },
+  "C405": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U4B feedback 100p across RF; C0G",
+   "reviews": {}
+  },
+  "C406": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U4 V+ decoupling 100n",
+   "reviews": {}
+  },
+  "C407": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U4 V- decoupling 100n",
+   "reviews": {}
+  },
+  "C501": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 5 hot DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C502": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 5 cold DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C503": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U5A feedback 100p (receiver output swing <= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C504": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U5A (+) leg 100p to GND, matches C503; C0G",
+   "reviews": {}
+  },
+  "C505": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U5B feedback 100p across RF; C0G",
+   "reviews": {}
+  },
+  "C506": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U5 V+ decoupling 100n",
+   "reviews": {}
+  },
+  "C507": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U5 V- decoupling 100n",
+   "reviews": {}
+  },
+  "C601": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 6 hot DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C602": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "IN 6 cold DC block: up to +/-12.6 V DC if a Eurorack signal is wired in",
+   "reviews": {}
+  },
+  "C603": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U6A feedback 100p (receiver output swing <= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C604": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U6A (+) leg 100p to GND, matches C603; C0G",
+   "reviews": {}
+  },
+  "C605": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U6B feedback 100p across RF; C0G",
+   "reviews": {}
+  },
+  "C606": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U6 V+ decoupling 100n",
+   "reviews": {}
+  },
+  "C607": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U6 V- decoupling 100n",
+   "reviews": {}
+  },
+  "C701": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "LINE OUT L RF filter 100p at the follower input (<= 4.2 V)",
+   "reviews": {}
+  },
+  "C702": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "LINE OUT L output DC block 10u: follower DC (<= 4.2 V from a DC-offset Eurorack source x0.327) on one side, 0 V (bleed) on the other",
+   "reviews": {}
+  },
+  "C706": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U7 V+ decoupling 100n",
+   "reviews": {}
+  },
+  "C707": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U7 V- decoupling 100n",
+   "reviews": {}
+  },
+  "C801": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "LINE OUT R RF filter 100p at the follower input (<= 4.2 V)",
+   "reviews": {}
+  },
+  "C802": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "LINE OUT R output DC block 10u: follower DC (<= 4.2 V from a DC-offset Eurorack source x0.327) on one side, 0 V (bleed) on the other",
+   "reviews": {}
+  },
+  "D1": {
+   "note": "B5819W +12 V series reverse-polarity diode, <= 112 mA (7 x NE5532 at 16 mA max), 24 V reverse on a reversed cable (40 V rating)",
+   "reviews": {}
+  },
+  "D2": {
+   "note": "B5819W -12 V series reverse-polarity diode, as D1",
+   "reviews": {}
+  },
+  "J1": {
+   "assembly": "manual",
+   "reason": "Shrouded 2x5 IDC box header (Eurorack 10-pin power), THT, hand-soldered"
+  },
+  "J102": {
+   "assembly": "manual",
+   "reason": "Solder pads for the IN 1 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "J2": {
+   "assembly": "manual",
+   "reason": "Shrouded 2x8 IDC box header (LINE IN ribbon to the six 1/4 inch jacks), THT, hand-soldered"
+  },
+  "J202": {
+   "assembly": "manual",
+   "reason": "Solder pads for the IN 2 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "J3": {
+   "assembly": "manual",
+   "reason": "Shrouded 2x5 IDC box header (LINE OUT ribbon to the two 1/4 inch jacks), THT, hand-soldered"
+  },
+  "J302": {
+   "assembly": "manual",
+   "reason": "Solder pads for the IN 3 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "J402": {
+   "assembly": "manual",
+   "reason": "Solder pads for the IN 4 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "J502": {
+   "assembly": "manual",
+   "reason": "Solder pads for the IN 5 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "J602": {
+   "assembly": "manual",
+   "reason": "Solder pads for the IN 6 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "J701": {
+   "assembly": "manual",
+   "reason": "Solder pads for the LINE OUT L 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "J801": {
+   "assembly": "manual",
+   "reason": "Solder pads for the LINE OUT R 3.5 mm patch-cable pigtail (copper only)"
+  },
+  "R101": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00032,
+   "operating_current_a": 1.26e-05,
+   "power_derating": 0.5,
+   "note": "tip bleed to GND on the jack side of the coupling cap",
+   "reviews": {}
+  },
+  "R102": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 0.37,
+   "operating_voltage_v": 0.3,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.018,
+   "operating_current_a": 0.03,
+   "power_derating": 0.5,
+   "note": "jack sleeve to GND (ground-sense input): only the ground-loop voltage between the source and the Eurorack GND drops across it (tens of mV; 0.3 V = 9 mW assumed). A signal wired onto a sleeve pin would overload it",
+   "reviews": {}
+  },
+  "R103": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier cold input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R104": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier feedback 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R105": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier hot input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R106": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier (+) leg 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R107": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.02205,
+   "operating_current_a": 0.00105,
+   "power_derating": 0.5,
+   "note": "Gain stage RF 10k 1 %; <= output swing across",
+   "reviews": {}
+  },
+  "R108": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.26,
+   "operating_voltage_v": 2.61,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00413,
+   "operating_current_a": 0.0007909090909090909,
+   "power_derating": 0.5,
+   "note": "RG1 3.3k behind JP n01: (-) input = out x RG / (RF + RG) <= 2.6 V",
+   "reviews": {}
+  },
+  "R109": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 1.71,
+   "operating_voltage_v": 1.37,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0025,
+   "operating_current_a": 0.0009133333333333334,
+   "power_derating": 0.5,
+   "note": "RG2 1.5k behind JP n02: (-) input <= 1.37 V",
+   "reviews": {}
+  },
+  "R110": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.2205,
+   "operating_current_a": 0.0105,
+   "power_derating": 0.5,
+   "note": "Output 1k 1206: short to GND 10.5 V / 10.5 mA = 0.11 W (0.25 W part). Internal board to modules/multi-mix inputs; not rated for a +/-12 V source on the output",
+   "reviews": {}
+  },
+  "R201": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00032,
+   "operating_current_a": 1.26e-05,
+   "power_derating": 0.5,
+   "note": "tip bleed to GND on the jack side of the coupling cap",
+   "reviews": {}
+  },
+  "R202": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 0.37,
+   "operating_voltage_v": 0.3,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.018,
+   "operating_current_a": 0.03,
+   "power_derating": 0.5,
+   "note": "jack sleeve to GND (ground-sense input): only the ground-loop voltage between the source and the Eurorack GND drops across it (tens of mV; 0.3 V = 9 mW assumed). A signal wired onto a sleeve pin would overload it",
+   "reviews": {}
+  },
+  "R203": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier cold input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R204": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier feedback 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R205": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier hot input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R206": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier (+) leg 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R207": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.02205,
+   "operating_current_a": 0.00105,
+   "power_derating": 0.5,
+   "note": "Gain stage RF 10k 1 %; <= output swing across",
+   "reviews": {}
+  },
+  "R208": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.26,
+   "operating_voltage_v": 2.61,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00413,
+   "operating_current_a": 0.0007909090909090909,
+   "power_derating": 0.5,
+   "note": "RG1 3.3k behind JP n01: (-) input = out x RG / (RF + RG) <= 2.6 V",
+   "reviews": {}
+  },
+  "R209": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 1.71,
+   "operating_voltage_v": 1.37,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0025,
+   "operating_current_a": 0.0009133333333333334,
+   "power_derating": 0.5,
+   "note": "RG2 1.5k behind JP n02: (-) input <= 1.37 V",
+   "reviews": {}
+  },
+  "R210": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.2205,
+   "operating_current_a": 0.0105,
+   "power_derating": 0.5,
+   "note": "Output 1k 1206: short to GND 10.5 V / 10.5 mA = 0.11 W (0.25 W part). Internal board to modules/multi-mix inputs; not rated for a +/-12 V source on the output",
+   "reviews": {}
+  },
+  "R301": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00032,
+   "operating_current_a": 1.26e-05,
+   "power_derating": 0.5,
+   "note": "tip bleed to GND on the jack side of the coupling cap",
+   "reviews": {}
+  },
+  "R302": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 0.37,
+   "operating_voltage_v": 0.3,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.018,
+   "operating_current_a": 0.03,
+   "power_derating": 0.5,
+   "note": "jack sleeve to GND (ground-sense input): only the ground-loop voltage between the source and the Eurorack GND drops across it (tens of mV; 0.3 V = 9 mW assumed). A signal wired onto a sleeve pin would overload it",
+   "reviews": {}
+  },
+  "R303": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier cold input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R304": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier feedback 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R305": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier hot input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R306": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier (+) leg 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R307": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.02205,
+   "operating_current_a": 0.00105,
+   "power_derating": 0.5,
+   "note": "Gain stage RF 10k 1 %; <= output swing across",
+   "reviews": {}
+  },
+  "R308": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.26,
+   "operating_voltage_v": 2.61,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00413,
+   "operating_current_a": 0.0007909090909090909,
+   "power_derating": 0.5,
+   "note": "RG1 3.3k behind JP n01: (-) input = out x RG / (RF + RG) <= 2.6 V",
+   "reviews": {}
+  },
+  "R309": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 1.71,
+   "operating_voltage_v": 1.37,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0025,
+   "operating_current_a": 0.0009133333333333334,
+   "power_derating": 0.5,
+   "note": "RG2 1.5k behind JP n02: (-) input <= 1.37 V",
+   "reviews": {}
+  },
+  "R310": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.2205,
+   "operating_current_a": 0.0105,
+   "power_derating": 0.5,
+   "note": "Output 1k 1206: short to GND 10.5 V / 10.5 mA = 0.11 W (0.25 W part). Internal board to modules/multi-mix inputs; not rated for a +/-12 V source on the output",
+   "reviews": {}
+  },
+  "R401": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00032,
+   "operating_current_a": 1.26e-05,
+   "power_derating": 0.5,
+   "note": "tip bleed to GND on the jack side of the coupling cap",
+   "reviews": {}
+  },
+  "R402": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 0.37,
+   "operating_voltage_v": 0.3,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.018,
+   "operating_current_a": 0.03,
+   "power_derating": 0.5,
+   "note": "jack sleeve to GND (ground-sense input): only the ground-loop voltage between the source and the Eurorack GND drops across it (tens of mV; 0.3 V = 9 mW assumed). A signal wired onto a sleeve pin would overload it",
+   "reviews": {}
+  },
+  "R403": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier cold input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R404": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier feedback 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R405": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier hot input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R406": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier (+) leg 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R407": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.02205,
+   "operating_current_a": 0.00105,
+   "power_derating": 0.5,
+   "note": "Gain stage RF 10k 1 %; <= output swing across",
+   "reviews": {}
+  },
+  "R408": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.26,
+   "operating_voltage_v": 2.61,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00413,
+   "operating_current_a": 0.0007909090909090909,
+   "power_derating": 0.5,
+   "note": "RG1 3.3k behind JP n01: (-) input = out x RG / (RF + RG) <= 2.6 V",
+   "reviews": {}
+  },
+  "R409": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 1.71,
+   "operating_voltage_v": 1.37,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0025,
+   "operating_current_a": 0.0009133333333333334,
+   "power_derating": 0.5,
+   "note": "RG2 1.5k behind JP n02: (-) input <= 1.37 V",
+   "reviews": {}
+  },
+  "R410": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.2205,
+   "operating_current_a": 0.0105,
+   "power_derating": 0.5,
+   "note": "Output 1k 1206: short to GND 10.5 V / 10.5 mA = 0.11 W (0.25 W part). Internal board to modules/multi-mix inputs; not rated for a +/-12 V source on the output",
+   "reviews": {}
+  },
+  "R501": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00032,
+   "operating_current_a": 1.26e-05,
+   "power_derating": 0.5,
+   "note": "tip bleed to GND on the jack side of the coupling cap",
+   "reviews": {}
+  },
+  "R502": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 0.37,
+   "operating_voltage_v": 0.3,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.018,
+   "operating_current_a": 0.03,
+   "power_derating": 0.5,
+   "note": "jack sleeve to GND (ground-sense input): only the ground-loop voltage between the source and the Eurorack GND drops across it (tens of mV; 0.3 V = 9 mW assumed). A signal wired onto a sleeve pin would overload it",
+   "reviews": {}
+  },
+  "R503": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier cold input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R504": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier feedback 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R505": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier hot input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R506": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier (+) leg 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R507": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.02205,
+   "operating_current_a": 0.00105,
+   "power_derating": 0.5,
+   "note": "Gain stage RF 10k 1 %; <= output swing across",
+   "reviews": {}
+  },
+  "R508": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.26,
+   "operating_voltage_v": 2.61,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00413,
+   "operating_current_a": 0.0007909090909090909,
+   "power_derating": 0.5,
+   "note": "RG1 3.3k behind JP n01: (-) input = out x RG / (RF + RG) <= 2.6 V",
+   "reviews": {}
+  },
+  "R509": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 1.71,
+   "operating_voltage_v": 1.37,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0025,
+   "operating_current_a": 0.0009133333333333334,
+   "power_derating": 0.5,
+   "note": "RG2 1.5k behind JP n02: (-) input <= 1.37 V",
+   "reviews": {}
+  },
+  "R510": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.2205,
+   "operating_current_a": 0.0105,
+   "power_derating": 0.5,
+   "note": "Output 1k 1206: short to GND 10.5 V / 10.5 mA = 0.11 W (0.25 W part). Internal board to modules/multi-mix inputs; not rated for a +/-12 V source on the output",
+   "reviews": {}
+  },
+  "R601": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00032,
+   "operating_current_a": 1.26e-05,
+   "power_derating": 0.5,
+   "note": "tip bleed to GND on the jack side of the coupling cap",
+   "reviews": {}
+  },
+  "R602": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 0.37,
+   "operating_voltage_v": 0.3,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.018,
+   "operating_current_a": 0.03,
+   "power_derating": 0.5,
+   "note": "jack sleeve to GND (ground-sense input): only the ground-loop voltage between the source and the Eurorack GND drops across it (tens of mV; 0.3 V = 9 mW assumed). A signal wired onto a sleeve pin would overload it",
+   "reviews": {}
+  },
+  "R603": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier cold input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R604": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier feedback 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R605": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier hot input 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R606": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.03175,
+   "operating_current_a": 0.00126,
+   "power_derating": 0.5,
+   "note": "Difference-amplifier (+) leg 10k 1 % (CMRR needs matched values); <= 12.6 V across",
+   "reviews": {}
+  },
+  "R607": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.02205,
+   "operating_current_a": 0.00105,
+   "power_derating": 0.5,
+   "note": "Gain stage RF 10k 1 %; <= output swing across",
+   "reviews": {}
+  },
+  "R608": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.26,
+   "operating_voltage_v": 2.61,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00413,
+   "operating_current_a": 0.0007909090909090909,
+   "power_derating": 0.5,
+   "note": "RG1 3.3k behind JP n01: (-) input = out x RG / (RF + RG) <= 2.6 V",
+   "reviews": {}
+  },
+  "R609": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 1.71,
+   "operating_voltage_v": 1.37,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0025,
+   "operating_current_a": 0.0009133333333333334,
+   "power_derating": 0.5,
+   "note": "RG2 1.5k behind JP n02: (-) input <= 1.37 V",
+   "reviews": {}
+  },
+  "R610": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.2205,
+   "operating_current_a": 0.0105,
+   "power_derating": 0.5,
+   "note": "Output 1k 1206: short to GND 10.5 V / 10.5 mA = 0.11 W (0.25 W part). Internal board to modules/multi-mix inputs; not rated for a +/-12 V source on the output",
+   "reviews": {}
+  },
+  "R701": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00467,
+   "operating_current_a": 0.0001852941176470588,
+   "power_derating": 0.5,
+   "note": "LINE OUT L divider top 68k: up to a 12.6 V Eurorack source across it",
+   "reviews": {}
+  },
+  "R702": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 5.25,
+   "operating_voltage_v": 4.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00107,
+   "operating_current_a": 0.00012727272727272728,
+   "power_derating": 0.5,
+   "note": "LINE OUT L divider bottom 33k: <= 12.6 V x 0.327",
+   "reviews": {}
+  },
+  "R703": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 5.25,
+   "operating_voltage_v": 4.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00353,
+   "operating_current_a": 0.00042,
+   "power_derating": 0.5,
+   "note": "LINE OUT L level resistor 10k behind JP701: <= 4.2 V",
+   "reviews": {}
+  },
+  "R704": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.54,
+   "operating_voltage_v": 2.83,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.16018,
+   "operating_current_a": 0.028300000000000002,
+   "power_derating": 0.5,
+   "note": "LINE OUT L build-out 100R 1206. Worst case a shorted output at full level: the NE5532 limits to ~40 mA peak, 28 mA / 2.83 V RMS across it = 0.08 W (0.25 W part)",
+   "reviews": {}
+  },
+  "R705": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 5.25,
+   "operating_voltage_v": 4.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00035,
+   "operating_current_a": 4.2000000000000004e-05,
+   "power_derating": 0.5,
+   "note": "LINE OUT L bleed 100k on the jack side of the output cap",
+   "reviews": {}
+  },
+  "R801": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00467,
+   "operating_current_a": 0.0001852941176470588,
+   "power_derating": 0.5,
+   "note": "LINE OUT R divider top 68k: up to a 12.6 V Eurorack source across it",
+   "reviews": {}
+  },
+  "R802": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 5.25,
+   "operating_voltage_v": 4.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00107,
+   "operating_current_a": 0.00012727272727272728,
+   "power_derating": 0.5,
+   "note": "LINE OUT R divider bottom 33k: <= 12.6 V x 0.327",
+   "reviews": {}
+  },
+  "R803": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 5.25,
+   "operating_voltage_v": 4.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00353,
+   "operating_current_a": 0.00042,
+   "power_derating": 0.5,
+   "note": "LINE OUT R level resistor 10k behind JP801: <= 4.2 V",
+   "reviews": {}
+  },
+  "R804": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 3.54,
+   "operating_voltage_v": 2.83,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.16018,
+   "operating_current_a": 0.028300000000000002,
+   "power_derating": 0.5,
+   "note": "LINE OUT R build-out 100R 1206. Worst case a shorted output at full level: the NE5532 limits to ~40 mA peak, 28 mA / 2.83 V RMS across it = 0.08 W (0.25 W part)",
+   "reviews": {}
+  },
+  "R805": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 5.25,
+   "operating_voltage_v": 4.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.00035,
+   "operating_current_a": 4.2000000000000004e-05,
+   "power_derating": 0.5,
+   "note": "LINE OUT R bleed 100k on the jack side of the output cap",
+   "reviews": {}
+  },
+  "U1": {
+   "note": "NE5532DR SOIC-8 on +/-11.6 V (+/-22 V max supply): IN 1 receiver (A) + gain stage (B)",
+   "reviews": {}
+  },
+  "U2": {
+   "note": "NE5532DR SOIC-8 on +/-11.6 V (+/-22 V max supply): IN 2 receiver (A) + gain stage (B)",
+   "reviews": {}
+  },
+  "U3": {
+   "note": "NE5532DR SOIC-8 on +/-11.6 V (+/-22 V max supply): IN 3 receiver (A) + gain stage (B)",
+   "reviews": {}
+  },
+  "U4": {
+   "note": "NE5532DR SOIC-8 on +/-11.6 V (+/-22 V max supply): IN 4 receiver (A) + gain stage (B)",
+   "reviews": {}
+  },
+  "U5": {
+   "note": "NE5532DR SOIC-8 on +/-11.6 V (+/-22 V max supply): IN 5 receiver (A) + gain stage (B)",
+   "reviews": {}
+  },
+  "U6": {
+   "note": "NE5532DR SOIC-8 on +/-11.6 V (+/-22 V max supply): IN 6 receiver (A) + gain stage (B)",
+   "reviews": {}
+  },
+  "U7": {
+   "note": "NE5532DR SOIC-8 on +/-11.6 V: LINE OUT R (A half) and L (B half) unity-gain buffers",
+   "reviews": {}
+  }
+ }
+}
