@@ -2,7 +2,7 @@
 
 modules/4mix's panel (4 channels with IN, SEND A, SEND B, VOL; RETURN A/B with levels; SEND A/B outs; OUT
 jack over the MAIN knob, plus two host-assigned USB 1 / USB 2 outputs), widened to 20HP for the MCU board and its USB-C, rebuilt as a digital mixer: a PCM3168A codec and a CH32V307 MCU (both from modules/usb-audio-max)
-do the mixing. Every knob is a DC divider read through a 74HC4067 mux and sent as MIDI CC (VOL as CC7). A TS MIDI IN jack
+do the mixing. Every knob is a DC divider read through a 74HC4067 mux and sent as MIDI CC (VOL as CC7; MAIN has none, turning it sends all the others). A TS MIDI IN jack
 above the USB outs takes the rack's internal MIDI (controller modules) and passes it to the DAW as USB-MIDI. Over
 USB the computer gets the 4 inputs and 2 returns (24-bit / 48 kHz) and can feed the returns. Units daisy-chain
 through 2x5 CLK OUT -> CLK IN ribbons that share the codec clocks only, so stems recorded from several units

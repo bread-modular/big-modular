@@ -87,6 +87,10 @@ are relative to the module.
   streaming, 0 failed (0.4.1: 9 in 18,693); then 30 min with the user playing into it: 0 restarts, every counter 0,
   no gap in the recording. Ported to modules/usb-audio-max 1.1.1 (same code and check) and
   modules/usb-audio 1.1.1 (same read, no check): both compiled only, not flashed.
+- **Firmware 0.4.4** (2026-12-03, uncommitted, flashed on the first board; user: sync the DAW to the knobs): MAIN sends no CC any
+  more; turning it (every 1/64 of the travel) sends the other 14 knobs' CCs. Port open and the SysEx request send 14
+  too; the monitor's PC mix takes MAIN as fully up. PC tests pass; on the board
+  33 sends of 14 CCs while MAIN went from 85 to 100 % (counters, `firmware/README.md`); CC contents and a DAW open.
 
 ## Boundaries
 

@@ -309,6 +309,30 @@ static void test_knobs(void) {
     all &= cc == (dir ? 0 : 127);
   }
   check("slow sweep up and down: every CC value 0..127, ends reached", all, NULL, 0, 0);
+
+  // 0.4.4: MAIN sends no CC, moving it sends the others (knob_sync_moved).
+  long still = 0;
+  srand(1);
+  for (uint32_t v = 0; v <= 4095; v += 7) {
+    held = knob_hold(-1, noisy(v, 25));
+    uint32_t ref = knob_pos((uint32_t) held);
+    for (int i = 0; i < 400; i++) {
+      held = knob_hold(held, noisy(v, 25));
+      still += knob_sync_moved(&ref, knob_pos((uint32_t) held));
+    }
+  }
+  check("MAIN still, +/-25 counts read noise: never sends the knobs", still == 0, "%.0f sends%.0s", still, 0);
+  long sends[2] = {0, 0};
+  for (int dir = 0; dir < 2; dir++) {
+    held = knob_hold(-1, dir ? KNOB_RAW_MAX : 0);
+    uint32_t ref = knob_pos((uint32_t) held);
+    for (int i = 0; i <= 4095; i++) {
+      held = knob_hold(held, noisy((uint32_t) (dir ? 4095 - i : i), 14));
+      sends[dir] += knob_sync_moved(&ref, knob_pos((uint32_t) held));
+    }
+  }
+  check("MAIN slow full turn, up / down: 50..64 sends",
+        sends[0] >= 50 && sends[0] <= 64 && sends[1] >= 50 && sends[1] <= 64, "%.0f / %.0f", sends[0], sends[1]);
 }
 
 static const char *const LAW[KNOB_LAWS] = {"lin", "log", "ilog"};

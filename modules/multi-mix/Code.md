@@ -14,7 +14,8 @@
 - Digital mixer: analog I/O through a PCM3168A, mixing, sends and returns in the CH32V307.
 - 4 channel inputs, 2 returns, SEND A / SEND B outputs (+ MAIN OUT, mono, as modules/4mix) and two host-assigned
   USB 1 / USB 2 outputs (DAC4/DAC5, bottom-right corner, user 2026-11-09); returns can come
-  from USB. To the host: the 4 inputs and 2 returns, no master. VOL as MIDI CC7, the other knobs as CCs.
+  from USB. To the host: the 4 inputs and 2 returns, no master. VOL as MIDI CC7, the other knobs as CCs; MAIN has no
+  CC, turning it sends all the others (user, 2026-12-03).
 - Knobs through a mux. modules/4mix's panel layout (jack/pot references kept), widened to 20HP (user,
   2026-11-09): the MCU board takes 4MIX's MAIN/OUT spot, OUT stacks over MAIN.
 - Units daisy-chain on an internal 2x5 IDC clock link (CLK OUT -> next unit's CLK IN) that shares the codec

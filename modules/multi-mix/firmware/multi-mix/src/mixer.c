@@ -141,3 +141,10 @@ uint8_t knob_cc_next(uint8_t last, uint32_t pos, int law) {
   if (d > -192 && d < 192) return last;
   return knob_cc(pos, law);
 }
+
+bool knob_sync_moved(uint32_t *ref, uint32_t pos) {
+  uint32_t const d = pos > *ref ? pos - *ref : *ref - pos;
+  if (d < KNOB_SYNC_STEP) return false;
+  *ref = pos;
+  return true;
+}

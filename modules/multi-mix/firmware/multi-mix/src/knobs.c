@@ -11,6 +11,9 @@
 // knob holds at the read noise the bring-up saw on the grounded mux input).
 #define READS 32
 
+// The knobs with a CC: all but MAIN.
+#define CC_KNOBS (((1u << MIX_KNOBS) - 1u) & ~(1u << KNOB_MAIN))
+
 const char *const knob_name[MIX_KNOBS] = {
   "CH1 VOL", "CH1 SEND A", "CH1 SEND B", "CH2 VOL", "CH2 SEND A", "CH2 SEND B",
   "CH3 VOL", "CH3 SEND A", "CH3 SEND B", "CH4 VOL", "CH4 SEND A", "CH4 SEND B",
@@ -26,7 +29,8 @@ static bool overridden[MIX_KNOBS];
 static uint8_t cc_last[MIX_KNOBS];   // latest CC value of each knob (sent, or waiting in cc_pending)
 static uint32_t cc_pending;          // knobs whose cc_last has not gone out yet (bit k)
 static bool cc_live;   // after the first full scan: CCs go out on change
-static volatile bool dump_req;       // the host asked for every knob (midi.c)
+static volatile bool dump_req;       // every CC is to go out (midi.c, or MAIN moved)
+static uint32_t main_ref;            // MAIN position at the last dump it made
 
 // Scan state (main loop)
 static int cur;
@@ -74,7 +78,7 @@ void knobs_init(void) {
   next_ms = board_millis() + 1;
 }
 
-// MIDI channel (0-based) and CC number of a knob.
+// MIDI channel (0-based) and CC number of a knob (not MAIN: it has none).
 static void cc_of(int k, uint8_t *chan, uint8_t *num) {
   static const uint8_t cc_num[3] = {7, 91, 93};   // VOL, SEND A, SEND B
   if (k < 3 * MIX_CHANNELS) {
@@ -82,12 +86,21 @@ static void cc_of(int k, uint8_t *chan, uint8_t *num) {
     *num = cc_num[k % 3];
   } else {
     *chan = MIX_CHANNELS;   // MIDI channel 5
-    *num = k == KNOB_MAIN ? 7 : k == KNOB_RTN_A ? 91 : 93;
+    *num = k == KNOB_RTN_A ? 91 : 93;
   }
 }
 
-// After each reading: a new CC value is marked to go out (cc_flush).
+// After each reading: a new CC value is marked to go out (cc_flush). MAIN has
+// no CC: moving it sends all the others, so the host gets the knobs' state.
 static void update_cc(int k) {
+  if (k == KNOB_MAIN) {
+    if (!cc_live) {
+      main_ref = knob_positions[k];   // first scan: the start position
+    } else if (knob_sync_moved(&main_ref, knob_positions[k])) {
+      dump_req = true;
+    }
+    return;
+  }
   uint8_t const v = knob_cc_next(cc_live ? cc_last[k] : KNOB_CC_NONE, knob_positions[k], settings.cc);
   if (!cc_live || v == cc_last[k]) {
     cc_last[k] = v;
@@ -105,7 +118,7 @@ static void cc_flush(void) {
   if (!cc_live) return;
   if (dump_req) {
     dump_req = false;
-    cc_pending = (1u << MIX_KNOBS) - 1u;
+    cc_pending = CC_KNOBS;
     knobs_dumps++;
   }
   if (!cc_pending || !midi_knobs_ready()) return;
@@ -196,7 +209,7 @@ void knobs_get(knob_info_t info[MIX_KNOBS]) {
     info[k].hi = raw_lo[k] == UINT16_MAX ? raw_last[k] : raw_hi[k];
     info[k].pos = knob_positions[k];
     info[k].overridden = overridden[k];
-    info[k].cc = cc_last[k];
+    info[k].cc = k == KNOB_MAIN ? KNOB_CC_NONE : cc_last[k];
     raw_lo[k] = UINT16_MAX;
     raw_hi[k] = 0;
   }
