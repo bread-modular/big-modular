@@ -91,7 +91,7 @@
 <main>
   <div class="desk" id="desk"></div>
   <p class="note">in = the jack before any knob; post = after its channel knob (vol, or the return level), before main.
-    the pc mix uses the knobs' midi ccs (0..127, linear) like the module's mixer and plays at the usb 1 / usb 2 jacks,
+    the pc mix uses the knobs' midi ccs (0..127, linear) like the module's mixer (main sends no cc since firmware 0.4.4: full main here) and plays at the usb 1 / usb 2 jacks,
     1 v in = 1 v out at full knobs. the module's own send a / send b / out jacks are not changed. levels are nominal
     (in 7.07 v, out 7.2 v full scale), not calibrated.</p>
 </main>
@@ -167,7 +167,7 @@ function setDial(k, v, age) {
     D.ptr.setAttribute('x2', (50 + 37 * Math.sin(a)).toFixed(2)); D.ptr.setAttribute('y2', (50 - 37 * Math.cos(a)).toFixed(2));
     D.ptr.style.opacity = v == null ? 0 : 1;
     D.txt.textContent = v == null ? '--' : v;
-    D.sub.textContent = v == null ? 'no value yet' : v === 0 ? 'off' : `${Math.round(20 * Math.log10(f))} db`;
+    D.sub.textContent = v == null ? (k === 14 ? 'no cc' : 'no value yet') : v === 0 ? 'off' : `${Math.round(20 * Math.log10(f))} db`;
   }
   D.el.classList.toggle('active', age != null && age < 0.6);
 }

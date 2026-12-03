@@ -99,5 +99,10 @@ uint8_t knob_cc(uint32_t pos, int law);
 // give 0 / 127.
 #define KNOB_CC_NONE 0xFF
 uint8_t knob_cc_next(uint8_t last, uint32_t pos, int law);
+// MAIN sends no CC; turning it sends every other knob's. True when `pos` is
+// 1/64 of the travel (about 64 ADC counts, far above the read noise) or more
+// away from `*ref`, which then becomes `pos`.
+#define KNOB_SYNC_STEP (KNOB_POS_ONE / 64)
+bool knob_sync_moved(uint32_t *ref, uint32_t pos);
 
 #endif

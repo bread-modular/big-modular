@@ -200,16 +200,27 @@ def midi(b):
     dump = subprocess.Popen(["amidi", "-p", port, "-d", "-t", "3"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                             text=True)
     time.sleep(0.5)
-    sets = [("1v", 50, "B0 07 40"), ("2a", 100, "B1 5B 7F"), ("3b", 25, "B2 5D 20"), ("4v", 100, "B3 07 7F"),
-            ("main", 100, "B4 07 7F"), ("rtna", 50, "B4 5B 40"), ("rtnb", 100, "B4 5D 7F"), ("1v", 0, "B0 07 00")]
+    # 0 / 100 % only: the same CC value with every `cfg cc` law
+    sets = [("1v", 100, "B0 07 7F"), ("2a", 100, "B1 5B 7F"), ("3b", 100, "B2 5D 7F"), ("4v", 100, "B3 07 7F"),
+            ("main", 100, None), ("rtna", 100, "B4 5B 7F"), ("rtnb", 100, "B4 5D 7F"), ("1v", 0, "B0 07 00")]
     for k, v, _ in sets:
         b.cmd(f"knob {k} {v}")
         time.sleep(0.1)
     out, _ = dump.communicate()
     got = re.findall(r"[0-9A-F]{2} [0-9A-F]{2} [0-9A-F]{2}", out)
-    want = [w for _, _, w in sets]
-    result("console knob values -> CC7 / CC91 / CC93 on MIDI channels 1-5", got == want,
-           f"got {got}" if got != want else " ".join(want))
+    # MAIN has no CC: moving it sends the other 14 knobs' (0.4.4). The same 14,
+    # all 0, come first: the port was opened (0.4.2).
+    keys = [f"B{c} {n}" for c in range(4) for n in ("07", "5B", "5D")] + ["B4 5B", "B4 5D"]
+    state = dict.fromkeys(keys, "00")
+    want = [f"{k} {x}" for k, x in state.items()]
+    for _, _, w in sets:
+        if w is None:
+            want += [f"{k} {x}" for k, x in state.items()]
+        else:
+            state[w[:5]] = w[6:]
+            want.append(w)
+    result("knob CCs on MIDI channels 1-5; MAIN: no CC, sends the other 14", got == want,
+           f"got {got}" if got != want else f"{len(got)} CCs")
 
 
 def main():

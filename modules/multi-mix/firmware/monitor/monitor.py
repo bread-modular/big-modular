@@ -9,6 +9,7 @@ CCs as gains (CC / 127, linear like the B50K pots):
   OUT    = MAIN x (sum(IN n x VOL n) + RTN A x RETURN A + RTN B x RETURN B)
   SEND A = sum(IN n x VOL n x SEND A n)        SEND B alike
 
+MAIN = 1 with firmware >= 0.4.4, which sends no CC for it. The mix is
 scaled so 1 V at an input jack is 1 V at a USB jack (input full scale 7.07 V,
 output 7.2 V, nominal). The hardware's own SEND A / SEND B / OUT jacks are not
 changed: the program sends silence on the host's RTN A / RTN B feeds.
@@ -290,6 +291,7 @@ class Monitor:
         self.knob_cc = [None] * len(KNOBS)
         self.knob_changed = [0.0] * len(KNOBS)
         self.gains = np.zeros(len(KNOBS), dtype=np.float32)
+        self.gains[K_MAIN] = 1.0    # firmware >= 0.4.4 sends no CC for MAIN: the PC mix is made at full MAIN
         self.prev_paths = None
         self.route = {"usb1": "main", "usb2": "main"}
         self.tone_phase = 0.0

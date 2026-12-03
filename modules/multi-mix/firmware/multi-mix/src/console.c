@@ -163,7 +163,7 @@ static void cmd_status(void) {
       TDM_ORDER_WAIT_US, (unsigned long) tdm_err_order);
   tdm_order_wait_max = 0;
   out("Knobs: %d of %d set from the console (`knobs`), CCs sent %lu, replaced before the host read them %lu,"
-      " dumps (port opened or requested) %lu\r\n",
+      " dumps (port opened, requested or MAIN moved) %lu\r\n",
       knobs_overridden(), MIX_KNOBS,
       (unsigned long) knobs_cc_sent, (unsigned long) knobs_cc_merged, (unsigned long) knobs_dumps);
   midi_print_status();
@@ -227,7 +227,12 @@ static void cmd_knobs(void) {
   for (int k = 0; k < MIX_KNOBS; k++) {
     out("  %-10s %4u (%4u..%4u)                      ", knob_name[k], ki[k].raw, ki[k].lo, ki[k].hi);
     print_pct(ki[k].pos);
-    out("  %3u   %s\r\n", ki[k].cc, ki[k].overridden ? "console" : "pot");
+    if (ki[k].cc == KNOB_CC_NONE) {
+      out("    -");
+    } else {
+      out("  %3u", ki[k].cc);
+    }
+    out("   %s\r\n", ki[k].overridden ? "console" : "pot");
   }
 }
 
