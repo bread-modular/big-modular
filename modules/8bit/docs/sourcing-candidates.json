@@ -1,0 +1,715 @@
+{
+ "note": "Live strict JLCPCB public-catalog lookups for the S6/R1 export, taken by the shared assembly audit (opt/kicad-tools/jlcpcb/assembly.py audit --strict-live, 5 boards, 2026-11-14T05:16Z). Stock is a dated web observation, not a reservation or order acceptance. R12/R15: ROHM ESR18EZPF1001 C2074262 (0.5 W 1206, Extended; no Basic 0.5 W 1k 1206 exists) for the permanent +/-12 V mis-patch (0.28 / 0.29 W). U3 TL074CDR C12594 is Extended (the S5 TL072CDT C6961 was Basic). U4 row: MCP6002T-I/SN C7377 (replaces MCP6001T-E/OT C29429 on user direction 2026-11-14: Preferred Extended, no feeder fee), re-looked-up by the same audit at 2026-11-14T15:36:18Z.",
+ "parts": [
+  {
+   "code": "C14663",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 35008359,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:05Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C14663"
+    },
+    "sha256": "e37ded9200aebe28439021376eb0515516ce500c5ee5d0a4e22c54b7b24abaaa",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "C1",
+    "C7",
+    "C8",
+    "C15"
+   ],
+   "qty_per_board": 4,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C15850",
+   "mpn": "CL21A106KAYNNNE",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "package": "0805",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 8960609,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:06Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C15850"
+    },
+    "sha256": "1ff46164ea2aab520d3468c2714b8baaa690ad9e6bc68d803a586ac9f69bff29",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C14"
+   ],
+   "qty_per_board": 5,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C28323",
+   "mpn": "CL21B105KBFNNNE",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "package": "0805",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 3868873,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:08Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C28323"
+    },
+    "sha256": "4df75dbb9b28990f93dfaeec5428f3f160dfc3aa928cc7741c259b1b09bb9bfb",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "C4"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C1588",
+   "mpn": "CL10B102KB8NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 5769198,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:10Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C1588"
+    },
+    "sha256": "f9c9cbf87de885b7002339fba31138def38dd0cea0b66dab9de0f16a3285e49c",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "C9"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C57112",
+   "mpn": "0603B103K500NT",
+   "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 5263079,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:12Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C57112"
+    },
+    "sha256": "e77726506333eaec9eee33f434faf8297a26356d5606dc70ae76f246ee40db1d",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "qty_per_board": 3,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C81598",
+   "mpn": "1N4148W",
+   "manufacturer": "ST(Semtech)",
+   "package": "SOD-123",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 3261438,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:13Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C81598"
+    },
+    "sha256": "ef53ebdf9cdae24a31a807223395488007fe7500fce6535461ce4fa04d2799ec",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "D2"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C78260",
+   "mpn": "BAT54SWT1G",
+   "manufacturer": "onsemi",
+   "package": "SOT-323",
+   "classification": "Extended",
+   "economy_eligible": true,
+   "stock": 168070,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:15Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C78260"
+    },
+    "sha256": "3770764f5c7c9a387445fcd451059d9f95f7e405096505215d5f5f9629adbc5e",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "D3"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C8598",
+   "mpn": "B5819W SL",
+   "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+   "package": "SOD-123",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 358929,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:18Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C8598"
+    },
+    "sha256": "654121806f99b00ecbc703a03dc3227a1dd152df5d61ebb5fe1ba7ca3f7bae7c",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "D4",
+    "D5"
+   ],
+   "qty_per_board": 2,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C20526",
+   "mpn": "MMBT3904(RANGE:100-300)",
+   "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+   "package": "SOT-23",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 4320432,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:20Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C20526"
+    },
+    "sha256": "388c4f58f7076ee8078ab92ce8b8a616435f461d276b8ae60ec5c1a7ff9cbe10",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "Q1"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C25804",
+   "mpn": "0603WAF1002T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 41189866,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:22Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C25804"
+    },
+    "sha256": "b60ea3ded1c7b527ba9b847a1f544b55c4a532f5a6ed9e8512842a64af4a8b5f",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R1",
+    "R8",
+    "R10"
+   ],
+   "qty_per_board": 3,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C31850",
+   "mpn": "0603WAF2202T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 2423945,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:24Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C31850"
+    },
+    "sha256": "3399cf1e62c5f7cd9c47fdcf787f1483a36dcad71aa7ebf393fa61afd4d7befc",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R2"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C25803",
+   "mpn": "0603WAF1003T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 14862579,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:26Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C25803"
+    },
+    "sha256": "7ddd6039890db30e608cb07c19bb3554bd81363e1b227e2ca36a45a2056532f8",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R3",
+    "R7"
+   ],
+   "qty_per_board": 2,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C23206",
+   "mpn": "0603WAF5602T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 691682,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:27Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C23206"
+    },
+    "sha256": "e305f22aad11b4942e49bab5ae3523809512069477a8fba692b5b5230b39379f",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R4"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C23162",
+   "mpn": "0603WAF4701T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 14065330,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:31Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C23162"
+    },
+    "sha256": "aa95fa764703ad7cd155ae2873bc0ab306ea86a09fea307e8e47e138298eb14a",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R5"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C21190",
+   "mpn": "0603WAF1001T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 27528822,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:33Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C21190"
+    },
+    "sha256": "2020be25db3fd4d55bb0e1b244e1e59b6fef57c11fba07f8a468058fb4b0ca6d",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R6"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C22790",
+   "mpn": "0603WAF1202T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 1017094,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:36Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C22790"
+    },
+    "sha256": "de92c9c875c8563ca287f40120b1bab0bf9881fd3c55d3ca8231ddb063fb3223",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R9"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C23153",
+   "mpn": "0603WAF3902T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 609479,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:39Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C23153"
+    },
+    "sha256": "9ecd163084d3b65b1aeb2a985d6420ab279aab406533d323ace9a7f5cce342de",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R11"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C2074262",
+   "mpn": "ESR18EZPF1001",
+   "manufacturer": "ROHM Semicon",
+   "package": "1206",
+   "classification": "Extended",
+   "economy_eligible": true,
+   "stock": 99546,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:40Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C2074262"
+    },
+    "sha256": "b2ccf7bb9ae0bd594a896e467c8ff00385068a825e7a1fa4125fec7050b69f36",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R12",
+    "R15"
+   ],
+   "qty_per_board": 2,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C23196",
+   "mpn": "0603WAF5102T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 2090177,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:42Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C23196"
+    },
+    "sha256": "ac6ec0004f78bd8c083a61f41e06829a2a37832635eb04a83c9d192346b17889",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R13"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C23192",
+   "mpn": "0603WAF5103T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "package": "0603",
+   "classification": "Basic",
+   "economy_eligible": true,
+   "stock": 749049,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:44Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C23192"
+    },
+    "sha256": "8ea5f335900ccb3eb6824d61fdbf8813b1bc956cd218dde50faa4e4934cbf460",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "R14"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C507118",
+   "mpn": "ATTINY1616-MNR",
+   "manufacturer": "Microchip Tech",
+   "package": "QFN-20-EP(3x3)",
+   "classification": "Extended",
+   "economy_eligible": true,
+   "stock": 10257,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:46Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C507118"
+    },
+    "sha256": "8d9632c87d11b5dbc49e4a6bb79a25432a54073dc63650bb69857c4ca85568f3",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "U1"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C16106",
+   "mpn": "HT7550-1",
+   "manufacturer": "Holtek Semicon",
+   "package": "SOT-89-3",
+   "classification": "Preferred Extended",
+   "economy_eligible": true,
+   "stock": 174784,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:47Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C16106"
+    },
+    "sha256": "a15e30b2e5c26cf56980f620c28c7b8825e4d49feb8f5efee4e78a0ff2b8f3eb",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "U2"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C12594",
+   "mpn": "TL074CDR",
+   "manufacturer": "Texas Instruments",
+   "package": "SOIC-14",
+   "classification": "Extended",
+   "economy_eligible": true,
+   "stock": 178280,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T05:16:49Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C12594"
+    },
+    "sha256": "e9f9f9e92d03096d140adec83f0c7322cb974253c8034887303099032d9662cf",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "U3"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  },
+  {
+   "code": "C7377",
+   "mpn": "MCP6002T-I/SN",
+   "manufacturer": "Microchip Tech",
+   "package": "SOIC-8",
+   "classification": "Preferred Extended",
+   "economy_eligible": true,
+   "stock": 67081,
+   "evidence": {
+    "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+    "retrieved_at_utc": "2026-11-14T15:36:18Z",
+    "http_status": 200,
+    "request": {
+     "currentPage": 1,
+     "pageSize": 20,
+     "keyword": "C7377"
+    },
+    "sha256": "6ea93ff3766893a43e822218fbdf5eba2f23dadb824b59a8d45b3678ba91eff9",
+    "mode": "live",
+    "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+    "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+   },
+   "refs": [
+    "U4"
+   ],
+   "qty_per_board": 1,
+   "exit": 0,
+   "issues": []
+  }
+ ]
+}

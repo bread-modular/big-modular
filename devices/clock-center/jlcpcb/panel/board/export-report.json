@@ -1,0 +1,50 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.8",
+  "board": "devices/clock-center/hardware/clock-center-panel.kicad_pcb",
+  "schematic": "devices/clock-center/hardware/clock-center-panel.kicad_sch",
+  "source_sha256": {
+    "devices/clock-center/hardware/clock-center-panel.kicad_pcb": "88ddd7d1195044086ea8127c44a8e75b60fdb6594e24afbd0cc528342f634307",
+    "devices/clock-center/hardware/clock-center-panel.kicad_sch": "c4566c7789eff7ccb745f32c736d05611c9afe24c87a70fb85429ca435bc9b99"
+  },
+  "layers": [
+    "F.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 2,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "top",
+  "include_through_hole": false,
+  "component_count": 0,
+  "bom_row_count": 0,
+  "excluded": {
+    "J1": "Do not populate",
+    "J2": "Do not populate",
+    "J3": "Do not populate",
+    "J4": "Do not populate",
+    "SW1": "Do not populate",
+    "SW2": "Do not populate",
+    "SW3": "Do not populate",
+    "SW4": "Do not populate",
+    "SW5": "Do not populate",
+    "SW6": "Do not populate"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "No assembly components selected; BOM and positions CSVs contain headers only.",
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "clock-center-panel-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

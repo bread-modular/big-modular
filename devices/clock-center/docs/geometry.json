@@ -1,0 +1,1001 @@
+{
+ "revision": "P8 (2026-12-02, user: \"review the schematics and update as needed. Then do the routing. See if you can do a 2 layer board\"): main board 2 layers (was 4), S6 schematic; the left-column and front-row 2x3 headers turned 180 deg (same centres and shroud outlines) so on all four walls the signal pins 1 / 3 / 5 are the inner row and pin 1 is on the left seen from inside (closes O12); SMD placed and all three boards routed by hand (native PCBs own placement and copper from here). Panel, USB board and enclosure geometry as P7. Before: P7 (2026-11-29, user: \"NO LEDs needed. Panel is enough. BPM should be an int ... This looks like a childish design. Not professional. Put the LCD on top of the keys. Align it to the left of the keys. Add the logo right to the LCD to take that space. Put TAP to the right most place. Add some realistic fonts and get design inspirations from Torso S-4\"): the panel LEDs are gone (S5); the panel is one row of six keys (SOURCE, STOP, PLAY, TEMPO -, TEMPO +, TAP), the LCD above the first key with its window left edge on the key-well edge, the logo lockup (dial mark + clock center wordmark) to its right, right-aligned to the key row. A Torso-style slab: R4 corners, crisp 1 mm lid edge, no screws on the top (four M3 socket-head screws from under the floor into heat-set inserts in lid bosses), lowercase Inter SemiBold labels left-aligned under the keys, lowercase socket labels on the walls. Main and USB boards as P6. Before: P6 (2026-11-29, user: \"make the case look solid and print cap labels on the bottom and top on the plate\"): solid-looking print-ready enclosure (R8 corners, lid lip, chamfered seam, key wells with an MX switch plate, four countersunk lid screws into heat-set inserts, inserts in every boss, rubber-foot recesses) and two-colour printed labels: key labels above the top row and below the bottom row, the three LEDs moved into a row above the LCD with their labels, logo; socket numbers debossed in the walls. Boards otherwise as P5. Before: P5 (2026-11-29, user: hand-soldered connectors DNP, the panel board a bare PCB, the user's 1.54 inch 240 x 240 ST7789 LCD): panel board LCD area for the real module (portrait, header to the rear, 4 x M2 spacer holes), panel SMD caps gone; main and USB boards placed as P4. Before: P4 rough placement (2026-11-29, user: \"for DIN sockets we don't need PCB\", wires soldered to the DIN-512H lugs, one 6-pin (2x3) IDC per socket): no wall / IN boards; the 17 panel-mount sockets sit in round wall holes and each runs on its own 6-way ribbon harness to its own 2x3 IDC header on the main board (J10 IN, J11..J26 OUT 1..16, each behind its wall); main board, USB board and panel board otherwise as P3; THT placed, SMD parked off the main board; no routing",
+ "frame": "Board frames are KiCad top views in mm, origin at the board top-left corner, +X right, +Y down. Main board: +Y = toward the front of the box (Y 0 = rear edge). USB board: same orientation as the main board. Panel board: +Y = down the slope toward the user. Box frame (enclosure): x right (= main board X + main_pcb.box_x0), y from the front outer face toward the rear, z up from the desk. Wall frame (one per wall): X along the wall (the viewer's right seen from outside), Y into the box from the outer face, z.",
+ "main_pcb": {
+  "outline_mm": [
+   0,
+   0,
+   158.0,
+   121.5
+  ],
+  "copper_layers": 2,
+  "thickness_mm": 1.6,
+  "kicad_origin_mm": [
+   30,
+   40
+  ],
+  "side": "every part on F (THT headers hand-soldered from B; SMD assembled on F only)",
+  "box_x0_mm": 31.0,
+  "box_y0_mm": 3.25,
+  "bottom_z_mm": 8.5,
+  "note": "P3 outline kept: inset 28 mm from the left, front and right walls (the sockets, their soldered harness ends and the ribbon bends sit in that band) and 0.25 mm from the rear wall (the rear DIN row is high, above it, and the USB board stacks over its rear edge). P4: the 17 2x3 socket headers sit along the edge that faces their wall. H3 / H4 moved in from the front corners (P4) so OUT 8 / OUT 13 sit close to their sockets. P8: 2 layers (F: every part and almost all signal copper, GND pour; B: GND pour and a few short power / signal hops)."
+ },
+ "usb": {
+  "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "rot": 180,
+  "origin_Y_mm": 3.65,
+  "front_face_Y_mm": 0.0,
+  "body_mm": {
+   "width": 8.94,
+   "depth": 7.3,
+   "height": 3.26
+  },
+  "note": "On the USB board rear edge (= main board rear edge); the back wall is thinned around each mouth so a USB-C plug seats fully."
+ },
+ "main_tht": [
+  {
+   "ref": "J5",
+   "footprint": "IDC-Header_2x08_P2.54mm_Vertical",
+   "XY": [
+    108.0,
+    67.1
+   ],
+   "rot": 90,
+   "note": "PANEL ribbon (16-way) to panel J2, 19 mm in front of it"
+  },
+  {
+   "ref": "J4",
+   "footprint": "IDC-Header_2x05_P2.54mm_Vertical",
+   "XY": [
+    134.0,
+    67.1
+   ],
+   "rot": 90,
+   "note": "LCD ribbon (10-way) to panel J1"
+  },
+  {
+   "ref": "J3",
+   "footprint": "PinHeader_1x05_P2.54mm_Vertical",
+   "XY": [
+    38.0,
+    46.0
+   ],
+   "rot": 90,
+   "note": "SWD + debug UART, optional (P4: moved off the rear header row)"
+  },
+  {
+   "ref": "J7",
+   "footprint": "PinSocket_1x05_P2.54mm_Vertical",
+   "XY": [
+    114.0,
+    14.0
+   ],
+   "rot": 0,
+   "note": "USB board PC link (Preci-Dip 310 socket under USB J4)"
+  },
+  {
+   "ref": "J6",
+   "footprint": "PinSocket_1x05_P2.54mm_Vertical",
+   "XY": [
+    148.0,
+    14.0
+   ],
+   "rot": 0,
+   "note": "USB board power link (Preci-Dip 310 socket under USB J3)"
+  },
+  {
+   "ref": "J10",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    136.0,
+    37.0
+   ],
+   "rot": 90,
+   "wall": "in",
+   "label": "IN",
+   "note": "MIDI IN harness header, below the USB board edge, next to the opto group; its ribbon rises over the USB board to the IN socket"
+  },
+  {
+   "ref": "J11",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    102.0,
+    28.0
+   ],
+   "rot": 90,
+   "wall": "rear",
+   "label": "OUT 1",
+   "note": "OUT 1 harness header (rear wall), long axis along the wall so the ribbon leaves toward it"
+  },
+  {
+   "ref": "J12",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    79.0,
+    28.0
+   ],
+   "rot": 90,
+   "wall": "rear",
+   "label": "OUT 2",
+   "note": "OUT 2 harness header (rear wall), long axis along the wall so the ribbon leaves toward it"
+  },
+  {
+   "ref": "J13",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    49.0,
+    28.0
+   ],
+   "rot": 90,
+   "wall": "rear",
+   "label": "OUT 3",
+   "note": "OUT 3 harness header (rear wall), long axis along the wall so the ribbon leaves toward it"
+  },
+  {
+   "ref": "J14",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    21.0,
+    28.0
+   ],
+   "rot": 90,
+   "wall": "rear",
+   "label": "OUT 4",
+   "note": "OUT 4 harness header (rear wall), long axis along the wall so the ribbon leaves toward it"
+  },
+  {
+   "ref": "J15",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    7.0,
+    34.0
+   ],
+   "rot": 180,
+   "wall": "left",
+   "label": "OUT 5",
+   "note": "OUT 5 harness header (left wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J16",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    7.0,
+    60.0
+   ],
+   "rot": 180,
+   "wall": "left",
+   "label": "OUT 6",
+   "note": "OUT 6 harness header (left wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J17",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    7.0,
+    86.0
+   ],
+   "rot": 180,
+   "wall": "left",
+   "label": "OUT 7",
+   "note": "OUT 7 harness header (left wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J18",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    7.0,
+    110.0
+   ],
+   "rot": 180,
+   "wall": "left",
+   "label": "OUT 8",
+   "note": "OUT 8 harness header (left wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J19",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    34.0,
+    115.0
+   ],
+   "rot": 270,
+   "wall": "front",
+   "label": "OUT 9",
+   "note": "OUT 9 harness header (front wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J20",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    64.0,
+    115.0
+   ],
+   "rot": 270,
+   "wall": "front",
+   "label": "OUT 10",
+   "note": "OUT 10 harness header (front wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J21",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    94.0,
+    115.0
+   ],
+   "rot": 270,
+   "wall": "front",
+   "label": "OUT 11",
+   "note": "OUT 11 harness header (front wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J22",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    124.0,
+    115.0
+   ],
+   "rot": 270,
+   "wall": "front",
+   "label": "OUT 12",
+   "note": "OUT 12 harness header (front wall), long axis along the wall so the ribbon leaves toward it (P8: turned 180 deg, pin 1 on the left seen from inside, signal row inward)"
+  },
+  {
+   "ref": "J23",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    152.0,
+    110.0
+   ],
+   "rot": 0,
+   "wall": "right",
+   "label": "OUT 13",
+   "note": "OUT 13 harness header (right wall), long axis along the wall so the ribbon leaves toward it"
+  },
+  {
+   "ref": "J24",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    152.0,
+    86.0
+   ],
+   "rot": 0,
+   "wall": "right",
+   "label": "OUT 14",
+   "note": "OUT 14 harness header (right wall), long axis along the wall so the ribbon leaves toward it"
+  },
+  {
+   "ref": "J25",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    152.0,
+    60.0
+   ],
+   "rot": 0,
+   "wall": "right",
+   "label": "OUT 15",
+   "note": "OUT 15 harness header (right wall), long axis along the wall so the ribbon leaves toward it"
+  },
+  {
+   "ref": "J26",
+   "footprint": "IDC-Header_2x03_P2.54mm_Vertical",
+   "XY": [
+    152.0,
+    40.0
+   ],
+   "rot": 0,
+   "wall": "right",
+   "label": "OUT 16",
+   "note": "OUT 16 harness header (right wall), long axis along the wall so the ribbon leaves toward it"
+  }
+ ],
+ "main_holes": [
+  {
+   "ref": "H1",
+   "XY": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "ref": "H2",
+   "XY": [
+    153.0,
+    5.0
+   ]
+  },
+  {
+   "ref": "H3",
+   "XY": [
+    16.0,
+    116.5
+   ]
+  },
+  {
+   "ref": "H4",
+   "XY": [
+    142.0,
+    116.5
+   ]
+  },
+  {
+   "ref": "H5",
+   "XY": [
+    40.0,
+    100.0
+   ]
+  },
+  {
+   "ref": "H6",
+   "XY": [
+    110.0,
+    100.0
+   ]
+  },
+  {
+   "ref": "H7",
+   "XY": [
+    116.5,
+    25.5
+   ],
+   "usb_standoff": true
+  },
+  {
+   "ref": "H8",
+   "XY": [
+    145.5,
+    25.5
+   ],
+   "usb_standoff": true
+  }
+ ],
+ "smd_groups": [
+  {
+   "name": "OUT 1-4: U11 + C40, R101-R108 beside J11-J14, R27 MIDI_TX, R18 OE pull-up",
+   "rect": [
+    14.0,
+    34.0,
+    92.0,
+    40.0
+   ]
+  },
+  {
+   "name": "OUT 5-8: U12 + C41, R109-R116 beside J15-J18",
+   "rect": [
+    14.0,
+    42.0,
+    27.0,
+    110.0
+   ]
+  },
+  {
+   "name": "OUT 9-12: U13 + C42, C44, R117-R124 above J19-J22",
+   "rect": [
+    26.0,
+    104.0,
+    134.0,
+    109.5
+   ]
+  },
+  {
+   "name": "OUT 13-16: U14 + C43, R125-R132 beside J23-J26",
+   "rect": [
+    137.0,
+    74.0,
+    145.0,
+    111.0
+   ]
+  },
+  {
+   "name": "POWER under the USB board (8 mm gap): C1/C2 at J6, U1 AMS1117, +5V sense, power LED",
+   "rect": [
+    118.0,
+    2.0,
+    146.0,
+    22.0
+   ]
+  },
+  {
+   "name": "USB: R9/R10 27R, R11/R12 VBUS sense",
+   "rect": [
+    112.0,
+    31.0,
+    126.0,
+    38.0
+   ]
+  },
+  {
+   "name": "MIDI IN: U9 H11L1, R19, D3, R20, C37 (under J10)",
+   "rect": [
+    122.0,
+    44.0,
+    146.0,
+    52.0
+   ]
+  },
+  {
+   "name": "MCU: RP2350B, W25Q128, 12 MHz, L1, decoupling, RESET / BOOT",
+   "rect": [
+    50.0,
+    52.0,
+    95.0,
+    95.0
+   ]
+  },
+  {
+   "name": "PANEL I/O: 33R x5, Q1, 1k / 10k / 10n x9, 470R x3",
+   "rect": [
+    98.0,
+    74.0,
+    132.0,
+    82.0
+   ]
+  }
+ ],
+ "smd_parking": {
+  "origin_XY": [
+   8.0,
+   136.0
+  ],
+  "pitch_XY": [
+   14.0,
+   14.0
+  ],
+  "columns": 11,
+  "side": "F"
+ },
+ "panel_pcb": {
+  "outline_mm": [
+   0,
+   0,
+   162.0,
+   69.0
+  ],
+  "copper_layers": 2,
+  "thickness_mm": 1.6,
+  "kicad_origin_mm": [
+   30,
+   40
+  ],
+  "note": "Hangs under the lid on 4 x M3 screws into lid bosses (heat-set inserts) (lid underside 7.9 mm above the board top), parallel to the sloped lid. over_main_XY_mm = where its KiCad origin (rear-left corner, top face) sits in plan over the main board. P7: 162 x 69 mm, centred left-right in the box (x 29..191); the visual cluster (LCD window to the key labels) centred front-to-back on the lid; its top edge stays clear of the rear harness plugs (main Y < 34) and its key row clear of the front ones.",
+  "over_main_XY_mm": [
+   -2.0,
+   34.0
+  ]
+ },
+ "lcd": {
+  "module": "User's module (2026-11-29, AliExpress 1005013054606844): 1.54 inch 240 x 240 IPS TFT, ST7789, SPI with CS; board 32 x 43.7 mm, LCM 31.52 x 33.72 mm, active area 27.72 x 27.72 mm, 4 x Ø2 holes 2.5 mm from the edges (27 x 38.7 mm), 8-pin 2.54 mm header 1.5 mm from the top edge, centred: GND VCC SCL SDA RST DC CS BL (= panel J3 pin for pin)",
+  "orientation": "portrait, header toward the rear of the box (panel Y small): the controller's native row 0 is at the top as the user reads it, so the firmware needs no rotation offset",
+  "pcb_mm": [
+   9.86,
+   3.0,
+   41.86,
+   46.7
+  ],
+  "glass_mm": [
+   10.1,
+   8.0,
+   41.62,
+   41.72
+  ],
+  "active_mm": [
+   12.0,
+   9.45,
+   39.72,
+   37.17
+  ],
+  "header_pin1_XY_mm": [
+   16.97,
+   4.5
+  ],
+  "header_step_XY_mm": [
+   2.54,
+   0.0
+  ],
+  "standoff_holes_mm": [
+   [
+    12.36,
+    5.5
+   ],
+   [
+    39.36,
+    5.5
+   ],
+   [
+    12.36,
+    44.2
+   ],
+   [
+    39.36,
+    44.2
+   ]
+  ],
+  "standoff_hole_d_mm": 2.2,
+  "mounting": "module header soldered straight into J3; the module rests on 4 x M2 x 3 mm round spacers (nylon) on M2 x 8 screws with nuts under the panel board",
+  "note": "From the seller's drawing (31.52 x 33.72 LCM, 1.45 mm LCM top to active area, active area centred left-right). Module and LCM thickness are not dimensioned: LCM + tape assumed 2.2 mm. Measure the module when it arrives (open item O3). Centre of the active area kept where the P4 window was (x ~53, y ~38). P7: module at panel (9.86, 3.0): the active area starts 1.0 mm (window margin) right of the first key well edge (x 11.0), so the LCD window and the key row share their left edge."
+ },
+ "keys": {
+  "footprint": "SW_Cherry_MX_1.00u_PCB",
+  "centre_from_origin_mm": [
+   -2.54,
+   5.08
+  ],
+  "pitch_mm": 24.0,
+  "list": [
+   {
+    "ref": "SW6",
+    "label": "SOURCE",
+    "centre_XY": [
+     21.0,
+     59.0
+    ],
+    "legend": "source"
+   },
+   {
+    "ref": "SW2",
+    "label": "STOP",
+    "centre_XY": [
+     45.0,
+     59.0
+    ],
+    "legend": "□ stop"
+   },
+   {
+    "ref": "SW1",
+    "label": "PLAY",
+    "centre_XY": [
+     69.0,
+     59.0
+    ],
+    "legend": "▷ play",
+    "cap": "light"
+   },
+   {
+    "ref": "SW3",
+    "label": "TEMPO-",
+    "centre_XY": [
+     93.0,
+     59.0
+    ],
+    "legend": "− tempo"
+   },
+   {
+    "ref": "SW4",
+    "label": "TEMPO+",
+    "centre_XY": [
+     117.0,
+     59.0
+    ],
+    "legend": "+ tempo"
+   },
+   {
+    "ref": "SW5",
+    "label": "TAP",
+    "centre_XY": [
+     141.0,
+     59.0
+    ],
+    "legend": "tap"
+   }
+  ],
+  "note": "24 mm pitch (keyboard 19.05) so a gloved / hurried finger hits one key. P7: one row, left to right SOURCE (under the LCD, which shows the source), STOP, PLAY, TEMPO -, TEMPO +, TAP (right-most, user). Blank DSA caps (dark grey, PLAY light grey: cap = light); each legend is printed on the lid under its key, left-aligned to the well edge (lowercase, Torso style). Each key sits in a well (enclosure.key_well_wall_mm) whose floor is an MX switch plate at the plate line."
+ },
+ "panel_tht": [
+  {
+   "ref": "J2",
+   "footprint": "IDC-Header_2x08_P2.54mm_Vertical",
+   "centre_XY": [
+    110.0,
+    17.0
+   ],
+   "rot": 90,
+   "side": "B",
+   "note": "controls ribbon: over main J5 (108, 67.1) in x (panel x = main X + 2), 16 mm behind it in plan; panel y 17 keeps the J1 plug 3+ mm clear of the main J10 (MIDI IN) header"
+  },
+  {
+   "ref": "J1",
+   "footprint": "IDC-Header_2x05_P2.54mm_Vertical",
+   "centre_XY": [
+    136.0,
+    17.0
+   ],
+   "rot": 90,
+   "side": "B",
+   "note": "LCD ribbon: over main J4 (134, 67.1)"
+  },
+  {
+   "ref": "J4",
+   "footprint": "PinHeader_1x05_P2.54mm_Vertical",
+   "centre_XY": [
+    157.5,
+    33.0
+   ],
+   "rot": 0,
+   "side": "B",
+   "note": "spare-input header, not fitted"
+  }
+ ],
+ "panel_smd": [],
+ "panel_holes": [
+  {
+   "ref": "H1",
+   "XY": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "ref": "H2",
+   "XY": [
+    157.5,
+    6.0
+   ]
+  },
+  {
+   "ref": "H3",
+   "XY": [
+    4.5,
+    59.0
+   ]
+  },
+  {
+   "ref": "H4",
+   "XY": [
+    157.5,
+    59.0
+   ]
+  }
+ ],
+ "panel_stack_Z_mm": {
+  "pcb_top": 0.0,
+  "mx_plate_line": 5.0,
+  "mx_housing_top": 11.6,
+  "keycap_bottom": 12.2,
+  "keycap_top": 18.6,
+  "keycap_size": 18.6,
+  "lcd_pcb_bottom": 3.0,
+  "lcd_pcb_top": 4.6,
+  "lcd_glass_top": 6.8,
+  "lid_under": 7.9,
+  "lid_top": 10.4,
+  "idc_shroud_below_pcb": 8.9,
+  "idc_plug_below_pcb": 15.5,
+  "mx_pins_below_pcb": 3.3,
+  "lcd_pins_below_pcb": 4.0,
+  "m2_nut_below_pcb": 2.0
+ },
+ "enclosure": {
+  "outer_mm": {
+   "width": 220.0,
+   "depth": 156.0,
+   "height_rear": 52.0,
+   "height_front": 36.0
+  },
+  "walls_mm": {
+   "side": 3.0,
+   "front": 3.0,
+   "rear": 3.0,
+   "floor": 2.5,
+   "lid": 2.5
+  },
+  "main_standoff_mm": 6.0,
+  "usb_slot_mm": [
+   12.5,
+   7.0
+  ],
+  "usb_pocket_depth_mm": 2.2,
+  "key_hole_mm": 20.0,
+  "lcd_window_margin_mm": 1.0,
+  "print_note": "P6 / P7: base tray 220 x 156 x 49.5 mm (floor down) and lid 220 x 157 mm (top face down) each print in one piece on a Bambu P2S (256 x 256 mm bed); every side is under 240 mm (user 2026-11-29). 3 mm walls carry the DIN-512H flanges. Not test-printed.",
+  "din_screw_hole_mm": 3.2,
+  "usb_pocket_margin_mm": 1.5,
+  "din_hole_mm": 16.0,
+  "corner_radius_mm": 4.0,
+  "lid_top_fillet_mm": 1.0,
+  "seam_chamfer_mm": 0.6,
+  "base_bottom_chamfer_mm": 0.8,
+  "key_well_wall_mm": 1.6,
+  "switch_plate": {
+   "hole_mm": 14.0,
+   "thickness_mm": 1.5,
+   "note": "MX plate: 14.0 mm square hole, 1.5 mm thick, top face on the 5.0 mm plate line above the panel board; the switches clip in, so the lid and the panel board are one unit (snap the six switches into the lid, fit the panel board on its standoffs, solder the switch pins)"
+  },
+  "window_chamfer_mm": 0.8,
+  "lip": {
+   "height_mm": 3.0,
+   "thickness_mm": 1.6,
+   "clearance_mm": 0.25
+  },
+  "insert": {
+   "hole_d_mm": 4.0,
+   "hole_depth_mm": 6.8,
+   "boss_d_mm": 8.0,
+   "note": "M3 brass heat-set insert for PLA / PETG: CNC Kitchen TC-M3x5.7 or ruthex RX-M3x5.7 (L 5.7, OD 4.6): hole Ø4.0, at least L + 1 = 6.7 mm deep (vendor tables); in the four lid pillars, the six floor bosses and the four panel standoffs"
+  },
+  "feet": {
+   "xy_from_corner_mm": 18.0,
+   "recess_d_mm": 13.5,
+   "recess_depth_mm": 1.0,
+   "foot_d_mm": 12.7,
+   "foot_h_mm": 3.5,
+   "note": "self-adhesive rubber bumpers 3M Bumpon SJ5012 (Ø12.7 x 3.5 mm) in 1 mm recesses"
+  },
+  "print": {
+   "font": "Inter SemiBold (SIL OFL 1.1), Inter.ttc face 12",
+   "inlay_depth_mm": 0.6,
+   "lid_label_mm": 4.0,
+   "label_gap_mm": 1.8,
+   "logo": {
+    "wordmark": "clock center",
+    "wordmark_mm": 9.0,
+    "wordmark_tracking_mm": 0.0,
+    "descriptor": "midi clock · 16 out",
+    "descriptor_mm": 4.0,
+    "mark_d_mm": 22.0,
+    "mark_ticks": 16,
+    "mark_gap_mm": 5.5,
+    "align": "right edge on the last key-well edge, vertically centred on the LCD window",
+    "note": "Lockup: a dial mark (16 ticks = the 16 outputs, one hand at twelve) and the lowercase wordmark with a small descriptor under it; the screen uses the same mark as the INTERNAL source icon."
+   },
+   "wall_text_mm": 4.0,
+   "wall_deboss_mm": 0.6,
+   "note": "Lid: two-colour inlay, 0.6 mm (3 layers) flush in the top face, printed top face down (enclosure/print/lid-2color.3mf; on a textured PEI plate the top comes out matte). Walls: lowercase socket labels debossed 0.6 mm, with an optional colour fill part (base-2color.3mf). P7: Inter SemiBold, stems 0.127 em = 0.51 mm at 4.0 mm (>= 0.45 mm for a 0.4 mm nozzle); the wordmark 1.14 mm; the stop / play outline icons are drawn with 0.6 / 0.5 mm strokes (Inter's own outline glyphs are 0.41 mm at this size). Colours: matte black / charcoal PLA case, light grey PLA labels.",
+   "label_tracking_mm": 0.1,
+   "wall_label_mm": 4.0,
+   "wall_brand": {
+    "lines": [
+     "clock center",
+     "big modular"
+    ],
+    "box_x_mm": 24.0,
+    "z_mm": [
+     15.0,
+     9.0
+    ],
+    "note": "rear wall, low on its free end (box x 4..36, under nothing), seen from behind at the right"
+   },
+   "icon_stroke_mm": 0.6,
+   "icon_gap_mm": 1.3
+  },
+  "lid_fix": {
+   "xy_from_corner_mm": 8.0,
+   "pillar_d_mm": 11.0,
+   "boss_d_mm": 8.0,
+   "boss_h_mm": 7.0,
+   "gap_mm": 0.2,
+   "hole_d_mm": 3.4,
+   "counterbore_d_mm": 6.5,
+   "head_mm": [
+    5.5,
+    3.0
+   ],
+   "engage_mm": [
+    4.5,
+    6.3
+   ],
+   "lengths_mm": [
+    16,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "note": "P7: no screws on the top. Four M3 socket-head screws (ISO 4762) from under the floor, through the corner pillars of the base (counterbored, heads recessed) into M3 heat-set inserts in four bosses under the lid; the pillar tops stop 0.2 mm under the bosses so the lid is pulled down onto the walls. The build picks the shortest standard length per corner with 4.5..6.3 mm in the insert (the lid slopes: front and rear differ)."
+  }
+ },
+ "usb_pcb": {
+  "outline_mm": [
+   0,
+   0,
+   40.0,
+   30.0
+  ],
+  "copper_layers": 2,
+  "thickness_mm": 1.6,
+  "kicad_origin_mm": [
+   30,
+   40
+  ],
+  "over_main_XY_mm": [
+   111.0,
+   0.0
+  ],
+  "stack": {
+   "main_socket_height": 4.2,
+   "header_insulator": 3.5,
+   "mated_gap": 7.7,
+   "standoff": 8.0,
+   "header_pin_engaged": 3.3
+  },
+  "parts": [
+   {
+    "ref": "J2",
+    "label": "PC",
+    "XY": [
+     12.0,
+     3.65
+    ],
+    "rot": 180,
+    "kind": "usb"
+   },
+   {
+    "ref": "J1",
+    "label": "5V",
+    "XY": [
+     28.0,
+     3.65
+    ],
+    "rot": 180,
+    "kind": "usb"
+   },
+   {
+    "ref": "J4",
+    "label": "PC link",
+    "XY": [
+     3.0,
+     14.0
+    ],
+    "rot": 0,
+    "side": "B",
+    "kind": "header",
+    "main_ref": "J7"
+   },
+   {
+    "ref": "J3",
+    "label": "power link",
+    "XY": [
+     37.0,
+     14.0
+    ],
+    "rot": 0,
+    "side": "B",
+    "kind": "header",
+    "main_ref": "J6"
+   }
+  ],
+  "holes": [
+   {
+    "ref": "H1",
+    "XY": [
+     5.5,
+     25.5
+    ],
+    "main_ref": "H7"
+   },
+   {
+    "ref": "H2",
+    "XY": [
+     34.5,
+     25.5
+    ],
+    "main_ref": "H8"
+   }
+  ],
+  "note": "Stacked over the main board rear edge on two M3 x 8 hex standoffs (H1 / H2 over main H7 / H8, M3 screws from above and below). J3 / J4: Preci-Dip 350-10-105-00-006101 pin headers on B (3.5 mm insulator) into Preci-Dip 310-87-105-41-001101 sockets on the main board (4.2 mm): 7.7 mm mated, so the 8.0 mm standoffs leave 0.3 mm of pin travel (3.3 of 3.6 mm engaged) and never load the pins. Two screws out and the board lifts straight off."
+ },
+ "din512h": {
+  "part": "HOOYA DIN-512H (LCSC C20611698), panel mount, 5,000 cycles",
+  "footprint": "DIN-5_180deg_HOOYA_DIN-512H_PanelMount",
+  "flange_mm": [
+   28.0,
+   19.0,
+   1.5
+  ],
+  "flange_holes_mm": {
+   "pitch": 22.2,
+   "diameter": 3.5
+  },
+  "flange_lobe_radius_mm": 3.2,
+  "body_diameter_mm": 15.2,
+  "bore_diameter_mm": 14.0,
+  "face_to_terminal_end_mm": 17.5,
+  "face_to_tab_end_mm": 20.5,
+  "peg_mm": [
+   1.2,
+   0.8
+  ],
+  "note": "P4: flange outside on the wall face (plug seats fully, plug forces go flange -> wall), body through a round hole in the wall (enclosure.din_hole_mm), two M3 x 8 screws through the flange holes and the wall into nuts inside. No PCB: the five flat terminals and the shell tab (solder eyelets, drawn but not dimensioned by HOOYA) take the harness wires directly. The back plate ends 13.2 mm behind the socket face, the terminals 17.5 mm and the shell tab 20.5 mm.",
+  "face_to_back_plate_end_mm": 13.2
+ },
+ "walls": {
+  "note": "Socket rows, box frame. OUT numbers run counter-clockwise seen from above and rise left to right seen from outside every wall. pos = position along the wall (x for rear / front, y for left / right) of each socket; z = bore height; headers = the main-board 2x3 header of each socket (same order).",
+  "rear": {
+   "first_out": 1,
+   "z": 36.0,
+   "pos": [
+    140.0,
+    110.0,
+    80.0,
+    50.0
+   ],
+   "headers": [
+    "J11",
+    "J12",
+    "J13",
+    "J14"
+   ]
+  },
+  "left": {
+   "first_out": 5,
+   "z": 17.0,
+   "pos": [
+    123.0,
+    93.0,
+    63.0,
+    33.0
+   ],
+   "headers": [
+    "J15",
+    "J16",
+    "J17",
+    "J18"
+   ]
+  },
+  "front": {
+   "first_out": 9,
+   "z": 17.0,
+   "pos": [
+    65.0,
+    95.0,
+    125.0,
+    155.0
+   ],
+   "headers": [
+    "J19",
+    "J20",
+    "J21",
+    "J22"
+   ]
+  },
+  "right": {
+   "first_out": 13,
+   "z": 17.0,
+   "pos": [
+    33.0,
+    63.0,
+    93.0,
+    123.0
+   ],
+   "headers": [
+    "J23",
+    "J24",
+    "J25",
+    "J26"
+   ]
+  },
+  "in": {
+   "edge": "rear",
+   "z": 36.0,
+   "pos": [
+    170.0
+   ],
+   "headers": [
+    "J10"
+   ]
+  }
+ },
+ "harness": {
+  "ways": 6,
+  "pitch_mm": 1.27,
+  "wire_awg": 28,
+  "wires": {
+   "1": "DIN 4",
+   "2": "DIN 2",
+   "3": "DIN 5",
+   "4": "shell tab",
+   "5": "cut back at the socket",
+   "6": "cut back at the socket"
+  },
+  "plug_mm": [
+   12.8,
+   6.6,
+   13.0
+  ],
+  "ribbon_end_Y_mm": 20.0,
+  "note": "One 6-way 1.27 mm ribbon per socket, all 17 the same: wires 1..3 go to the arc pins 4-2-5 in their order (no crossing), wire 4 to the shell tab, wires 5 / 6 are cut back. The other end is a 2x3 IDC socket (FC-6P type) on the main-board header, pin 1 = wire 1. plug_mm = the modelled IDC plug (length, width, height): its diagonal must pass the wall hole so a finished harness goes in from outside. ribbon_end_Y_mm = where the flat ribbon ends behind the socket face (wall frame), the four wires fan out from there to the lugs. pull_socket = the socket the renders show pulled out of its wall with its harness.",
+  "pull_socket": "10"
+ },
+ "panel_stack_Z_mm_note": "Keycaps = blank DSA 1u (18.6 x 18.6 x 6.4 mm). P7: no LEDs (S5)."
+}

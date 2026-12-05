@@ -1,0 +1,17 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "hardware/usb-audio-max.kicad_pcb": "2c595e599ab32ca41b97e372cdf4624a0dcef69aec9351a07e2ae4b96d586974",
+    "hardware/usb-audio-max.kicad_pro": "039ab4888ad0436b37edbd5b15cbc0795c00942068be1f9fa2e6b9ed8d0be175",
+    "hardware/usb-audio-max.kicad_sch": "eb25e7086fa1fa6b5af7925d90c0835580514554afae7f6fb2b1bd977740e374",
+    "panels/front-pcb/usb-audio-max-panel.kicad_pcb": "5c33e370404c07d052f7380ab3d8292f085b861c2d16ad0aaa9ef711c7935688",
+    "panels/front-pcb/usb-audio-max-panel.kicad_pro": "5a6fd1595e5d801277a5d1d3dc2d0cbda4f82c685530cccda285ff7337d3e8ba"
+  },
+  "exports": {
+    "jlcpcb/main/carrier/usb-audio-max-gerbers.zip": "cfec1330680a4d0ee34818549723e01799f05b661605cd95083946e13ee4a07b",
+    "jlcpcb/main/carrier/bom.csv": "cfce4a60bd963f1e02bcfad3c63089a9ca4735af9215a9bfd4d9a2e6cb5e0cf3",
+    "jlcpcb/main/carrier/positions.csv": "25f55e7df24f7d8515586de637abdf39578cac0711f42ba6239104e8c98e3c91",
+    "jlcpcb/main/panel/usb-audio-max-panel-gerbers.zip": "0bf164f8f424f6109566367751c55534086b0da17ad52039b7fb40099a24b94e"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.8",
+  "sources": {
+    "hardware/clock-center-usb.kicad_pcb": "6e1511fd6e8ac488faa59144fe70e68b523f336518fc0c6aba471b171a43ee1d",
+    "hardware/clock-center-usb.kicad_pro": "b29a25bcc4c416e5d7e9adfa4f7438a2acf8e56f755c2c94ade2fdd6bde4b5e4",
+    "hardware/clock-center-usb.kicad_sch": "f79eeddbd865f95f1f8fe555b350b90ad9ff95d4589e4dc666b8e2dc2f9685f4"
+  },
+  "exports": {
+    "jlcpcb/usb/board/clock-center-usb-gerbers.zip": "05c3754f386a45cae7e54b0ab37a5c07898b0952f0b194fe6cc03b39b9945d34",
+    "jlcpcb/usb/board/bom.csv": "419476cc1ca0d44124372359507f57808a3f16a63a96a0f87c3c2451e3d95730",
+    "jlcpcb/usb/board/positions.csv": "9008fccc8f0529eaddf48dff9d4b9944c0244dad586e297d4bef5612bb34be73"
+  }
+}

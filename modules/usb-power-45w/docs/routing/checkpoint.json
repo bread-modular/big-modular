@@ -1,0 +1,1215 @@
+{
+ "accepted_residuals": {
+  "rail_overvoltage": {
+   "bench_test": {
+    "conditions": [
+     "T2-A: input16.5V; 0.44mF +0.5A/rail; externally ramp +12V from12 to16.5V at<=1V/ms, <=1A, total injection<=10ms (including ramp), hold<=1ms at16.5V; fixture removes injection automatically after trigger; scope>=100MS/s",
+     "T2-B: R8 open at13.5/16.5V input, 3A source; no external C/no load, then0.44mF+0.5A; capture500ms with independent voltage/current abort",
+     "T2-C: R14 open, same conditions; no assumed LMR38020 output OVP",
+     "T2-D: RUN held low/logic powered, +14.0V and -13.0V external for10min; safely BELOW the minimum guard thresholds; no-trip only refers to OV_N, not RUN",
+     "T2-E: at+15.2V / -13.9V a trip is ALLOWED (inside tolerance bands); repeat guaranteed trip at+15.8V / -14.5V with <=1V/ms slew, <=1A source and >=50us hold (record actual waveform)"
+    ],
+    "downstream_qualification": [
+     "Without a separate rail protector, downstream modules must tolerate16.5V/10s and sub-threshold +15.3V/-14.1V continuously, and up to24V magnitude/100ms or their measured actual exposure if worse. Ordinary16V caps are NOT thereby qualified; incompatible modules excluded until crowbar/eFuse decision."
+    ],
+    "pass_criteria_this_module": [
+     "With >=0.5V rail overdrive beyond each measured trip, OV_N low/FAULT set/RUN low <=20us; MAIN LED off. Keep FAULT latched10s after injection removed, reset explicitly only after fault repair",
+     "Externally driven rail remains externally driven until fixture removal: NEVER require it off while injection remains. After removal connect1k/1W discharge load; both rails below1V within2s at <=0.44mF external C",
+     "T2-B/C: observed positive rail peak<=24.0V and negative magnitude<=24.0V for the500ms capture; positive duration above16V<=100ms with specified1k discharge; D26 pulse energy<=0.10J; normal regulation after repair/RESET",
+     "T2-D OV_N stays high. T2-E band points may trip or not; above-band points MUST trip. Automatic abort at+24V / -24V / VIN33V, source removed in<=2us; any abort fails qualification, no human-only protection"
+    ],
+    "status": "proposed bench acceptance, NOT PERFORMED"
+   },
+   "decision": "ACCEPTED architecture: no voltage-triggered fuse/crowbar; crowbar vs eFuse deferred/open. S9.1 D26 is a finite-energy transient backstop, not continuous shunt protection.",
+   "peak_screens_V": {
+    "+12V_D26_rated_clamp_25C": 23.2,
+    "+12V_bank_only_no_load_before_D26": 23.42,
+    "+12V_with_typical_rack": 15.98,
+    "-12V_bank_only_no_load": 23.59,
+    "-12V_with_typical_rack": 14.8
+   }
+  },
+  "reverse_current": {
+   "bench_test": {
+    "conditions": [
+     "T1-A: no USB input, +/-12.0 and +/-12.6V external bus, 1A source limit, 0.44mF each rail; ramp <=1V/s at 25C, hold 10s; log EN_N relative to -12V, U4 SW, VIN and bus currents",
+     "T1-B: same with USB present and FAULT latched/RUN low; verify off-state once MAIN_OK deglitch expires and capture the preceding <=20ms interval",
+     "T1-C: only negative rail applied with same bounded slew; repeat rail order",
+     "T1-D: inject a positive 1A, <=20ms pulse into VIN at TP26 (compliance 33V, automatic disconnect), 25/50C, >=200s between pulses. This separately tests D24 energy/clamp; never assume the now-disabled U4 will generate this pulse"
+    ],
+    "excluded": "Hard hotplug, temperatures below25C for D25 forward-drop guarantee, >1A or >20ms sustained injection, and powered parallel supplies require new protection/qualification.",
+    "pass_criteria": [
+     "T1-A/C: EN_N minus -12V <=0.11V settled (<=0.5V transient), zero U4 switching; VIN -0.3..1V after 100ms settled; each bus current <10mA after 100ms",
+     "T1-B: same EN/switching/current criteria after 20ms; VIN may retain own-input charge, must remain -0.3..30V, not climb from bus power",
+     "T1-D: VIN <=30V incl ringing at TP26, measured integral(V*I*dt)<=0.648J, clamp current ends by 20ms, no leakage increase >10uA after cooling; normal restart and regulation after RESET",
+     "All: automatic overvoltage disconnect at VIN 33V, negative excursion abort at -0.3V (fast comparator, not human reaction). An abort is a FAIL, not a pass."
+    ],
+    "status": "proposed bench acceptance, NOT PERFORMED"
+   },
+   "decision": "ACCEPTED architecture: no series reverse blocking (owner). S9.1 removes the self-enable defect in hardware; that defect is NOT an accepted event.",
+   "finding": "FIXED: Q1 emitter is own VPD; base sink requires RUN AND MAIN_LED_OK through Q14/Q15. R112 defaults off. Bus voltage alone cannot enable U4.",
+   "rule": "No powered parallel supplies or unrestricted hotplug. Unpowered/latched-off injection is qualified ONLY under T1 conditions, not a procedural excuse for self-enabling."
+  },
+  "validation": {
+   "rail_overvoltage": {
+    "VIN_bank_energy_mJ": 5.919,
+    "bench_test": {
+     "conditions": [
+      "T2-A: input16.5V; 0.44mF +0.5A/rail; externally ramp +12V from12 to16.5V at<=1V/ms, <=1A, total injection<=10ms (including ramp), hold<=1ms at16.5V; fixture removes injection automatically after trigger; scope>=100MS/s",
+      "T2-B: R8 open at13.5/16.5V input, 3A source; no external C/no load, then0.44mF+0.5A; capture500ms with independent voltage/current abort",
+      "T2-C: R14 open, same conditions; no assumed LMR38020 output OVP",
+      "T2-D: RUN held low/logic powered, +14.0V and -13.0V external for10min; safely BELOW the minimum guard thresholds; no-trip only refers to OV_N, not RUN",
+      "T2-E: at+15.2V / -13.9V a trip is ALLOWED (inside tolerance bands); repeat guaranteed trip at+15.8V / -14.5V with <=1V/ms slew, <=1A source and >=50us hold (record actual waveform)"
+     ],
+     "downstream_qualification": [
+      "Without a separate rail protector, downstream modules must tolerate16.5V/10s and sub-threshold +15.3V/-14.1V continuously, and up to24V magnitude/100ms or their measured actual exposure if worse. Ordinary16V caps are NOT thereby qualified; incompatible modules excluded until crowbar/eFuse decision."
+     ],
+     "pass_criteria_this_module": [
+      "With >=0.5V rail overdrive beyond each measured trip, OV_N low/FAULT set/RUN low <=20us; MAIN LED off. Keep FAULT latched10s after injection removed, reset explicitly only after fault repair",
+      "Externally driven rail remains externally driven until fixture removal: NEVER require it off while injection remains. After removal connect1k/1W discharge load; both rails below1V within2s at <=0.44mF external C",
+      "T2-B/C: observed positive rail peak<=24.0V and negative magnitude<=24.0V for the500ms capture; positive duration above16V<=100ms with specified1k discharge; D26 pulse energy<=0.10J; normal regulation after repair/RESET",
+      "T2-D OV_N stays high. T2-E band points may trip or not; above-band points MUST trip. Automatic abort at+24V / -24V / VIN33V, source removed in<=2us; any abort fails qualification, no human-only protection"
+     ],
+     "status": "proposed bench acceptance, NOT PERFORMED"
+    },
+    "decision": "ACCEPTED architecture: no voltage-triggered fuse/crowbar; crowbar vs eFuse deferred/open. S9.1 D26 is a finite-energy transient backstop, not continuous shunt protection.",
+    "guard_V": {
+     "+12V": [
+      14.48,
+      14.88,
+      15.272
+     ],
+     "-12V_magnitude": [
+      13.265,
+      13.64,
+      14.018
+     ]
+    },
+    "limitations": "Energy screens are NOT guaranteed peaks. Internal U2 OVP 24.5V is never used as an ideal clamp. No-load output can exceed16V; -12V has no positive-magnitude clamp. Unrelated failed-short components and unlimited external supplies are excluded.",
+    "peak_screens_V": {
+     "+12V_D26_rated_clamp_25C": 23.2,
+     "+12V_bank_only_no_load_before_D26": 23.42,
+     "+12V_with_typical_rack": 15.98,
+     "-12V_bank_only_no_load": 23.59,
+     "-12V_with_typical_rack": 14.8
+    },
+    "response": "U20 presets FAULT and opens U5; it does NOT disconnect an external rail source or immediately discharge stored energy.",
+    "why_no_fuse": [
+     "A fuse responds to current, not voltage.",
+     "No SCR/fuse crowbar is fitted.",
+     "D24/D26 TVS pulse ratings do not authorize sustained reverse power.",
+     "No per-rail eFuse/disconnect is fitted."
+    ]
+   },
+   "reverse_current": {
+    "bench_test": {
+     "conditions": [
+      "T1-A: no USB input, +/-12.0 and +/-12.6V external bus, 1A source limit, 0.44mF each rail; ramp <=1V/s at 25C, hold 10s; log EN_N relative to -12V, U4 SW, VIN and bus currents",
+      "T1-B: same with USB present and FAULT latched/RUN low; verify off-state once MAIN_OK deglitch expires and capture the preceding <=20ms interval",
+      "T1-C: only negative rail applied with same bounded slew; repeat rail order",
+      "T1-D: inject a positive 1A, <=20ms pulse into VIN at TP26 (compliance 33V, automatic disconnect), 25/50C, >=200s between pulses. This separately tests D24 energy/clamp; never assume the now-disabled U4 will generate this pulse"
+     ],
+     "excluded": "Hard hotplug, temperatures below25C for D25 forward-drop guarantee, >1A or >20ms sustained injection, and powered parallel supplies require new protection/qualification.",
+     "pass_criteria": [
+      "T1-A/C: EN_N minus -12V <=0.11V settled (<=0.5V transient), zero U4 switching; VIN -0.3..1V after 100ms settled; each bus current <10mA after 100ms",
+      "T1-B: same EN/switching/current criteria after 20ms; VIN may retain own-input charge, must remain -0.3..30V, not climb from bus power",
+      "T1-D: VIN <=30V incl ringing at TP26, measured integral(V*I*dt)<=0.648J, clamp current ends by 20ms, no leakage increase >10uA after cooling; normal restart and regulation after RESET",
+      "All: automatic overvoltage disconnect at VIN 33V, negative excursion abort at -0.3V (fast comparator, not human reaction). An abort is a FAIL, not a pass."
+     ],
+     "status": "proposed bench acceptance, NOT PERFORMED"
+    },
+    "clamps": {
+     "D24": {
+      "MPN": "SMBJ20A",
+      "breakdown_V": [
+       22.2,
+       24.5
+      ],
+      "coordination": "U5 OVP 17.30-19.44 V opens the input before D24 conducts: OVP max < VR 20 V < VBR(0 C) 21.70 V",
+      "limitations": "Rated clamp is at 25C and specified waveform, not a measured PCB spike bound. Qualified fixture requires VIN<=30V incl ringing at 25/50C. Sustained enabled reverse power is NOT safe.",
+      "manufacturer": "Littelfuse (C151257)",
+      "net": "VIN",
+      "peak_pulse_W": 600,
+      "protects": "U2 VIN/SW1 42V abs /36V operating; 50V VIN bank and C25/C26 (32.4+14.02=46.4V); U5 OUT 67V; D25 30V at the 1 A budget (<=27.7V hot)",
+      "pulse_budget": {
+       "basis": "1 A x VC 32.4 V (rated clamp bounds the 1 A clamp: 24.92 V at 25 C, 27.71 V at Tj 150 C via alphaVBR) x 20 ms = 0.648 J. Capability: 600 W 10/1000 us rating mapped to a 20 ms rectangle with a sqrt(t) thermal impedance (Dawson peak 0.541044) = 87.2 W at 25 C, x0.8 Fig. 2 derating at 50 C = 69.8 W. No universal joule rating or continuous claim; 5 W steady-state rating applies only on an infinite heat sink.",
+       "capability_20ms_rect_W": 69.8,
+       "clamp_at_1A_V": [
+        24.92,
+        27.71
+       ],
+       "initial_temperature_max_C": 50,
+       "margin": 2.15,
+       "max_duration_ms": 20.0,
+       "max_energy_J": 0.648,
+       "max_injection_A": 1.0,
+       "minimum_repeat_interval_s": 200,
+       "worst_power_W": 32.4
+      },
+      "rated_clamp_V": 32.4,
+      "rated_peak_A": 18.6,
+      "stand_off_V": 20,
+      "waveform_us": "10/1000"
+     },
+     "D25": {
+      "MPN": "BAT54SLT1G",
+      "current_for_bound_uA": 100,
+      "forward_bound_V_25C": 0.24,
+      "net": "VIN negative",
+      "reverse_max_V": 30,
+      "scope": "Bus slew <=1 V/s at 25C (<=26.5uA displacement current from 2x10u+100n rated high C). Not a cold/fast-hotplug clamp."
+     },
+     "D26": {
+      "MPN": "SMBJ14A",
+      "VIN_bank_energy_J": 0.00592,
+      "breakdown_V": [
+       15.6,
+       17.2
+      ],
+      "guard_delay_energy_screen_J": 0.00155,
+      "limitations": "Finite pulse backstop only; external rail source must be removed by fixture. No fuse coordination / crowbar or sustained shunt claim.",
+      "net": "P12_VOUT",
+      "peak_pulse_W": 600,
+      "protects": "U2 VOUT/SW2/ISP/ISN 25V abs and local 25V MLCCs; not a 16V downstream guarantee",
+      "rated_clamp_V": 23.2,
+      "rated_peak_A": 25.9,
+      "stand_off_V": 14,
+      "waveform_us": "10/1000"
+     }
+    },
+    "decision": "ACCEPTED architecture: no series reverse blocking (owner). S9.1 removes the self-enable defect in hardware; that defect is NOT an accepted event.",
+    "minus12_active": {
+     "enable_logic": {
+      "disable_low_min_V": 0.95,
+      "does_not_block_reverse_power_while_enabled": true,
+      "drive_source": "Q1 emitter net VPD (own input upstream of D10); never +12V or VIN",
+      "enable_high_max_V": 1.4,
+      "equation": "EN_N - V(-12V) = Q1 on ? (VPD - VCEsat - V(-12V))*R18/(R17+R18) : Ileak*R18",
+      "logic": "U4 enabled iff own VPD AND RUN AND MAIN_LED_OK (derived from the netlist, not assumed)",
+      "method": "Structure traced from the design connectivity (LMR38020 EN pin -> divider -> PNP collector -> base pull-ups and series NMOS sink chain -> GND; S9.3: the RC-delayed P12_OK gate of the top switch, evaluated settled); bounds over VPD 12.26/16.5/19.44 V, resistor tolerance + TCR, NMOS VGS(th) 1.0-2.5 V with 1 uA leakage, PNP hFE >= 60, VEB <= 0.35 V off and 5 uA leakage. With a switch open the switches above it are source followers (node <= gate), so the chain current is bounded by the node defaults; a chain node with no DC default is undefined. Required: U4 enabled iff own input AND RUN AND MAIN_LED_OK AND +12V good (P12_OK).",
+      "off_Q1_VEB_max_V": 0.2651,
+      "off_leakage_test_bound_uA": 5,
+      "off_pullup": "R112 ties Q1 base to VPD; R115 100k defines N_EN_RETURN; R18 pulls EN to the U4 ground",
+      "off_relative_max_V": 0.102,
+      "pass": true,
+      "running_max_relative_V": 5.52,
+      "startup_min_relative_V": 1.936,
+      "structure": {
+       "EN": "EN_N",
+       "PNP": "Q1",
+       "R_bot": "R18",
+       "R_top": "R17",
+       "U4": "U4",
+       "U4_GND": "-12V",
+       "base": "N_EN_BASE",
+       "emitter": "VPD",
+       "pullups": [
+        "R112"
+       ],
+       "sequencing": {
+        "C": "C86",
+        "Q": "Q16",
+        "R": "R118",
+        "gate": "N_EN_SEQ",
+        "pullup": "R35",
+        "source": "P12_OK"
+       },
+       "sink_chains": [
+        {
+         "R": "R16",
+         "end": "GND",
+         "node_defaults": {
+          "N_EN_MID": [
+           "R119"
+          ],
+          "N_EN_RETURN": [
+           "R115"
+          ]
+         },
+         "series_nmos": [
+          [
+           "Q16",
+           "N_EN_SEQ"
+          ],
+          [
+           "Q15",
+           "MAIN_LED_OK"
+          ],
+          [
+           "Q14",
+           "RUN"
+          ]
+         ]
+        }
+       ]
+      },
+      "supply_loss_response": "MAIN_OK has falling deglitch; until it drops a powered converter can sink a bus. Clamp test bounds that finite interval; never parallel a running module.",
+      "truth_table": [
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": false,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": false,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0864,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0864,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": false,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.2651,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.2651,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": true,
+        "run": false,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0864,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0864,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": false,
+        "own_input": true,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         0.0,
+         0.102
+        ],
+        "Q1": [
+         "off"
+        ],
+        "Q1_VEB_off_bound_V": 0.0052,
+        "U4_enabled": false,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": false,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         1.936,
+         3.349
+        ],
+        "Q1": [
+         "on"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": true,
+        "bus_live": false,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       },
+       {
+        "EN_relative_V": [
+         3.967,
+         5.52
+        ],
+        "Q1": [
+         "on"
+        ],
+        "Q1_VEB_off_bound_V": 0.0,
+        "U4_enabled": true,
+        "bus_live": true,
+        "main_status": true,
+        "own_input": true,
+        "p12_good": true,
+        "run": true,
+        "undefined_nodes": []
+       }
+      ],
+      "violations": []
+     },
+     "enabled_parallel_risk": "FPWM still sinks if enabled against a higher external rail. -0.9A is TYPICAL only, not a worst-case bound; no finite-energy TVS can absorb an unlimited live bus.",
+     "finding": "FIXED: Q1 emitter is own VPD; base sink requires RUN AND MAIN_LED_OK through Q14/Q15. R112 defaults off. Bus voltage alone cannot enable U4."
+    },
+    "minus12_passive": {
+     "fast_step_residual": "D24 forward/internal diodes can clamp around -1.4V, outside U2 -0.3V minimum. D25 reduces it but is NOT guaranteed below 0.3V at high current/cold. Unrestricted hard hotplug remains UNQUALIFIED and is not a passing acceptance test.",
+     "qualified_negative_floor_V": -0.3,
+     "qualified_slew_V_per_s": 1,
+     "qualified_temperature_C": 25,
+     "unclamped_VIN_step_V": [
+      -1.23,
+      -5.43
+     ]
+    },
+    "plus12_path": {
+     "dc_total_mA": 0.389,
+     "hot_plug_bank_charge_mJ": [
+      2.98,
+      7.68
+     ],
+     "power_stage": "Disabled four-switch boost HS blocks bus-to-VIN power transfer; divider current/leakage and capacitor charging remain."
+    },
+    "rule": "No powered parallel supplies or unrestricted hotplug. Unpowered/latched-off injection is qualified ONLY under T1 conditions, not a procedural excuse for self-enabling."
+   }
+  }
+ },
+ "added_copper": {
+  "planes": 1,
+  "segments": 111,
+  "vias": 22
+ },
+ "artifacts_sha256": {
+  "docs/design.md": "734b3cd71ff501399637e951c2f1c2e0c6b87d53cef1440d36f65f911d8649d0",
+  "docs/design/assembly/assembly-report.json": "e8b79e8dacbbb02312f90f7e6531e39f088e939adb5a07eb2c5bb1a16f844f49",
+  "docs/design/assembly/board-iso.jpg": "76b5e9aa815636fc70cc09c6537169d3a2bec692866a52fc736d7e36f255e176",
+  "docs/design/assembly/board-top.jpg": "897fe8534124648ad99669a4fa73dde859e2a943f787fbf3f491f6bc23290337",
+  "docs/design/assembly/iso-front.png": "6bc6a3def6b83cae50488bf0e5b5adfcd3e6e2a8bd10cb2f419a94d0cbe0c9c7",
+  "docs/design/assembly/iso-rear.png": "b0e3f67ed3230ad7cdcd78370e2c232d28e374ef8c99f18541ec4987a975dd07",
+  "docs/design/assembly/usb-power-45w-assembly.step.zip": "460c3db02a07e65eb293cdbc3700cf8b00e9fafbf153872c34b54700e7ba93b3",
+  "docs/design/assembly/usb-power-45w-placement.pdf": "1ffc1fdcac39996ae5f28911ff07bcfd52e37bb31b0b26db7a3e0637ace713a5",
+  "docs/design/board-p1.json": "708e8b35c5aa8cf2cb5ef732dfc3f60296981b98835fdc5aa165e6187cabbac8",
+  "docs/design/bom.csv": "0e7a2229ac8ee50cb933110a1ac06599519649411b62d58e792e7d568bd7c911",
+  "docs/design/build.json": "2c4d0828ba6b4651c1e2759146513a08f2445e63ab2c8c1264f01738d70d71ba",
+  "docs/design/calcs.json": "eb49094d5fac7545bdb2ff8800aebe59105090c004ce8cca2d8ffefcc8ba2ba9",
+  "docs/design/hierarchy-parity.json": "5f1c0dd258e8489ebdfb7ea33fb4863cc732753a335eadc0add68d45b66b2225",
+  "docs/design/img/board-p1.png": "d9afa95f604055f7bc6b1f9fe076d58de7ea5f9fa976e4271c42c1f1367004dc",
+  "docs/design/mechanical.json": "010f6aa3d03b7d844f6e822ec4c9b89a255fbaebd644febe0a2025bbff944250",
+  "docs/design/placement.json": "5908f6a98775cd34a871a4dc21cec87af5f7a9fdbc27ff9467d849b0b149d0f9",
+  "docs/design/routing-notes.md": "6d2a5953b1b6ffd71471af3e510ddc17bd7ff8d4d811933875f579e928917e7b",
+  "docs/design/s83-sourcing.json": "28aa62b9599643b16aa43485d0db1a893d41df3abbaf4c1c77dec9e5d4b1a76c",
+  "docs/design/s84-sourcing.json": "2cba18099500dd4858f1d5adc9c8956a137fa6ac6b1b889aadcdf653c0b7d853",
+  "docs/design/s90-sourcing.json": "930fee411e1b8eaaab48c82898ae295d7078833df65f04bfb287f5340a25d43f",
+  "docs/design/s91-sourcing.json": "638a9c2ce4c972f2095bd1c1421fcfe1d0cdcbf4d0dd4c898642a46ee1187830",
+  "docs/design/s92-sourcing.json": "2d953f4dfe02fe44ab76baca8a108e236c82996c1a5140e8a1268af790ff737a",
+  "docs/design/s93-sourcing.json": "f73fd2247a2c851e9f2185915a6883e2bedca70a902ba0a3ecf5604402b4ea50",
+  "docs/design/schematic-wiring.json": "c043d2e5258c761a2ead11dc951215233436f3b4a598d14271e7e63b3cdf4d65",
+  "docs/design/sourcing.json": "4997e39cf48c619770a3b7d065ffe911c784cfa8e98fd75c8a54dac323ac60d4",
+  "docs/design/validation.json": "e604742fa6aeeac02fd8a5bc9cf32c9681b212f1455e3aff003e9c52b354b2c4",
+  "docs/routing/03-ground-plane.json": "4ce3a8ba3dceffdaa31819562f07aa467829dd873357c0c8f139bcc1731a8e20",
+  "docs/routing/04-header-buses.json": "2c88c7704f48a07d76a7e16c8a038df688cabe1d09f7ee1047fbae1d40742aaa",
+  "docs/routing/05-header-local.json": "41e1897a0e988ba0bb727015f31290b56adbfb702368ef4e3199c475d9cc3c1a",
+  "docs/routing/README.md": "b93529d268aa165e6f4b211d583e73931947286f07d4d026a1ed33f11ce41602",
+  "docs/routing/continuation.md": "d1245b615b643b3cfe23f4b58e39dace29d1929a5f6fa40f672f13e0e455074e",
+  "docs/routing/face-front.png": "dfdc69d68bd788709862f8c9f41d516537eccd990423c8de2090727de4dbfce1",
+  "docs/routing/input-control-FB.png": "3e6b27d7e75b6c13ef9f873cc9218e8a7750619aa80b5aa4170903b3c717ed33",
+  "docs/routing/input-control-copper.json": "82a052db6773f211b2a9658117f45775aaf89f7544e87efa9490b51d9b8468b7",
+  "docs/routing/outputs-FB.png": "0d4698333c301b5b6001651bab42c5480e42b53a51ed5e797ed07ca1b23d2605",
+  "docs/usb-power-45w-schematic.pdf": "3a73a8ffe7cfb172d14919412a1555fb0a51022c44073904eda4f1fd4e182353"
+ },
+ "base_git_revision": "a5e54ceba506c3f9f73d279d3c0a829d18d3c2d4",
+ "component_count": 176,
+ "connectivity": {
+  "board_at_batch": "S9.5 R4-2",
+  "closed_at_batch": "B217",
+  "drc_unconnected_items": 0,
+  "note": "electrical connectivity closed; the copper/thermal routing contract is not, so routing_complete stays false"
+ },
+ "continuation": {
+  "cleanup_batches": "B219-B223",
+  "completion_request_achieved": true,
+  "document": "docs/routing/continuation-238.md (workspace notes, not git-tracked yet, so not hashed)",
+  "footprint_contract_note": "R109 Kelvin land numbering mirrored (s92_parts.KELVIN_PADS, same geometry)",
+  "footprint_contract_revision_applied": true,
+  "opens_after": 0,
+  "opens_before": 356,
+  "previous_document": "docs/routing/continuation.md"
+ },
+ "fab_review_254": {
+  "batches": {
+   "F1": [
+    "SW1 case-pad link deleted",
+    "+12V via (114.5, 69.0) at R109.4, R1_P12_RAIL_F grown north",
+    "D1 anode GND via (81.95, 85.95), R1_PGND_D1_U1_F grown south (tvs.D1 PASS)",
+    "U2 hot-loop PGND via (108.0, 78.05)"
+   ],
+   "F2": [
+    "J2/J3/D8 in_pos_files no (tools/build_s8.py NOT_PLACED, regenerated) + exclude_from_pos_files on the board; J1 exported with --include-through-hole"
+   ],
+   "F3": [
+    "D1 SMBJ22A LCSC C10214 -> C224015, Manufacturer RUILON -> Littelfuse (tools/circuit_s8.py D1_PART, regenerated: exactly those two D1 fields change; same two footprint fields on the board); user: \"update the part to the one with more stocks\" (C10214 59, C224015 1,947 in stock, live 2026-11-06 06:49 UTC)",
+    "docs/design/bom.csv (native kicad-cli), docs/design/sourcing.json (whole-design live audit 06:48-06:51 UTC) and the carrier JLCPCB export redone: only the D1 BOM row changed, CPL identical, Gerbers/drills differ only in the date line",
+    "no copper change: DRC 0 with zone refill, refill byte-identical, check_s8_board.py screen identical to F2"
+   ]
+  },
+  "date": "2026-11-06",
+  "export": {
+   "bom_rows": 64,
+   "d1": "C224015 Littelfuse SMBJ22A (was C10214 RUILON)",
+   "dir": "jlcpcb/",
+   "hand_fitted": [
+    "J2",
+    "J3",
+    "D8"
+   ],
+   "manifest": "jlcpcb/source-sha256.json",
+   "placements": 155,
+   "re_exported": "after F3, 2026-11-06",
+   "status": "prototype export, not supplier-accepted, not built"
+  },
+  "incoming": "user KiCad 10 Update PCB from Schematic + save: SW1 MP case pads on unconnected-(SW1-CASE-PadMP) and ..._1, so the old F.Cu link shorted two nets (DRC shorting_items + solder_mask_bridge)",
+  "notes": "docs/routing/README.md (Fab review for the first prototype)"
+ },
+ "final_copper_gate": {
+  "failed": [
+   "min_widths",
+   "thermal.R109.force_copper",
+   "thermal.U2.In1",
+   "thermal.U2.VIN_area",
+   "thermal.U2.VOUT_area"
+  ],
+  "pass": false,
+  "placement_failed": {
+   "local_loops": [
+    [
+     "U12.14",
+     "C52.1",
+     7.63
+    ]
+   ],
+   "pairs_2p54": [
+    [
+     "TP22",
+     "TP23"
+    ]
+   ],
+   "proximity": [
+    [
+     "D25.2",
+     "D24.1",
+     9.04
+    ]
+   ]
+  },
+  "pre_routing_failed": [
+   "rule_areas",
+   "placement"
+  ],
+  "prototype_review": "2026-11-06 fab review: every listed item reviewed and accepted for the first prototype, not waived; reasons in docs/routing/README.md (Fab review)",
+  "report": "research/r4/board-r4.json",
+  "status": "FAIL"
+ },
+ "functional_net_count": 80,
+ "historical_review": {
+  "file": "docs/design/review-s93.json",
+  "scope": "pre-routing S9.3/P2.3 only; not a current release certificate",
+  "sha256": "2d7d5b2cd530419b675802b40f00484eb8756bf94d80679c115953750f71a5ba"
+ },
+ "manufacturing_ready": false,
+ "native_findings": {
+  "drc": {
+   "categories": {
+    "schematic_parity": 0,
+    "unconnected_items": 0,
+    "violations": 0
+   },
+   "severity": {},
+   "total_including_exclusions": 0
+  },
+  "erc": {
+   "categories": {
+    "violations": 4
+   },
+   "severity": {
+    "warning": 4
+   },
+   "total_including_exclusions": 4
+  }
+ },
+ "native_findings_note": "ERC: 4 same_local_global_label warnings on power symbols (#PWR003/#PWR018/#PWR062/#PWR090); the HEAD S9.4 tree shows the same 4 with KiCad 10.0.8, so they are not from S9.5",
+ "native_reports": "research/export-r4/native-final",
+ "pcb_totals": {
+  "copper_zones": 27,
+  "rule_areas": 15,
+  "segments": 1105,
+  "vias": 337
+ },
+ "placement_and_pre_routing_invariants": true,
+ "ref_pin_net_parity": {
+  "duplicate_nc_pad_aliases": [
+   {
+    "alias": "unconnected-(SW1-CASE-PadMP)",
+    "pad": "MP",
+    "pcb_net": "unconnected-(SW1-CASE-PadMP)_1",
+    "ref": "SW1",
+    "schematic_net": "unconnected-(SW1-CASE-PadMP)"
+   }
+  ],
+  "equal": true,
+  "extra_connected_pads": [],
+  "extra_refs": [],
+  "mechanical_without_reference": [
+   "",
+   ""
+  ],
+  "missing_pins": [],
+  "missing_refs": [],
+  "net_mismatches": [],
+  "pads_without_net": []
+ },
+ "refreshed": {
+  "by": "S9.5 / R4 JLCPCB export (pre-order parts swapped, zones refilled, min hole 0.3 mm rule)",
+  "changed_hashes": {
+   "artifacts_sha256": [
+    "docs/design.md",
+    "docs/routing/README.md"
+   ]
+  },
+  "date": "2026-11-26"
+ },
+ "revision": "S9.5 / R4",
+ "routing_complete": false,
+ "routing_notes": {
+  "test_pad_rows": 25
+ },
+ "s94_r2": {
+  "batches": {
+   "R2-1": "footprints and limiter copper deleted, U1/C1 copper re-netted to VPD, 0.4 mm F.Cu link (81.325, 79.15)-(82.45, 79.15)-(82.6, 79.3)",
+   "R2-2": "VPD feed through the removed Q3.2 pad straightened: (76.6, 83.7)-(81.325, 83.7)-(81.325, 79.15)"
+  },
+  "bench": "first S9.3-10P / R1 board: VBUS 5.1 V, TP2 0.7 V, 0 V across R23; TP1-TP2 wire + re-plug gives 15 V, +/-12 V, LED",
+  "cause": "Q2 BCX53 SOT89 emitter/base swapped: symbol numbered as the Nexperia pin table (1 E, 3 B), but Nexperia numbers the leads 3-2-1 from the left and the KiCad SOT-89-3 land 1-2-3",
+  "change": "CH224A supply limiter removed (tools/circuit_s8.py S94_REMOVED): U1 VHV/VBUS and C1 straight on VPD",
+  "copper_delta": {
+   "segments": -44,
+   "vias": -3
+  },
+  "date": "2026-11-16",
+  "export": "jlcpcb/ is still the S9.3-10P / R1 export (Q2 fault); not re-exported, source manifest not equal",
+  "min_widths": {
+   "after": 57,
+   "before": 59
+  },
+  "not_regenerated": [
+   "docs/design/sourcing.json",
+   "docs/design/calcs.json",
+   "docs/design/board-p1.json",
+   "docs/design/assembly/*",
+   "docs/design/review-s93.json"
+  ],
+  "notes": "docs/design.md (S9.4 / R2), docs/routing/README.md (R2)",
+  "removed_nets": [
+   "PD_BASE",
+   "PD_SENSE",
+   "VPD_U1"
+  ],
+  "removed_refs": [
+   "D11",
+   "D9",
+   "Q2",
+   "Q3",
+   "R23",
+   "R27",
+   "TP2"
+  ]
+ },
+ "s95_r3": {
+  "analysis_margin": "the 0.75 V D10 screen stays in s8_calcs / s92_netlist / verify_s8 as unassigned margin: rating and strict 3 A start record unchanged",
+  "batches": {
+   "R3-1": "D10/TP3 footprints, the TP3 B.Cu stub and via (63.9, 85.9) deleted; U5.1/2/3/6 and C2.1 re-netted to VPD; R1_MAIN_IN_F + the D10 site + R1_VPD_F merged into one F.Cu pour R1_VPD_F (115 mm2, one piece); refilled natively; U5/C2/R2 Note fields synced"
+  },
+  "bench": "first board (S9.4 wiring) load test: D10 SS1060 ran hot (2.25 W at 3 A; 43 / 58 mm2 F.Cu, 1 via each, no B.Cu)",
+  "change": "D10 removed (tools/circuit_s8.py S95_REMOVED): U5 IN and C2.1 straight on VPD; TP3 and #FLG07 removed",
+  "copper_delta": {
+   "copper_zones": -1,
+   "segments": -1,
+   "vias": -1
+  },
+  "date": "2026-11-26",
+  "export": "jlcpcb/ is still the S9.4 / R2 export (with D10); not re-exported, source manifest not equal",
+  "not_regenerated": [
+   "docs/design/sourcing.json",
+   "docs/design/calcs.json",
+   "docs/design/board-p1.json",
+   "docs/design/assembly/*",
+   "docs/design/review-s93.json"
+  ],
+  "notes": "docs/design.md (S9.5 / R3), docs/routing/README.md (R3)",
+  "removed_nets": [
+   "MAIN_IN"
+  ],
+  "removed_refs": [
+   "D10",
+   "TP3"
+  ],
+  "user_decision": "2026-11-26: \"Let's remove that D10\""
+ },
+ "s95_r4": {
+  "batches": {
+   "R4-1": "24 plain 0.3/0.6 mm vias: 19 GND in the F.Cu PGND pour (2 inside the U2 box, a row of 10 at y 77.3 between the P12_VOUT strip and the C11-C14 GND pads, 3 at y 79.1, 3 at y 82.4, 1 at C14/C79), 5 P12_VOUT F -> B in the R1_P12_VOUT_F right block (>= 1.5 mm from other non-GND vias, In1 antipads stay separate); refilled natively",
+   "R4-2": "R1_PGND_U2_B outline grown north over free B.Cu (x 88.5-100.7 / y 56.0-68.8, x 100.7-103.1 / y 66.2-68.8): 493 -> 646 mm2, one piece (+ the old 0.8 mm2 fragment); refilled natively"
+  },
+  "copper_delta": {
+   "copper_zones": 0,
+   "segments": 0,
+   "vias": 24
+  },
+  "date": "2026-11-26",
+  "export": "jlcpcb/ re-exported 2026-11-26 from S9.5 / R4 (148 parts / 59 rows); see jlcpcb/README.md",
+  "gate_delta": {
+   "not_reachable_without_moving_parts": "VIN F.Cu island (45.7 mm2, no free via spot), P12_VOUT F.Cu (78 mm2, C79/C80 on B only), R109 +12V side (RA_AGND_ISLAND blocks pours to the west)",
+   "now_pass": [
+    "thermal.U2.PGND_vias (9 -> 11)",
+    "thermal.U2.B_Cu_GND (493 -> 646 mm2, 50 vias)"
+   ],
+   "still_failing": [
+    "min_widths",
+    "thermal.R109.force_copper",
+    "thermal.U2.In1",
+    "thermal.U2.VIN_area",
+    "thermal.U2.VOUT_area"
+   ]
+  },
+  "notes": "docs/routing/README.md (R4)",
+  "user_decision": "2026-11-26: \"Update the copper and vias now. I will do the load test.\""
+ },
+ "s95_r4_export": {
+  "date": "2026-11-26",
+  "project_rule": "min_through_hole_diameter 0.2 -> 0.3 (root AGENTS.md holes rule); DRC 0",
+  "sourcing": "three pre-order codes swapped (fields only, same land / pins): R93/R99 C326736 -> C860071 RT0603BRB07110KL; U10/U11 C19653 -> C702161 TPS3808G01DBVT; U15 C7836 -> C151394 Diodes 74LVC1G17W5-7",
+  "user_request": "Export for JLC",
+  "zones": "the saved R4 fills were one refill short of converged (+4.75 mm2 on R1_P12_RAIL_F, R1_P12_VOUT_F, R1_PGND_U2_B, R1_PGND_In1 after a refill; a second refill is byte-identical); refilled and saved, no other board change"
+ },
+ "schema_version": 1,
+ "sources_sha256": {
+  "hardware/01_usb_input.kicad_sch": "cb24d127e70d68cbc1297fb755cec00ec37f8e243be6d491fea5ab335f84f89f",
+  "hardware/02_positive_12v.kicad_sch": "bc82d88af10477df5f203b2d7842ca4a2f226acc21328ab9a9516cfd323babb1",
+  "hardware/03_negative_converter.kicad_sch": "6b8b2accb5cecdc87cf6c0c5d6e87f9f2354af60f7ff1803e0bf4a67f833956c",
+  "hardware/04_fault_reset.kicad_sch": "28a26b26739839f16524429bb8d267674c5040c4dd21c16fb01f075d960fda79",
+  "hardware/05_outputs_status.kicad_sch": "50527581ad92b6abfdb06b6252d15898f2a4613251af4cc17ae144fcfbb4a2be",
+  "hardware/USBPOWER45.kicad_sym": "7eacd20b5caaa89d5e63ffcc7e3cd8b2d1bb1fb1114f130ece785b830bea4dc2",
+  "hardware/USBPOWER45.pretty/C_0603_1608Metric.kicad_mod": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+  "hardware/USBPOWER45.pretty/C_1206_3216Metric.kicad_mod": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c",
+  "hardware/USBPOWER45.pretty/D_SMA.kicad_mod": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f",
+  "hardware/USBPOWER45.pretty/D_SMB.kicad_mod": "e25e9f4acef5b55585afebc48c685e151fd0d2f33a5c3c61f9fdf0389e19ae67",
+  "hardware/USBPOWER45.pretty/D_SMC.kicad_mod": "f17a366cbe28020fc5f12a4a5cecd11590af4d96b61ad8d82c33dc2393a3b64b",
+  "hardware/USBPOWER45.pretty/Fuse_1206_3216Metric.kicad_mod": "8f4307d8c771db71526ed8ccf7c762824636660adec3635905932cc5e1d02280",
+  "hardware/USBPOWER45.pretty/HRO-TYPE-C-31-M-12.kicad_mod": "7a9c63993489e39550d3037c46d5edb94afa3aa86d8e10fbebffcf6864800453",
+  "hardware/USBPOWER45.pretty/HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm_NoViaInPad.kicad_mod": "7fac863ef6884312160643946003bbb60e62fa49d8c72e1d79b90681d598b3a8",
+  "hardware/USBPOWER45.pretty/IDC-Header_2x05_P2.54mm_Vertical_Wurth_61201021621.kicad_mod": "129f03ae7e45ead766ba86215d1661376cafa7da5e0011a393a230b4caff4f2d",
+  "hardware/USBPOWER45.pretty/IDC-Header_2x08_P2.54mm_Vertical_Wurth_61201621621.kicad_mod": "2d0fac128f41253ed8a38dcb8b7361edde17d3ad544016591842909cf1dd1b54",
+  "hardware/USBPOWER45.pretty/LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm_Edge.kicad_mod": "6386e227253dea5dd1b7f509341de22382586488330a7f1ec2eadafd01ae05d0",
+  "hardware/USBPOWER45.pretty/L_SLO1040H6R8MTT.kicad_mod": "29b4184e622e3b4b0bdf006f2347ff059738395192d86924c5a499d0ab01d63e",
+  "hardware/USBPOWER45.pretty/R_0603_1608Metric.kicad_mod": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+  "hardware/USBPOWER45.pretty/R_1206_3216Metric.kicad_mod": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37",
+  "hardware/USBPOWER45.pretty/R_Shunt_1206_KelvinSplit_RLM12.kicad_mod": "6132aa08b06b107087112926e803a0cac35ba66b42b88fd9bcba3cf940343717",
+  "hardware/USBPOWER45.pretty/SOIC-14_3.9x8.7mm_P1.27mm.kicad_mod": "a885b619b22880c9559522d2bf865b059d80453b95a98defc9e6ceef284da1fc",
+  "hardware/USBPOWER45.pretty/SOT-23-5.kicad_mod": "455a3f7c3e5eb5b8847eaa5df23e18651e78ab9f75afd09a0883758a0d901761",
+  "hardware/USBPOWER45.pretty/SOT-23-6.kicad_mod": "f341c73aac9dcb553456f68bf3fee3d26eb14acf6d8a1cae82b50418fe1d71ca",
+  "hardware/USBPOWER45.pretty/SOT-23.kicad_mod": "0d88c86c1b6d8c1aae4aa8c09386264c089d4451a128b6ccd63ed253f4300b15",
+  "hardware/USBPOWER45.pretty/SOT-89-3.kicad_mod": "0b8db9f4a8f2547a53e80e3d400798979e84b4e0b2972160ddaca99c1f659b93",
+  "hardware/USBPOWER45.pretty/SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.kicad_mod": "91c269bc24db2786e936714caf7715fad912fd2190e2de6814878fb37bb249ac",
+  "hardware/USBPOWER45.pretty/SW_TL3340AF160QG_HandSolder.kicad_mod": "ba12ea0f278b85327e5774291bcc9eaddf85dbd02fabbf741c0535ac71fece3d",
+  "hardware/USBPOWER45.pretty/TI_RYQ0021B_VQFN-HR-21_3x5mm.kicad_mod": "0459055fe91fc845c9d67e1c3f3de374c83ce8926aace02844b427f112e78ec4",
+  "hardware/USBPOWER45.pretty/TI_SO-PowerPAD-8_NoViaInPad.kicad_mod": "ceffc33fc0d74c02eca8420356075c76986a17d8627afa67bb3a5668b6d63f5a",
+  "hardware/USBPOWER45.pretty/TPS7A16_DGN0008C_NoViaInPad.kicad_mod": "f193bcf071ec62e2a55b6ef796c9d549af8097be3032b97859c7f6f375975877",
+  "hardware/USBPOWER45.pretty/TestPoint_Pad_D1.0mm.kicad_mod": "6d602c576b4ab0de29fa4cc096f419a62e828ba45ceee30c1263d86b420b2b12",
+  "hardware/USBPOWER45.pretty/TestPoint_Pad_D1.5mm.kicad_mod": "d7ae230b69d8c3dad5082515a51aac9e4840360c8f4324a00673353676d43042",
+  "hardware/fp-lib-table": "50a4b397011d6e9d0317ad90dc26b46f95b40bcf401793c98bf0e66a21ba65cd",
+  "hardware/sym-lib-table": "23c007ed7a5fbdfdb875fadc8130b067bda56e476121040a79e6b256dab53989",
+  "hardware/usb-power-45w.kicad_dru": "b9b70d1fe8d30634cfb631f6de9f5cf2bb77719c3b1633f35bf6f15d7e4ca5c1",
+  "hardware/usb-power-45w.kicad_pcb": "ad220172ef138775864c1eff32493d8413ee84a593f3f74090e5b09e161befae",
+  "hardware/usb-power-45w.kicad_pro": "432eb5245f251b6e66562b52bd39ede036f448231277c4b3e1dd6cc3aa71525e",
+  "hardware/usb-power-45w.kicad_sch": "2935b62a0c9f1ef4a41a0639339b993bcaaca55397d2b17c8f36261dce4a261a",
+  "panels/front-pcb/usb-power-45w-panel.kicad_pcb": "ce77533392472726fd9ddf08db1a1aab53a8648c25dd9a7890b3a8b45fd9820f",
+  "panels/front-pcb/usb-power-45w-panel.kicad_pro": "6fb70c36157f4e827990f7ca0fea610b02d36e1849cad032b590d9ed15ddea90",
+  "tools/build_s8.py": "61ef6ff80e13e6ada8586734e86e358160477f616ba49b610977c939dd4a6272",
+  "tools/build_s8_assembly.py": "bbca50087aa33ab40caa7618bfb5118dd909691a2a351dc1feb50cfa9d5cba7e",
+  "tools/build_s8_board.py": "dd3440f0e79b4ca43a20fa360bcaf70fe89777171e7507148823a0829050d689",
+  "tools/build_s8_panel.py": "aaf4cfd42c68f27f2a92a823115d68e94b3cf6b30e9eff5e7dc7d03dc64649a7",
+  "tools/build_schematic.py": "2f815201a3891b7abcd673e8262b298d4058e5bb59a65081e8ff382c43bf718b",
+  "tools/check_s8_board.py": "4b48a4d9d1a89d32d9e7b5d18c7d41be48ea5e3b62aace3f4235d49688713a3e",
+  "tools/circuit_s8.py": "29e8404e0b6567342e0966c53f342b7784c767d6ba47d2411977e138bd3acdf4",
+  "tools/hierarchy_s8.py": "5c8940e6b54c8ca9cbb68c4ea578e19d5408f5964a04ac7c654a0ee937fb45b3",
+  "tools/mechanics45.py": "d5212fe407562fba348ee63469d8144284d61b0ab9b52e6cf2bf62abd80877f3",
+  "tools/mechanics_s8.py": "273f6d7084fdef311cf680d621a613761bf68cb11729babbe57f9ad03b400213",
+  "tools/place_s8.py": "0b36679a0466faaa50f17951142d6c86e09332c0a84b59d13b0b77ea9661ff00",
+  "tools/render_s8.py": "0f57511c07a469ced099751190657c2bd941f8ad52edaad31a0ec4aa5a9f091b",
+  "tools/review_s8.py": "6bad51c5adf7b49472eb6b41e67cc019f0da1e41a45f27b966d3b2b2d90fad26",
+  "tools/s8_calcs.py": "5dd47d67474d635437bfc79449499c3b4a579b8f12e6d53488b7a79b59935b60",
+  "tools/s8_mechanical.py": "fcdc5c3b1b1e216c739729b0be0843935bb2c23f190c0742af3317e2af62c405",
+  "tools/s8_sourcing.py": "e03747cd4fac4d5b43ad023dcbbe285d53b3ef165f6a593fe646a92e6d2e60b5",
+  "tools/s90_parts.py": "b065d14aebb3d9e6c202422a69817ee70359af0fa2a938d25afa15c96d8e7889",
+  "tools/s91_analysis.py": "7063cb5bde36981c61455f60f35ca47862434b2aeb7b711e2b28e30244ebe167",
+  "tools/s92_contract.py": "efda5ad3e48aeb1272b0699a2844d08f2f1bd5c0f2925ad11c3d442005b00391",
+  "tools/s92_netlist.py": "71ea58534de809b6ee576affbbb0d27bfcc1a51ae298fbedc27a699fa6af5bea",
+  "tools/s92_parts.py": "6fae2c65ad8cbbeffb33f0ca861bc773aab8a04cd5a70a75379be354a1ac6b9a",
+  "tools/test_routing.py": "e9d5b95171e96ccbb59ebe6c4dcf3a7c86aa797594ee9268cedd8e1e446126f4",
+  "tools/test_s8.py": "8e8da8c43e00878e454be978a4c43834a8e1cb05503c84acbf9a941601e3dab4",
+  "tools/verify_s8.py": "adb33a8928777e6c9c9f64f1f6a893bc339b57b323074c55d70d630446f28466"
+ },
+ "status": "PARTIAL_ROUTING_NOT_RELEASED",
+ "tests": {
+  "failed": 2,
+  "failures": {
+   "test_routing.RoutingR1.test_plane_vias_widths_and_cleanup": "+12V/-12V divider/monitor/soft-start taps below 1.5 / 0.8 mm; no load-current neck-down; accepted for the first prototype (unchanged from S9.4)",
+   "test_s8.PlacedBoard.test_placement_rules": "pre-routing gate: rule_areas (R116.1 pad edge inside RA_AGND_ISLAND) and placement (TP22/TP23 pair 8.25 mm, D25.2-D24.1 9.04 mm, U12.14-C52.1 7.63 mm); accepted for the first prototype (unchanged from S9.4)"
+  },
+  "log": "research/r4/tests-03.log",
+  "log_committed": false,
+  "note": "python3 -B -m unittest discover -s modules/usb-power-45w/tools -p test_*.py: 79 run, the same 2 failures as S9.5 / R3"
+ }
+}

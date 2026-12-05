@@ -1,0 +1,14 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.8",
+  "sources": {
+    "hardware/clock-center-panel.kicad_pcb": "88ddd7d1195044086ea8127c44a8e75b60fdb6594e24afbd0cc528342f634307",
+    "hardware/clock-center-panel.kicad_pro": "e1637bd2d766f843ddd819e9f0ee469f746c770e7cd966600a166876705d5a4c",
+    "hardware/clock-center-panel.kicad_sch": "c4566c7789eff7ccb745f32c736d05611c9afe24c87a70fb85429ca435bc9b99"
+  },
+  "exports": {
+    "jlcpcb/panel/board/clock-center-panel-gerbers.zip": "883abb0e5a283069ebca5b378f2fa291fb476871eed549dd12bf0ec0f9459d01",
+    "jlcpcb/panel/board/bom.csv": "b235e0a0f79e95fb932052166cc0749604810ae3647582cde4f771e54d37c61d",
+    "jlcpcb/panel/board/positions.csv": "689d0139a661e7561c0e9c6cd7e1404c6f1713c720d980a916abb09dec41d1e5"
+  }
+}

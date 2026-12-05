@@ -1,0 +1,491 @@
+{
+  "revision": "S6/P6: schematic S6 (RANGE pot per channel); placement P6, 8HP (user direction 2026-11-14: per channel IN and CV jacks on the row, OUT jack under CV, RANGE knob under IN, VOL knob alone in the right column so no cable hangs over it; MIX jack under the last RANGE knob; vactrol on B in the right column, its LDR lead pair tucked under the VOL pot; power header along the bottom edge)",
+  "frame": "Panel frame: origin at the panel upper-left corner seen from the front, X across (right), Y down, mm. KiCad sheet position = kicad_origin + panel XY. The main PCB F side faces the panel, so the KiCad top view equals the front view (no mirroring).",
+  "kicad_origin_mm": [
+    100.0,
+    50.0
+  ],
+  "hp": 8,
+  "panel_mm": [
+    40.3,
+    128.5
+  ],
+  "panel_pcb_thickness_mm": 1.6,
+  "panel_print_thickness_mm": 2.0,
+  "rail_holes_mm": [
+    [
+      12.58,
+      3.0,
+      3.2
+    ],
+    [
+      32.9,
+      3.0,
+      3.2
+    ],
+    [
+      12.58,
+      125.5,
+      3.2
+    ],
+    [
+      32.9,
+      125.5,
+      3.2
+    ]
+  ],
+  "rail_clear_gap_Y_mm": [
+    8.0,
+    120.5
+  ],
+  "rail_note": "Four rail holes as the modules/blank 8HP panel: X12.58 (Doepfer X7.5 moved 1HP right, as modules/midi) and X32.9 (4HP = 20.32 mm further). Skiff rails clear Y8.0..120.5.",
+  "main_pcb": {
+    "outline_mm": [
+      0.5,
+      9.25,
+      39.8,
+      119.25
+    ],
+    "thickness_mm": 1.6,
+    "copper_layers": 4,
+    "note": "39.3 x 110.0 mm, 0.5 mm inside the 40.3 mm panel each side and 1.25 mm inside the rail gap at each end; held by the ten jack nuts (the R0904N pots are snap-in, no nut). 4 layers as modules/acid / hats / ladder: F signal / In1 GND / In2 +12V / B signal (planes drawn with the routing). All assembled SMD on B. 1 mm board-edge keep-out (copper-edge rule 1.0 mm in the .kicad_pro)."
+  },
+  "jack_part": "QingPu WQP-PJ301M-12",
+  "jack_rotation_note": "Unrotated: T pad toward the top (Y-4.92), TN (Y+3.38), S (Y+6.48).",
+  "jack_columns_X_mm": [
+    8.0,
+    20.15,
+    32.3
+  ],
+  "jack_rows_Y_mm": {
+    "CH1": 17.0,
+    "CH2": 48.0,
+    "CH3": 79.0,
+    "MIX": 110.0
+  },
+  "channel_row_pitch_mm": 31.0,
+  "channel_row_note": "Each channel is one 31 mm cell from its jack row Y0: IN (X8.0, Y0) and CV (X20.15, Y0) jacks, OUT jack under CV (X20.15, Y0+15.0), RANGE under IN (shaft X8.0, Y0+14.5) and VOL alone in the right column (shaft X32.3, Y0+7.5): no jack sits above a VOL knob, so a patched cable never hangs over it. F courtyards: jack (-6.3..+7.85) to the jack or pot below 0.86 / 1.5 mm, centre-column jacks to the VOL pot 0.9 mm in X. MIX jack in the left column, 16.5 mm below the RANGE3 shaft.",
+  "jacks": [
+    {
+      "ref": "J1",
+      "role": "IN1",
+      "XY": [
+        8.0,
+        17.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J2",
+      "role": "CV1",
+      "XY": [
+        20.15,
+        17.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J3",
+      "role": "OUT1",
+      "XY": [
+        20.15,
+        32.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J4",
+      "role": "IN2",
+      "XY": [
+        8.0,
+        48.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J5",
+      "role": "CV2",
+      "XY": [
+        20.15,
+        48.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J6",
+      "role": "OUT2",
+      "XY": [
+        20.15,
+        63.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J7",
+      "role": "IN3",
+      "XY": [
+        8.0,
+        79.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J8",
+      "role": "CV3",
+      "XY": [
+        20.15,
+        79.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J9",
+      "role": "OUT3",
+      "XY": [
+        20.15,
+        94.0
+      ],
+      "rot": 0.0
+    },
+    {
+      "ref": "J11",
+      "role": "MIX",
+      "XY": [
+        8.0,
+        110.0
+      ],
+      "rot": 0.0
+    }
+  ],
+  "pot_part": "Song Huei R0904N 50k linear, vertical snap-in, tall shaft (L = 25 mm, knurled, no threaded bushing, no nut): the pot Bread Modular uses, on the Bread Modular Potentiometer_RV09 footprint",
+  "pot_model": {
+    "source": "Song Huei R0904N(F) drawing R09N-003 v1.5 (2018-12-21) and shaft-type sheet, song-huei.com/proimages/PDF/R0904N.pdf",
+    "body_W_mm": 9.7,
+    "body_D_mm": 11.4,
+    "body_H_mm": 6.8,
+    "collar_H_mm": 0.8,
+    "shaft_dia_mm": 6.0,
+    "shaft_tip_L_mm": 25.0,
+    "knurl_len_mm": 7.0,
+    "threaded_bushing": false,
+    "note": "L is measured from the PCB seat to the shaft tip. L = 25 is the tall trimmer (17 mm shaft as sold by Thonk/Exploding Shed; ~16 mm above the collar per the user). Fit envelope only: the body is a 9.7 x 11.4 x 7.6 mm box (11.4 = across the bracket legs) centred on the shaft and the shaft a cylinder, enough for panel Z clearance. Datasheet vs the BM footprint: bracket legs 10.6 mm apart (footprint slots 9.6) and pin row 7.0 mm from the shaft (footprint 7.5); the footprint is kept as Bread Modular has it (docs/research.md D3)."
+  },
+  "pot_shaft_offset_from_footprint_origin_mm": [
+    -0.127,
+    -0.508
+  ],
+  "pots": [
+    {
+      "ref": "RV1",
+      "channel": 1,
+      "role": "VOL1 (50k)",
+      "shaft_XY": [
+        32.3,
+        24.5
+      ]
+    },
+    {
+      "ref": "RV2",
+      "channel": 2,
+      "role": "VOL2 (50k)",
+      "shaft_XY": [
+        32.3,
+        55.5
+      ]
+    },
+    {
+      "ref": "RV3",
+      "channel": 3,
+      "role": "VOL3 (50k)",
+      "shaft_XY": [
+        32.3,
+        86.5
+      ]
+    },
+    {
+      "ref": "RV4",
+      "channel": 1,
+      "role": "RANGE1 (50k rheostat)",
+      "shaft_XY": [
+        8.0,
+        31.5
+      ]
+    },
+    {
+      "ref": "RV5",
+      "channel": 2,
+      "role": "RANGE2 (50k rheostat)",
+      "shaft_XY": [
+        8.0,
+        62.5
+      ]
+    },
+    {
+      "ref": "RV6",
+      "channel": 3,
+      "role": "RANGE3 (50k rheostat)",
+      "shaft_XY": [
+        8.0,
+        93.5
+      ]
+    }
+  ],
+  "vactrol_part": "Chinese VTL5C-type vactrol, Bread Modular VTL5C footprint unchanged (10.16 x 15.24 mm silk body). Mounted on B, upright in the right column below its VOL pot: the LDR lead pair sits between the pot bracket row and pin row (under the pot body on F), the body covers the three pot pins on B and the LED lead pair is clear of everything. Solder the vactrol before the VOL pot and trim its two upper leads flush on F.",
+  "vactrols": [
+    {
+      "ref": "U104",
+      "channel": 1,
+      "side": "B",
+      "XY": [
+        33.3,
+        36.1
+      ],
+      "rot": 180,
+      "note": "below RV1 (VOL1): lead pairs at X32.03 / 34.57, LDR pair Y29.75 (0.45 mm above the pot pin pads), LED pair Y42.45; courtyard X27.875..38.725, Y28.135..44.065. The 5 pth_inside_courtyard stacking items against RV1 are user-approved DRC exclusions (2026-11-14, tools/d10_exclusions.py)."
+    },
+    {
+      "ref": "U204",
+      "channel": 2,
+      "side": "B",
+      "XY": [
+        33.3,
+        67.1
+      ],
+      "rot": 180,
+      "note": "below RV2 (VOL2): lead pairs at X32.03 / 34.57, LDR pair Y60.75 (0.45 mm above the pot pin pads), LED pair Y73.45; courtyard X27.875..38.725, Y59.135..75.065. The 5 pth_inside_courtyard stacking items against RV2 are user-approved DRC exclusions (2026-11-14, tools/d10_exclusions.py)."
+    },
+    {
+      "ref": "U304",
+      "channel": 3,
+      "side": "B",
+      "XY": [
+        33.3,
+        98.1
+      ],
+      "rot": 180,
+      "note": "below RV3 (VOL3): lead pairs at X32.03 / 34.57, LDR pair Y91.75 (0.45 mm above the pot pin pads), LED pair Y104.45; courtyard X27.875..38.725, Y90.135..106.065. The 5 pth_inside_courtyard stacking items against RV3 are user-approved DRC exclusions (2026-11-14, tools/d10_exclusions.py)."
+    }
+  ],
+  "panel_hole_diameters_mm": {
+    "jack": 6.2,
+    "pot": 7.2
+  },
+  "stack_Z_mm": {
+    "datum": "Z0 = main PCB F.Cu surface, +Z toward the panel",
+    "jack_body_top": 8.9,
+    "panel_rear_seat": 10.0,
+    "pj301m12_thread": [
+      10.0,
+      14.51
+    ],
+    "nut_thickness": 2.0,
+    "source": "PJ301M-12.step slices (MIDI module); the AudioJacks library marks the model Untested.",
+    "pot_note": "R0904N L=25: body + collar top Z7.6 (2.4 mm under the panel rear), \u00d86.0 shaft through the \u00d87.2 hole (0.6 mm radial clearance), tip Z25.0, knurl Z18.0..25.0, fully above both panel fronts. No nut: the pots do not hold the panel. Checked as an envelope in docs/fit/fit-report.json.",
+    "vactrol_note": "Vactrols are on B (body behind the board), so they add depth behind the board and never reach the panel; no 3D model (docs/research.md D4)."
+  },
+  "power_header": {
+    "ref": "J10",
+    "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+    "side": "B",
+    "pin1_XY_mm": [
+      17.0,
+      113.4
+    ],
+    "pin_columns_X_mm": [
+      17.0,
+      19.54,
+      22.08,
+      24.62,
+      27.16
+    ],
+    "pin_rows_Y_mm": [
+      113.4,
+      115.94
+    ],
+    "orientation": "Horizontal along the bottom edge, as modules/hats (rot 270 on B): odd pins on the upper row Y113.4, even pins on Y115.94; pins 1/2 (-12 V) at the left, pins 9/10 (+12 V) at the right. Courtyard Y111.59..117.77 (1 mm edge keep-out: board edge Y119.25). Moved right of the MIX jack for P6.",
+    "idc16_socket_envelope_mm": {
+      "X": [
+        13.19,
+        38.59
+      ],
+      "Y": [
+        110.27,
+        119.07
+      ],
+      "bottom_above_B_mm": 2.5
+    },
+    "idc_note": "A 16-pin cable plugs on aligned at pin 1 (red stripe = -12 V, at the left); positions 11-16 overhang to the right, over the board, never past an edge. Envelope = 2x8 socket (25.4 x 6.4 mm body, 3.81 mm beyond the end pin centres) plus a 1.2 mm key bump on either side. No THT pad under it (MIX jack pads end at X9.55); SMD under the overhang must stay under 2.5 mm tall."
+  },
+  "back_side_tht": [
+    {
+      "ref": "J10",
+      "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+      "XY": [
+        22.08,
+        114.67
+      ],
+      "rot": 270,
+      "note": "bottom edge, horizontal, as modules/hats power_header (rot 270 on B)"
+    }
+  ],
+  "smd_parking": {
+    "side": "B",
+    "origin_XY": [
+      46.0,
+      12.0
+    ],
+    "pitch_XY": [
+      8.0,
+      7.0
+    ],
+    "columns": 8,
+    "note": "Every SMD part waits here, off the board edge, in reference order; it moves onto the board with its functional group (root AGENTS.md divide and conquer)."
+  },
+  "panel_labels": [
+    {
+      "text": "VCA-MIX",
+      "XY": [
+        22.74,
+        7.0
+      ],
+      "size": 2.5
+    },
+    {
+      "text": "IN1",
+      "XY": [
+        8.0,
+        10.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "CV1",
+      "XY": [
+        20.15,
+        10.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "OUT1",
+      "XY": [
+        20.15,
+        25.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "RANGE",
+      "XY": [
+        8.0,
+        23.2
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "VOL",
+      "XY": [
+        32.3,
+        15.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "IN2",
+      "XY": [
+        8.0,
+        41.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "CV2",
+      "XY": [
+        20.15,
+        41.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "OUT2",
+      "XY": [
+        20.15,
+        56.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "RANGE",
+      "XY": [
+        8.0,
+        54.2
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "VOL",
+      "XY": [
+        32.3,
+        46.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "IN3",
+      "XY": [
+        8.0,
+        72.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "CV3",
+      "XY": [
+        20.15,
+        72.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "OUT3",
+      "XY": [
+        20.15,
+        87.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "RANGE",
+      "XY": [
+        8.0,
+        85.2
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "VOL",
+      "XY": [
+        32.3,
+        77.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "MIX",
+      "XY": [
+        8.0,
+        103.5
+      ],
+      "size": 1.2
+    },
+    {
+      "text": "BIG MODULAR",
+      "XY": [
+        26.0,
+        116.5
+      ],
+      "size": 1.2
+    }
+  ],
+  "panel_label_note": "Jack labels 6.5 mm above the jack centre. Knob labels clear the widest printed knob (mechanical/knobs `wide/`, 16 mm): RANGE 8.3 mm above the shaft (0.3 mm outside a 16 mm knob, 1.0 mm below the IN jack nut corners), VOL 9.0 mm above the shaft."
+}

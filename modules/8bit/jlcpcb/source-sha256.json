@@ -1,0 +1,23 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "hardware/8bit.kicad_pcb": "2d18b0d530dfc7df589f3870692ce6b6b5dea8a4289b1b8e0743889aaab2a38e",
+    "hardware/8bit.kicad_pro": "e6c8f00aab1f27e00951e295485cea149fa1a2bec87ea6447c4eacc68dd0bc66",
+    "hardware/8bit.kicad_sch": "d01a32f24e521deee881c5070b00a72b7afe7707868a1d0c0313bf5ff4406066",
+    "panels/front-pcb/8bit-panel.kicad_pcb": "fc3e85703d6fce821f798b49f19d1fde2297d712b3a6ae9635830c9d434a9eeb",
+    "panels/front-pcb/8bit-panel.kicad_pro": "e74649aa9ca6dd3fc3a813425112727c7141c578b934e17e081945270d071dc6",
+    "panels/front-pcb/8bit-lfo-panel.kicad_pcb": "c161d7f45de0a4f2fb67a47211c93fbf7063337b5605373dcf9d92aceb47bc40",
+    "panels/front-pcb/8bit-lfo-panel.kicad_pro": "ca498367eec266399cf548d9ffa68c0071ffdc51700b3dc4130184ef6adc4e57",
+    "panels/front-pcb/8bit-lfo-4hp-panel.kicad_pcb": "25b88e12ed760ead579f33d6e33c447c5349a390859644e5f7835df07c92ccb4",
+    "panels/front-pcb/8bit-lfo-4hp-panel.kicad_pro": "899bc89f7482b3de657ede29f395bee2fb339578530c81f0967742a5b6da5def"
+  },
+  "exports": {
+    "jlcpcb/carrier/8bit-gerbers.zip": "df451754133be20651a6dae78feef57a50996c9268c7b0e72badb9b440f94a8c",
+    "jlcpcb/carrier/bom.csv": "51597db471d01f2255fdc461d52dc3505cec2201f0cde64ac861185550e7fdcb",
+    "jlcpcb/carrier/positions.csv": "5a6780bf5b65679e57dc8455753e6c4ae4f3f598d559a9f936a364e0f7273101",
+    "jlcpcb/panel/8bit-panel-gerbers.zip": "a33adc6e8b0d0f597f94a8dca207242c8f7ebe6400fc7abb34ebd296ee16c381",
+    "jlcpcb/lfo-panel/8bit-lfo-panel-gerbers.zip": "eda82c5001a933ac8cc698fdc99251455a0893edb831e5a0f5d81de2b2dc6e41",
+    "jlcpcb/lfo-4hp-panel/8bit-lfo-4hp-panel-gerbers.zip": "8cbb4008fc9e00c7f28581eed0f08309d127349683fb7e174b434c8307d75195"
+  }
+}

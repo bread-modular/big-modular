@@ -1,0 +1,423 @@
+{
+ "defaults": {},
+ "components": {
+  "C1": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "+12V entry bulk (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C10": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "R input DC block after LEVEL R: up to +/-12.6 V DC if a CV/output is patched into IN",
+   "reviews": {}
+  },
+  "C11": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U1B feedback 20p across the op-amp output swing (<= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C12": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U2B feedback 20p across the op-amp output swing (<= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C13": {
+   "kind": "C",
+   "tolerance_fraction": 0.05,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "C0G",
+    "NP0"
+   ],
+   "role": "U3A feedback 20p across the op-amp output swing (<= rail); C0G for audio linearity",
+   "reviews": {}
+  },
+  "C2": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "-12V entry bulk (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C3": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U1 +12V decoupling (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C4": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U1 -12V decoupling (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C5": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U2 +12V decoupling (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C6": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U2 -12V decoupling (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C7": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U3 +12V decoupling (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C8": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "U3 -12V decoupling (rail <= 12.6 V)",
+   "reviews": {}
+  },
+  "C9": {
+   "kind": "C",
+   "tolerance_fraction": 0.2,
+   "min_voltage_v": 15.75,
+   "operating_voltage_v": 12.6,
+   "voltage_derating": 0.8,
+   "polarity": "nonpolar",
+   "dielectrics": [
+    "X7R",
+    "X5R"
+   ],
+   "role": "L input DC block after LEVEL L: up to +/-12.6 V DC if a CV/output is patched into IN",
+   "reviews": {}
+  },
+  "D1": {
+   "note": "B5819W +12 V series reverse-polarity diode, < 20 mA (3 x TL072), 12.6 V reverse (24 V on a reversed cable)",
+   "reviews": {}
+  },
+  "D2": {
+   "note": "B5819W -12 V series reverse-polarity diode, < 20 mA (3 x TL072), 12.6 V reverse (24 V on a reversed cable)",
+   "reviews": {}
+  },
+  "J1": {
+   "assembly": "manual",
+   "reason": "PJ366ST TRS input jack, hand-soldered: front-side THT, panel-nut fixed"
+  },
+  "J10": {
+   "assembly": "manual",
+   "reason": "2x5 2.54 mm Eurorack power header, back-side THT, hand-soldered"
+  },
+  "J2": {
+   "assembly": "manual",
+   "reason": "PJ301M-12 OUT L jack, hand-soldered: front-side THT, panel-nut fixed"
+  },
+  "J3": {
+   "assembly": "manual",
+   "reason": "PJ301M-12 OUT R jack, hand-soldered: front-side THT, panel-nut fixed"
+  },
+  "J4": {
+   "assembly": "manual",
+   "reason": "PJ301M-12 MONO jack, hand-soldered: front-side THT, panel-nut fixed"
+  },
+  "R1": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 31.5,
+   "operating_voltage_v": 25.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0013,
+   "operating_current_a": 2.5454545454545454e-05,
+   "power_derating": 0.5,
+   "note": "1M capacitor-side bias, up to 25.2V initial polarity-reversal step; follower biased through R13/R14. Conservative resistor peak <0.65mW.",
+   "reviews": {}
+  },
+  "R10": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0022,
+   "operating_current_a": 0.000105,
+   "power_derating": 0.5,
+   "note": "Mono summing 100k from a gain-stage output to the U3 virtual ground: <= 10.5 V, 1.1 mW",
+   "reviews": {}
+  },
+  "R11": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0043,
+   "operating_current_a": 0.000206,
+   "power_derating": 0.5,
+   "note": "Mono feedback 51k: <= 10.5 V output swing, 2.2 mW",
+   "reviews": {}
+  },
+  "R12": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 23.75,
+   "operating_voltage_v": 19.0,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.361,
+   "operating_current_a": 0.019,
+   "power_derating": 1.0,
+   "note": "Retained unchanged by user instruction after exact C2074262/ESR18EZPF1001/1206 match to ACID, HATS, 8bit and MCC. The legacy 19V/19mA audit figures are a typical load-line estimate, not a guaranteed fault bound; continuous opposite-rail immunity remains unqualified and is accepted as-is, not a new protective guarantee.",
+   "reviews": {}
+  },
+  "R2": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 31.5,
+   "operating_voltage_v": 25.2,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0013,
+   "operating_current_a": 2.5454545454545454e-05,
+   "power_derating": 0.5,
+   "note": "1M capacitor-side bias, up to 25.2V initial polarity-reversal step; follower biased through R13/R14. Conservative resistor peak <0.65mW.",
+   "reviews": {}
+  },
+  "R3": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0433,
+   "operating_current_a": 0.00206,
+   "power_derating": 0.5,
+   "note": "Gain-stage input 5.1k from the follower to the virtual-ground node: <= 10.5 V (TL072 swing), 2.06 mA, 21.6 mW",
+   "reviews": {}
+  },
+  "R4": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0433,
+   "operating_current_a": 0.00206,
+   "power_derating": 0.5,
+   "note": "Gain-stage input 5.1k from the follower to the virtual-ground node: <= 10.5 V (TL072 swing), 2.06 mA, 21.6 mW",
+   "reviews": {}
+  },
+  "R5": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0022,
+   "operating_current_a": 0.000105,
+   "power_derating": 0.5,
+   "note": "Gain-stage feedback 100k: <= 10.5 V output swing, 1.1 mW",
+   "reviews": {}
+  },
+  "R6": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0022,
+   "operating_current_a": 0.000105,
+   "power_derating": 0.5,
+   "note": "Gain-stage feedback 100k: <= 10.5 V output swing, 1.1 mW",
+   "reviews": {}
+  },
+  "R7": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 23.75,
+   "operating_voltage_v": 19.0,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.361,
+   "operating_current_a": 0.019,
+   "power_derating": 1.0,
+   "note": "Retained unchanged by user instruction after exact C2074262/ESR18EZPF1001/1206 match to ACID, HATS, 8bit and MCC. The legacy 19V/19mA audit figures are a typical load-line estimate, not a guaranteed fault bound; continuous opposite-rail immunity remains unqualified and is accepted as-is, not a new protective guarantee.",
+   "reviews": {}
+  },
+  "R8": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 23.75,
+   "operating_voltage_v": 19.0,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.361,
+   "operating_current_a": 0.019,
+   "power_derating": 1.0,
+   "note": "Retained unchanged by user instruction after exact C2074262/ESR18EZPF1001/1206 match to ACID, HATS, 8bit and MCC. The legacy 19V/19mA audit figures are a typical load-line estimate, not a guaranteed fault bound; continuous opposite-rail immunity remains unqualified and is accepted as-is, not a new protective guarantee.",
+   "reviews": {}
+  },
+  "R9": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 13.12,
+   "operating_voltage_v": 10.5,
+   "voltage_derating": 0.8,
+   "min_power_w": 0.0022,
+   "operating_current_a": 0.000105,
+   "power_derating": 0.5,
+   "note": "Mono summing 100k from a gain-stage output to the U3 virtual ground: <= 10.5 V, 1.1 mW",
+   "reviews": {}
+  },
+  "RV1": {
+   "assembly": "manual",
+   "reason": "RV09 50k vertical pot (LEVEL L), front-side THT, hand-soldered after panel fit"
+  },
+  "RV2": {
+   "assembly": "manual",
+   "reason": "RV09 50k vertical pot (LEVEL R), front-side THT, hand-soldered after panel fit"
+  },
+  "U1": {
+   "note": "TL072CDT SOIC-8 on +/-12.6 V (36 V max supply), L follower + x-19.6 gain",
+   "reviews": {}
+  },
+  "U2": {
+   "note": "TL072CDT SOIC-8 on +/-12.6 V (36 V max supply), R follower + x-19.6 gain",
+   "reviews": {}
+  },
+  "U3": {
+   "note": "TL072CDT SOIC-8 on +/-12.6 V (36 V max supply), mono summer (B tied off)",
+   "reviews": {}
+  },
+  "R13": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 36.0,
+   "operating_voltage_v": 25.2,
+   "voltage_derating": 0.7,
+   "min_power_w": 0.092,
+   "operating_current_a": 0.002545454545454545,
+   "power_derating": 0.7,
+   "note": "10k after the coupling capacitor. Passive +/-12.6V bounded source reversal: <=25.2V across 9.9k, <=2.546mA, <=64.15mW peak (conservative zero clamp voltage). 0.1W rating at <=70C gives 70% design ceiling; not a higher-voltage/IEC ESD rating. See docs/input-protection.md.",
+   "reviews": {}
+  },
+  "R14": {
+   "kind": "R",
+   "tolerance_fraction": 0.01,
+   "min_voltage_v": 36.0,
+   "operating_voltage_v": 25.2,
+   "voltage_derating": 0.7,
+   "min_power_w": 0.092,
+   "operating_current_a": 0.002545454545454545,
+   "power_derating": 0.7,
+   "note": "10k after the coupling capacitor. Passive +/-12.6V bounded source reversal: <=25.2V across 9.9k, <=2.546mA, <=64.15mW peak (conservative zero clamp voltage). 0.1W rating at <=70C gives 70% design ceiling; not a higher-voltage/IEC ESD rating. See docs/input-protection.md.",
+   "reviews": {}
+  },
+  "D3": {
+   "package": "SOT-23",
+   "note": "Nexperia BAV199,215 C40919; both internal junctions in series between pins 1 and 2, pin 3 externally NC. Opposite devices clamp to GND, not rails. <2.55mA fault; <=2V static pair at 25C using the 10mA point, <=3.5V forward-recovery pair at the stated 10mA/20ns test. Powered-only qualification; low-level THD/temperature/powered-off bench tests outstanding. Extended diode (one additional unique feeder code), not a Basic resistor/cap exception.",
+   "reviews": {}
+  },
+  "D4": {
+   "package": "SOT-23",
+   "note": "Nexperia BAV199,215 C40919; both internal junctions in series between pins 1 and 2, pin 3 externally NC. Opposite devices clamp to GND, not rails. <2.55mA fault; <=2V static pair at 25C using the 10mA point, <=3.5V forward-recovery pair at the stated 10mA/20ns test. Powered-only qualification; low-level THD/temperature/powered-off bench tests outstanding. Extended diode (one additional unique feeder code), not a Basic resistor/cap exception.",
+   "reviews": {}
+  },
+  "D5": {
+   "package": "SOT-23",
+   "note": "Nexperia BAV199,215 C40919; both internal junctions in series between pins 1 and 2, pin 3 externally NC. Opposite devices clamp to GND, not rails. <2.55mA fault; <=2V static pair at 25C using the 10mA point, <=3.5V forward-recovery pair at the stated 10mA/20ns test. Powered-only qualification; low-level THD/temperature/powered-off bench tests outstanding. Extended diode (one additional unique feeder code), not a Basic resistor/cap exception.",
+   "reviews": {}
+  },
+  "D6": {
+   "package": "SOT-23",
+   "note": "Nexperia BAV199,215 C40919; both internal junctions in series between pins 1 and 2, pin 3 externally NC. Opposite devices clamp to GND, not rails. <2.55mA fault; <=2V static pair at 25C using the 10mA point, <=3.5V forward-recovery pair at the stated 10mA/20ns test. Powered-only qualification; low-level THD/temperature/powered-off bench tests outstanding. Extended diode (one additional unique feeder code), not a Basic resistor/cap exception.",
+   "reviews": {}
+  }
+ }
+}

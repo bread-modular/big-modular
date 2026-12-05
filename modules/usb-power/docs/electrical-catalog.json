@@ -1,0 +1,4658 @@
+{
+  "C22807": {
+    "code": "C22807",
+    "mpn": "0603WAF1503T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 1086065,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "150k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 150000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0011
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0009
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0008
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0008
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1503T5E_C22807.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-16T06:48:47Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 3,
+        "keyword": "150k 0603"
+      },
+      "sha256": "0ec4afea167268883fb6e117c90a998f21ae153f31793084927333c6988a9801",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C23048": {
+    "code": "C23048",
+    "mpn": "0603WAF4023T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 25143,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "402k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 402000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0015
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0012
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0011
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0011
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF4023T5E_C23048.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:11Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23048"
+      },
+      "sha256": "cec1420fd1b66d0bd3281922d660af70b8232cf83f2af78792cc2a2b7f408f05",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C14663": {
+    "code": "C14663",
+    "mpn": "CC0603KRX7R9BB104",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 49303689,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "100nF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 1.0000000000000001e-07,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 50.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 499,
+        "unit_price": 0.0108
+      },
+      {
+        "start": 500,
+        "end": 1499,
+        "unit_price": 0.009
+      },
+      {
+        "start": 1500,
+        "end": 3999,
+        "unit_price": 0.008
+      },
+      {
+        "start": 4000,
+        "end": 23999,
+        "unit_price": 0.0074
+      },
+      {
+        "start": 24000,
+        "end": 47999,
+        "unit_price": 0.0069
+      },
+      {
+        "start": 48000,
+        "end": -1,
+        "unit_price": 0.0066
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:15Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C14663"
+      },
+      "sha256": "77747373096626857f27f51da8dfbff3d5454aa25d4fcaaa473fb07d39bae2f4",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C21190": {
+    "code": "C21190",
+    "mpn": "0603WAF1001T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 23378199,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "1k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 1000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.003
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0024
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0017
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0015
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0015
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1001T5E_C21190.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:55Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C21190"
+      },
+      "sha256": "3f4666be9b8ec6886925a3c19caf5f8ce0199d7afc15af6790a17cc938b62ef0",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C2912578": {
+    "code": "C2912578",
+    "mpn": "HoAR0603-1/10W-100KR-0.1%-TCR25",
+    "manufacturer": "Milliohm",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 6083,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "100k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Ceramic resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 100000.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 99,
+        "unit_price": 0.0742
+      },
+      {
+        "start": 100,
+        "end": 299,
+        "unit_price": 0.0624
+      },
+      {
+        "start": 300,
+        "end": 999,
+        "unit_price": 0.0565
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0521
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0332
+      },
+      {
+        "start": 10000,
+        "end": -1,
+        "unit_price": 0.0314
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 4,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2111091630_Milliohm-HoAR0603-1-10W-100KR-0-1--TCR25_C2912578.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:22Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C2912578"
+      },
+      "sha256": "067cba862e8c71f0b0634ab204bc5c32de7063364815bc66d36e7528a1414de5",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C482628": {
+    "code": "C482628",
+    "mpn": "RC0603FR-071M33L",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 6258,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "1.33M\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 1330000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0029
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0025
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0024
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0023
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0021
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0021
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2007151212_YAGEO-RC0603FR-071M33L_C482628.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-16T06:48:45Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 3,
+        "keyword": "1.33M 0603"
+      },
+      "sha256": "5c612d926d18d2f54b62d05bdc72329ff8ff566fa2c5d8abe5d6ff5c17fddc2c",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C544399": {
+    "code": "C544399",
+    "mpn": "TPS26600PWPR",
+    "manufacturer": "Texas Instruments",
+    "package": "HTSSOP-16-EP",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 6163,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Threshold Voltage": "1V",
+      "Peak Output Current(Sink)": "-",
+      "Voltage Rating": "4.2V~60V",
+      "FET Type": "Integrated FET",
+      "Trigger Current": "100mA~2.23A",
+      "Mounting Type": "Surface Mount",
+      "RDS(on)": "150m\u03a9",
+      "Peak Output Current(Source)": "-",
+      "Length": "5mm",
+      "Number of Lines": "1",
+      "Features": "Overcurrent Protection\u3001Short-Circuit  Protection\u3001Under-voltage lockout\u3001Thermal Protection\u3001Overvoltage clamping protection",
+      "Height": "1.2mm",
+      "Reset Voltage": "-",
+      "Width": "4.4mm",
+      "Operating temperature": "-40\u2103~+125\u2103"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 1.5428
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 1.2946
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 1.1395
+      },
+      {
+        "start": 100,
+        "end": 499,
+        "unit_price": 0.9812
+      },
+      {
+        "start": 500,
+        "end": 999,
+        "unit_price": 0.911
+      },
+      {
+        "start": 1000,
+        "end": -1,
+        "unit_price": 0.88
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 0,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2007161516_Texas-Instruments-TPS26600PWPR_C544399.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:24:59Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C544399"
+      },
+      "sha256": "3c99a6cf27f9b3c57da460b2909dc5f16b630d23f5600779c69a28a678a3d2f4",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C25804": {
+    "code": "C25804",
+    "mpn": "0603WAF1002T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 31336675,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "10k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 10000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0024
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0016
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF1002T5E_C25804.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:13Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C25804"
+      },
+      "sha256": "d9f732c9b4d8fa8bc3bd9d54489d07b35d920a4020e204649fc1f0fa272a0dd7",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C23250": {
+    "code": "C23250",
+    "mpn": "0603WAF8063T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 131095,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "806k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 806000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0019
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0015
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0011
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.001
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.001
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0603WAF8063T5E_C23250.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:07Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23250"
+      },
+      "sha256": "7f9bb79fc8dd50580b3ce5aaa085b2ff732a44d70c43d6b2d18ce3a66c835c68",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C23205": {
+    "code": "C23205",
+    "mpn": "0603WAF5623T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 6538,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "562k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 562000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0012
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0012
+      },
+      {
+        "start": 10000,
+        "end": 10199,
+        "unit_price": 0.0011
+      },
+      {
+        "start": 10200,
+        "end": 10399,
+        "unit_price": 0.0011
+      },
+      {
+        "start": 10400,
+        "end": -1,
+        "unit_price": 0.0011
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF5623T5E_C23205.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:01Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23205"
+      },
+      "sha256": "4abfb1e9efc4c99b7aceccfb3e9e278d0b7b02fe1844184ca0fe59efa40ffcc4",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C311983": {
+    "code": "C311983",
+    "mpn": "TPS54302DDCR",
+    "manufacturer": "Texas Instruments",
+    "package": "TSOT-23-6",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 22017,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Operating Temperature": "-40\u2103~+125\u2103@(TJ)",
+      "Function": "Step-down type",
+      "Synchronous Rectifier": "Yes",
+      "Frequency - Switching": "400kHz",
+      "Output Type": "Adjustable",
+      "Voltage - Supply": "4.5V~28V",
+      "Output Current": "3A",
+      "Quiescent Current": "45uA",
+      "Features": "Overcurrent Protection\u3001Light load efficient mode\u3001Cycle-by-cycle current limiting\u3001Hiccup current limiting\u3001EMI optimization (spread spectrum)",
+      "Switch tube (built-in/external)": "Built-in",
+      "Topology": "Buck",
+      "Output Voltage": "-",
+      "Number of Outputs": "1"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 49,
+        "unit_price": 0.2593
+      },
+      {
+        "start": 50,
+        "end": 149,
+        "unit_price": 0.2142
+      },
+      {
+        "start": 150,
+        "end": 499,
+        "unit_price": 0.1948
+      },
+      {
+        "start": 500,
+        "end": 2999,
+        "unit_price": 0.1707
+      },
+      {
+        "start": 3000,
+        "end": 5999,
+        "unit_price": 0.16
+      },
+      {
+        "start": 6000,
+        "end": -1,
+        "unit_price": 0.1535
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 1,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411041759_Texas-Instruments-TPS54302DDCR_C311983.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:17Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C311983"
+      },
+      "sha256": "ccb3c2fa84ae68ee6f2f1a764df4f39af11ba13f521898e391975cdd97ac82f2",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C861118": {
+    "code": "C861118",
+    "mpn": "RT0603BRD0713K5L",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 4614,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "13.5k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 13500.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.0392
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0335
+      },
+      {
+        "start": 600,
+        "end": 4999,
+        "unit_price": 0.0304
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0285
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0268
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0258
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 6,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404241512_YAGEO-RT0603BRD0713K5L_C861118.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:26Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C861118"
+      },
+      "sha256": "f22faa19f46c4b386075931e6c60a6856f3f65d11304221dcf8d28c9ccc0e029",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C42459160": {
+    "code": "C42459160",
+    "mpn": "CH224A",
+    "manufacturer": "WCH(Jiangsu Qin Heng)",
+    "package": "ESSOP-10",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 14064,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Operating Temperature": "-40\u2103~+105\u2103",
+      "Type": "Power Receiver Controller",
+      "Number of Channels": "1C",
+      "Output Power": "140W",
+      "Voltage - Supply": "4V~30V",
+      "Features": "Overvoltage protection\u3001Automatic protocol detection",
+      "Protocol": "PD 3.2\u3001BC 1.2\u3001AVS\u3001PPS\u3001SPR",
+      "Output Voltage": "5V\u30019V\u300112V\u300115V\u300120V\u300128V"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 0.431
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 0.338
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 0.2988
+      },
+      {
+        "start": 100,
+        "end": 499,
+        "unit_price": 0.2482
+      },
+      {
+        "start": 500,
+        "end": 999,
+        "unit_price": 0.227
+      },
+      {
+        "start": 1000,
+        "end": -1,
+        "unit_price": 0.2139
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 0,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": null,
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:24:56Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C42459160"
+      },
+      "sha256": "e26e70c93778b49026270ade9d76a6e33b0da687f7451ffa90b84d42549c1c49",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C14165": {
+    "code": "C14165",
+    "mpn": "0466003.NRHF",
+    "manufacturer": "Littelfuse",
+    "package": "1206",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 20530,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Operating Temperature": "-55\u2103~+90\u2103",
+      "Type": "Surface Mount Fuse",
+      "Melting I2t": "0.576",
+      "Length": "3.2mm",
+      "Interrupt Rating": "50A",
+      "Diameter (\u03c6D)": "-",
+      "Pitch": "-",
+      "Current Rating": "3A",
+      "Height": "-",
+      "Voltage Rating (DC)": "32V",
+      "Width": "1.6mm"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 99,
+        "unit_price": 0.0887
+      },
+      {
+        "start": 100,
+        "end": 299,
+        "unit_price": 0.073
+      },
+      {
+        "start": 300,
+        "end": 999,
+        "unit_price": 0.0652
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0593
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.048
+      },
+      {
+        "start": 10000,
+        "end": -1,
+        "unit_price": 0.0458
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 2,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810111920_Littelfuse-0466003-NRHF_C14165.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:24:54Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C14165"
+      },
+      "sha256": "d4a6957bba29f9494ff8a19565f117844ecc980d291c607e366a69c6bd9d7e7a",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C87663": {
+    "code": "C87663",
+    "mpn": "TPS65131RGER",
+    "manufacturer": "Texas Instruments",
+    "package": "QFN-24-EP(4x4)",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 461,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Operating Temperature": "-40\u2103~+85\u2103@(TA)\u3001-40\u2103~+125\u2103@(TJ)",
+      "Function": "Buck-Boost",
+      "Synchronous Rectifier": "No",
+      "Frequency - Switching": "1.25MHz~1.5MHz",
+      "Output Type": "Adjustable",
+      "Voltage - Supply": "2.7V~5.5V",
+      "Output Current": "1.95A",
+      "Quiescent Current": "500uA",
+      "Features": "Overcurrent Protection\u3001Light load efficient mode\u3001Load disconnect",
+      "Switch tube (built-in/external)": "Built-in",
+      "Topology": "Boost\u3001Inverting",
+      "Output Voltage": "-15V~-2V\u3001500mV~15V",
+      "Number of Outputs": "2"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 2.8717
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 2.599
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 2.4505
+      },
+      {
+        "start": 100,
+        "end": 499,
+        "unit_price": 2.2807
+      },
+      {
+        "start": 500,
+        "end": 999,
+        "unit_price": 2.2056
+      },
+      {
+        "start": 1000,
+        "end": -1,
+        "unit_price": 2.1713
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 0,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010302_Texas-Instruments-TPS65131RGER_C87663.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:28Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C87663"
+      },
+      "sha256": "6417ce219ba8c09c83e25f8583957b29d378e67aae403d1dbff86526c4743935",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C23212": {
+    "code": "C23212",
+    "mpn": "0603WAF6801T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 1480772,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "6.8k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 6800.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0023
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0015
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0011
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0011
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF6801T5E_C23212.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:24:58Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23212"
+      },
+      "sha256": "e56b1c376e162dcc79132b781ff1533d8dbd7b467d8653017acc15eb34058bf3",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C8678": {
+    "code": "C8678",
+    "mpn": "SS34",
+    "manufacturer": "MDD(Microdiode Semiconductor)",
+    "package": "SMA(DO-214AC)",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 3877173,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage - Forward(Vf@If)": "550mV@3A",
+      "Power Dissipation": "-",
+      "Non-Repetitive Peak Forward Surge Current": "80A",
+      "Voltage - DC Reverse(Vr)": "40V",
+      "Operating Junction Temperature Range": "-55\u2103~+125\u2103",
+      "Diode Configuration": "Standalone",
+      "Current - Rectified": "3A",
+      "Reverse Leakage Current (Ir)": "500uA@40V"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.035
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0281
+      },
+      {
+        "start": 600,
+        "end": 4999,
+        "unit_price": 0.025
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.017
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0161
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0155
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101107_MDD-Microdiode-Semiconductor-SS34_C8678.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:34Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C8678"
+      },
+      "sha256": "ac4be42cd5bc56e845bb78a504db58a55cde4cc8fc0e3c45180e92b6bc5ef3b8",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C25803": {
+    "code": "C25803",
+    "mpn": "0603WAF1003T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 19440787,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "100k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 100000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0031
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0024
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0021
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0017
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0016
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF1003T5E_C25803.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:05Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C25803"
+      },
+      "sha256": "21e3d7df7951896f12667f7858a135f73c32ed0bff6825f2b6c1209dc5d4409a",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C149921": {
+    "code": "C149921",
+    "mpn": "TR0603B12K9P0525Z",
+    "manufacturer": "Ever Ohms Tech",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 10,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "12.9k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 12900.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.028
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0218
+      },
+      {
+        "start": 600,
+        "end": 4999,
+        "unit_price": 0.0183
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0162
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0144
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0135
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Ever-Ohms-Tech-TR0603B12K9P0525Z_C149921.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:24Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C149921"
+      },
+      "sha256": "a161a571438da4a592d0b160ac9a71f5bbbc435db6176a0b0e97743b6b8a28cd",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C53084530": {
+    "code": "C53084530",
+    "mpn": "CC1210X7R25V226MN",
+    "manufacturer": "TORCH",
+    "package": "1210",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 605,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "25V",
+      "Tolerance": "\u00b120%",
+      "Capacitance": "22uF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 2.2e-05,
+      "tolerance_fraction": 0.2,
+      "voltage_v": 25.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 49,
+        "unit_price": 0.2947
+      },
+      {
+        "start": 50,
+        "end": 149,
+        "unit_price": 0.2449
+      },
+      {
+        "start": 150,
+        "end": 499,
+        "unit_price": 0.2235
+      },
+      {
+        "start": 500,
+        "end": 1999,
+        "unit_price": 0.1969
+      },
+      {
+        "start": 2000,
+        "end": 3999,
+        "unit_price": 0.1852
+      },
+      {
+        "start": 4000,
+        "end": -1,
+        "unit_price": 0.178
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": null,
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:20Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C53084530"
+      },
+      "sha256": "d4f5805df70e46c85954460e92dab54884254a924c6d775808874bf481c09103",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C25977": {
+    "code": "C25977",
+    "mpn": "0603WAF6041T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 135254,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "6.04k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 6040.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0017
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0011
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.001
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0009
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0009
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF6041T5E_C25977.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:09Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C25977"
+      },
+      "sha256": "b627c720ebd5a2cb3528bdd8dec392564391db90a8f8d4f19f2d796e7f169bac",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C5291878": {
+    "code": "C5291878",
+    "mpn": "CKCS6045-4.7uH/M",
+    "manufacturer": "CENKER",
+    "package": "SMD,6x6mm",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 2677,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Current - Saturation(Isat)": "4.97A",
+      "Inductance": "4.7uH",
+      "Type": "Magnetic Shielded Inductor",
+      "Tolerance": "\u00b120%",
+      "Current Rating": "3.3A",
+      "DC Resistance(DCR)": "31m\u03a9"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 99,
+        "unit_price": 0.0593
+      },
+      {
+        "start": 100,
+        "end": 299,
+        "unit_price": 0.0467
+      },
+      {
+        "start": 300,
+        "end": 1499,
+        "unit_price": 0.0404
+      },
+      {
+        "start": 1500,
+        "end": 4499,
+        "unit_price": 0.0358
+      },
+      {
+        "start": 4500,
+        "end": 10499,
+        "unit_price": 0.032
+      },
+      {
+        "start": 10500,
+        "end": -1,
+        "unit_price": 0.0301
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 2,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2310271431_CENKER-CKCS6045-4-7uH-M_C5291878.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:29Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C5291878"
+      },
+      "sha256": "82a44e6b51edd1803d6d159e0de11644b56f14f053115bc1b2b39051b409f1d4",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C2847552": {
+    "code": "C2847552",
+    "mpn": "MDA1040-6R8M",
+    "manufacturer": "KOHERelec",
+    "package": "SMD,11x10mm",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 171,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Current - Saturation(Isat)": "12.2A",
+      "Inductance": "6.8uH",
+      "Type": "Alloy molded inductor",
+      "Current Rating": "7.8A",
+      "Tolerance": "\u00b120%",
+      "DC Resistance(DCR)": "22m\u03a9"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 0.6122
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 0.5976
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 0.5894
+      },
+      {
+        "start": 100,
+        "end": 101,
+        "unit_price": 0.5796
+      },
+      {
+        "start": 102,
+        "end": 103,
+        "unit_price": 0.5796
+      },
+      {
+        "start": 104,
+        "end": -1,
+        "unit_price": 0.5796
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 2,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401281810_KOHERelec-MDA1040-6R8M_C2847552.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:19Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C2847552"
+      },
+      "sha256": "73ce1a98c8663827e8d7927e715fb7e1c7fff3fc6a06b066667ddc671649cf5b",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C114839": {
+    "code": "C114839",
+    "mpn": "TPS7A4700RGWR",
+    "manufacturer": "Texas Instruments",
+    "package": "VQFN-20-EP(5x5)",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 878,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Power Supply Rejection Ratio (PSRR)": "78dB",
+      "standby current": "580uA",
+      "Operating Temperature": "-40\u2103~+125\u2103@(Tj)",
+      "Noise": "4uVrms",
+      "Voltage - Supply": "35V",
+      "Output Type": "Adjustable",
+      "Output Current": "1A",
+      "Output Configuration": "Positive",
+      "Features": "Over Current Protection\u3001Thermal shutdown\u3001Enable control\u3001Input under-voltage protection\u3001Noise bypass terminal\u3001Built-in soft-start",
+      "Voltage Dropout": "307mV@(1A)",
+      "Output Voltage": "1.4V~20.5V",
+      "Number of Outputs": "1"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 5.2486
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 4.7474
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 4.4356
+      },
+      {
+        "start": 100,
+        "end": 499,
+        "unit_price": 4.0928
+      },
+      {
+        "start": 500,
+        "end": 999,
+        "unit_price": 3.9687
+      },
+      {
+        "start": 1000,
+        "end": -1,
+        "unit_price": 3.9165
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 0,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121938_Texas-Instruments-TPS7A4700RGWR_C114839.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:39Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C114839"
+      },
+      "sha256": "201f159e26b12f8cc800b126a3918e3423b6f6a1b51ca15508695f69388da16e",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C90082": {
+    "code": "C90082",
+    "mpn": "TPS7A3301RGWR",
+    "manufacturer": "Texas Instruments",
+    "package": "VQFN-20-EP(5x5)",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 9488,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Power Supply Rejection Ratio (PSRR)": "72dB@(10kHz)",
+      "standby current": "210uA",
+      "Operating Temperature": "-40\u2103~+125\u2103@(Tj)",
+      "Noise": "16uVrms",
+      "Voltage - Supply": "35V",
+      "Output Type": "Adjustable",
+      "Output Current": "1A",
+      "Output Configuration": "Negative",
+      "Features": "Over Current Protection\u3001Thermal shutdown\u3001Enable control\u3001Input under-voltage protection\u3001Adjustable soft-start",
+      "Output Voltage": "1.175V~33.2V",
+      "Voltage Dropout": "290mV@(500mA)",
+      "Number of Outputs": "1"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 6.5089
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 5.851
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 5.1996
+      },
+      {
+        "start": 100,
+        "end": 499,
+        "unit_price": 4.749
+      },
+      {
+        "start": 500,
+        "end": 999,
+        "unit_price": 4.5874
+      },
+      {
+        "start": 1000,
+        "end": -1,
+        "unit_price": 4.5189
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 0,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1808280225_Texas-Instruments-TPS7A3301RGWR_C90082.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:41Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C90082"
+      },
+      "sha256": "6ff1a2dffbaef11e83d551755083b6b9d138d9b4b584df01a906260e0b568fe2",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C12891": {
+    "code": "C12891",
+    "mpn": "CL31A226KAHNNNE",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "package": "1206",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 497424,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "25V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "22uF",
+      "Temperature Coefficient": "X5R"
+    },
+    "specs": {
+      "value_si": 2.2e-05,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 25.0,
+      "dielectric": "X5R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.1238
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0991
+      },
+      {
+        "start": 600,
+        "end": 1999,
+        "unit_price": 0.0866
+      },
+      {
+        "start": 2000,
+        "end": 9999,
+        "unit_price": 0.076
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0724
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0699
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 4,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31A226KAHNNNE_C12891.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:43Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C12891"
+      },
+      "sha256": "731b19a6c3bf01f36c4914c667cc04bec0ce5738b4cf2d9cf1cc178c1ecd97f2",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C2088870": {
+    "code": "C2088870",
+    "mpn": "CPF0805B1M6E1",
+    "manufacturer": "TE Connectivity",
+    "package": "0805",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 57,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "1.6M\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "100V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 1600000.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 100.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 0.2433
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 0.2368
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 0.2319
+      },
+      {
+        "start": 100,
+        "end": 101,
+        "unit_price": 0.2286
+      },
+      {
+        "start": 102,
+        "end": 103,
+        "unit_price": 0.2286
+      },
+      {
+        "start": 104,
+        "end": -1,
+        "unit_price": 0.2286
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_TE-Connectivity-CPF0805B1M6E1_C2088870.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:38Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C2088870"
+      },
+      "sha256": "e4562ba1b5576723454d69d1490254f576663b7811d2d05ef7604d28b81cbed9",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C326734": {
+    "code": "C326734",
+    "mpn": "RT0603BRD07150KL",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 59257,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "150k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 150000.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.0342
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0283
+      },
+      {
+        "start": 600,
+        "end": 4999,
+        "unit_price": 0.025
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0219
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0203
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0193
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1811141451_YAGEO-RT0603BRD07150KL_C326734.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:36Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C326734"
+      },
+      "sha256": "67615c61c5689cb8ace3aa8afef68ee3e47665da430cd85b4272f00bc871e822",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C28323": {
+    "code": "C28323",
+    "mpn": "CL21B105KBFNNNE",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "package": "0805",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 2014880,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "1uF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 1e-06,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 50.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 99,
+        "unit_price": 0.0291
+      },
+      {
+        "start": 100,
+        "end": 299,
+        "unit_price": 0.0223
+      },
+      {
+        "start": 300,
+        "end": 1999,
+        "unit_price": 0.0192
+      },
+      {
+        "start": 2000,
+        "end": 3999,
+        "unit_price": 0.0169
+      },
+      {
+        "start": 4000,
+        "end": 9999,
+        "unit_price": 0.016
+      },
+      {
+        "start": 10000,
+        "end": -1,
+        "unit_price": 0.0153
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B105KBFNNNE_C28323.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:45Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C28323"
+      },
+      "sha256": "4e045f86c02e62021832d62386a1a7834215f6b4263c926dc405e92c6dfcf67c",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C57112": {
+    "code": "C57112",
+    "mpn": "0603B103K500NT",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 5601716,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "10nF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 1e-08,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 50.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 499,
+        "unit_price": 0.0102
+      },
+      {
+        "start": 500,
+        "end": 1499,
+        "unit_price": 0.008
+      },
+      {
+        "start": 1500,
+        "end": 3999,
+        "unit_price": 0.0071
+      },
+      {
+        "start": 4000,
+        "end": 23999,
+        "unit_price": 0.0062
+      },
+      {
+        "start": 24000,
+        "end": 47999,
+        "unit_price": 0.0059
+      },
+      {
+        "start": 48000,
+        "end": -1,
+        "unit_price": 0.0057
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0603B103K500NT_C57112.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:47Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C57112"
+      },
+      "sha256": "029e637a6bd01049b888292c4baa872b65a35e0ef77bb731e4e0c322c4df6165",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C728600": {
+    "code": "C728600",
+    "mpn": "RT0603BRD0790K9L",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 17807,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "90.9k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 90900.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.0431
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0368
+      },
+      {
+        "start": 600,
+        "end": 4999,
+        "unit_price": 0.0332
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0311
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0293
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0283
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-RT0603BRD0790K9L_C728600.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:49Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C728600"
+      },
+      "sha256": "f32b35ce8ae2e55560238d2f50a9b9d50a0bba612a6e47c11a0fda52c559f559",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C705737": {
+    "code": "C705737",
+    "mpn": "RT0603BRD071K21L",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 3205,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "1.21k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 1210.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.0544
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0464
+      },
+      {
+        "start": 600,
+        "end": 4999,
+        "unit_price": 0.042
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0394
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0371
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.036
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2009282135_YAGEO-RT0603BRD071K21L_C705737.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:51Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C705737"
+      },
+      "sha256": "f4aed77a0a3d93fefdc2265a191be1166df6edb3c95e5ccd9baeff1a3d67884b",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C95204": {
+    "code": "C95204",
+    "mpn": "RT0603BRD0710KL",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 2061632,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "10k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 10000.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.0329
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.028
+      },
+      {
+        "start": 600,
+        "end": 4999,
+        "unit_price": 0.0258
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0239
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0232
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0227
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1811082117_YAGEO-RT0603BRD0710KL_C95204.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:25:53Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C95204"
+      },
+      "sha256": "c42e1c5d4543e34d507c63fac91bf5de550e8b39cdae56ec150ad450ff56aad6",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C861299": {
+    "code": "C861299",
+    "mpn": "RT0603BRD072K49L",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 13138,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "2.49k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 2490.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 99,
+        "unit_price": 0.0616
+      },
+      {
+        "start": 100,
+        "end": 299,
+        "unit_price": 0.0529
+      },
+      {
+        "start": 300,
+        "end": 999,
+        "unit_price": 0.0485
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0453
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0427
+      },
+      {
+        "start": 10000,
+        "end": -1,
+        "unit_price": 0.0414
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2011180138_YAGEO-RT0603BRD072K49L_C861299.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:24Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C861299"
+      },
+      "sha256": "914b03a0836257b649d7ebb10275d9d19da979619941377892392599ce413dd4",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C4223894": {
+    "code": "C4223894",
+    "mpn": "CPF0805B1M5E1",
+    "manufacturer": "TE Connectivity",
+    "package": "0805",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 574,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "1.5M\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 1500000.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 49,
+        "unit_price": 0.3422
+      },
+      {
+        "start": 50,
+        "end": 149,
+        "unit_price": 0.2724
+      },
+      {
+        "start": 150,
+        "end": 999,
+        "unit_price": 0.2423
+      },
+      {
+        "start": 1000,
+        "end": 1999,
+        "unit_price": 0.2049
+      },
+      {
+        "start": 2000,
+        "end": 4999,
+        "unit_price": 0.1883
+      },
+      {
+        "start": 5000,
+        "end": -1,
+        "unit_price": 0.1783
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404111219_TE-Connectivity-CPF0805B1M5E1_C4223894.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:20Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C4223894"
+      },
+      "sha256": "118da77d685c100e3cf806b37ea6c9eb3189c012774312d6a56005245aabf600",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C23254": {
+    "code": "C23254",
+    "mpn": "0603WAF8202T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 1209355,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "82k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 82000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0027
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0021
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0017
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0015
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0013
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0603WAF8202T5E_C23254.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:07Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23254"
+      },
+      "sha256": "4655c571c5fc2ba55f06596f5f3f95be47569e4d55a001ef3ddf3e71d5ef68af",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C519375": {
+    "code": "C519375",
+    "mpn": "CC0603CRNPO9BN4R3",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 20416,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Capacitance": "4.3pF",
+      "Temperature Coefficient": "NP0"
+    },
+    "specs": {
+      "value_si": 4.3e-12,
+      "voltage_v": 50.0,
+      "dielectric": "NP0"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0072
+      },
+      {
+        "start": 1000,
+        "end": 3999,
+        "unit_price": 0.006
+      },
+      {
+        "start": 4000,
+        "end": 7999,
+        "unit_price": 0.0053
+      },
+      {
+        "start": 8000,
+        "end": 47999,
+        "unit_price": 0.0049
+      },
+      {
+        "start": 48000,
+        "end": 99999,
+        "unit_price": 0.0045
+      },
+      {
+        "start": 100000,
+        "end": -1,
+        "unit_price": 0.0043
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2008031233_YAGEO-CC0603CRNPO9BN4R3_C519375.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:57Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "CC0603CRNPO9BN4R3"
+      },
+      "sha256": "6b7c15e8b43b84f5632f49ba9ccd1ae7ea6fb1ee1615339cbcd7352b5a50dc2f",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C2886925": {
+    "code": "C2886925",
+    "mpn": "TL3340AF160QG",
+    "manufacturer": "E-Switch",
+    "package": "SMD,4.2x3.3mm",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 1601,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Operating Temperature": "-35\u2103~+85\u2103",
+      "Operating Force": "1.6N",
+      "Contact Current": "50mA",
+      "Length": "4.2mm",
+      "Termination Style": "J-Lead",
+      "Voltage Rating": "12V",
+      "Life": "100,000 cycles",
+      "Actuator Style": "Round Button",
+      "Switch Height": "3.4mm",
+      "Circuit": "SPST",
+      "Mounting Type": "Surface Mount, Right Angle",
+      "Actuator/Cap Color": "White",
+      "Width": "3.3mm"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 9,
+        "unit_price": 0.6971
+      },
+      {
+        "start": 10,
+        "end": 29,
+        "unit_price": 0.5584
+      },
+      {
+        "start": 30,
+        "end": 99,
+        "unit_price": 0.4882
+      },
+      {
+        "start": 100,
+        "end": 499,
+        "unit_price": 0.418
+      },
+      {
+        "start": 500,
+        "end": 999,
+        "unit_price": 0.3772
+      },
+      {
+        "start": 1000,
+        "end": -1,
+        "unit_price": 0.3559
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2109061530_E-Switch-TL3340AF160QG_C2886925.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:37Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "TL3340AF160QG"
+      },
+      "sha256": "bf4cf742059b24785f71ea0fd44a22f4e30a35230bedd2b60c0331ff8d75b17a",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C501829": {
+    "code": "C501829",
+    "mpn": "0402CG4R5C500NT",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "package": "0402",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 2412,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Capacitance": "4.5pF",
+      "Temperature Coefficient": "C0G"
+    },
+    "specs": {
+      "value_si": 4.5e-12,
+      "voltage_v": 50.0,
+      "dielectric": "C0G"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0068
+      },
+      {
+        "start": 1000,
+        "end": 2999,
+        "unit_price": 0.0055
+      },
+      {
+        "start": 3000,
+        "end": 9999,
+        "unit_price": 0.0048
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0038
+      },
+      {
+        "start": 50000,
+        "end": 99999,
+        "unit_price": 0.0034
+      },
+      {
+        "start": 100000,
+        "end": -1,
+        "unit_price": 0.0032
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0402CG4R5C500NT_C501829.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:40:00Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 50,
+        "keyword": "4.5pF 0603"
+      },
+      "sha256": "f570097b76c7f8486577f4b724d681633b80cdca9141076d4185864634479a3c",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C20165687": {
+    "code": "C20165687",
+    "mpn": "RT0603BRD0712K9L",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 170,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "12.9k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 12900.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 49,
+        "unit_price": 0.1272
+      },
+      {
+        "start": 50,
+        "end": 149,
+        "unit_price": 0.1246
+      },
+      {
+        "start": 150,
+        "end": 499,
+        "unit_price": 0.1228
+      },
+      {
+        "start": 500,
+        "end": 509,
+        "unit_price": 0.1212
+      },
+      {
+        "start": 510,
+        "end": 519,
+        "unit_price": 0.1212
+      },
+      {
+        "start": 520,
+        "end": -1,
+        "unit_price": 0.1212
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 2,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2401171203_YAGEO-RT0603BRD0712K9L_C20165687.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:35Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "RT0603BRD0712K9L"
+      },
+      "sha256": "5a8afa668881311b6d623878f0acfd406836f615940cd0e1378cb34fcaae4dec",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C861244": {
+    "code": "C861244",
+    "mpn": "RT0603BRD0723K2L",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 3867,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "23.2k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thin Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b10.1%",
+      "Temperature Coefficient": "\u00b125ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 23200.0,
+      "tolerance_fraction": 0.001,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 99,
+        "unit_price": 0.0534
+      },
+      {
+        "start": 100,
+        "end": 299,
+        "unit_price": 0.0445
+      },
+      {
+        "start": 300,
+        "end": 999,
+        "unit_price": 0.04
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0366
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0338
+      },
+      {
+        "start": 10000,
+        "end": -1,
+        "unit_price": 0.0325
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311211102_YAGEO-RT0603BRD0723K2L_C861244.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:22Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C861244"
+      },
+      "sha256": "0be44e0796a0916bee8c61cfa5ca5f9933ce4c20f3eaf45df2519c5bb90a6055",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C22975": {
+    "code": "C22975",
+    "mpn": "0603WAF2001T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 11409306,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "2k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 2000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0024
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0014
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0013
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF2001T5E_C22975.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:31Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "0603WAF2001T5E"
+      },
+      "sha256": "20399e3cd6578e25a1ae6fec0233b5415bae0592fe27e095637f3a29e33b3321",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C23024": {
+    "code": "C23024",
+    "mpn": "0603WAF3003T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 649732,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "300k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 300000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0038
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0029
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0025
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0017
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0017
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF3003T5E_C23024.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:08Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23024"
+      },
+      "sha256": "a7f0aad18b018a7933387fb5e8c66d5a5be7c7805d785e11fd4700aa1b30219c",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C23178": {
+    "code": "C23178",
+    "mpn": "0603WAF4703T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 1289513,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "470k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 470000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.003
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0023
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0014
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0014
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF4703T5E_C23178.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:05Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23178"
+      },
+      "sha256": "1a1a00b3ccdd3d2f223fca3c2c737ed207ef6741fdeeec7b86bad1e792f1a0d4",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C576818": {
+    "code": "C576818",
+    "mpn": "CC0603JRNPO9BN472",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 310427,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Tolerance": "\u00b15%",
+      "Capacitance": "4.7nF",
+      "Temperature Coefficient": "NP0"
+    },
+    "specs": {
+      "value_si": 4.700000000000001e-09,
+      "tolerance_fraction": 0.05,
+      "voltage_v": 50.0,
+      "dielectric": "NP0"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.0285
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.0214
+      },
+      {
+        "start": 600,
+        "end": 3999,
+        "unit_price": 0.0183
+      },
+      {
+        "start": 4000,
+        "end": 7999,
+        "unit_price": 0.0154
+      },
+      {
+        "start": 8000,
+        "end": 19999,
+        "unit_price": 0.0144
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0138
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-CC0603JRNPO9BN472_C576818.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:57Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "CC0603JRNPO9BN472"
+      },
+      "sha256": "dc438f52b4d19051ddf9d09b3ddb12b00f8916d20d42d7cb99ecfcff4607afad",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C22775": {
+    "code": "C22775",
+    "mpn": "0603WAF1000T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 10840381,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "100\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 100.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0025
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0014
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0013
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF1000T5E_C22775.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:17Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C22775"
+      },
+      "sha256": "240bc4eff7c809139e446d7757856fdd37166943f1b724e80316a741637bc4fd",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C23189": {
+    "code": "C23189",
+    "mpn": "0603WAF5601T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 998313,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "5.6k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 5600.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0032
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0024
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0016
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF5601T5E_C23189.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:32Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "0603WAF5601T5E"
+      },
+      "sha256": "b623416f16a3cb5d84d7373be3f084556f34b22cf25cc9ab586f2065f31e404e",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C14860": {
+    "code": "C14860",
+    "mpn": "CL31B106KAHNNNE",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "package": "1206",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 958482,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "25V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "10uF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 9.999999999999999e-06,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 25.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 199,
+        "unit_price": 0.1693
+      },
+      {
+        "start": 200,
+        "end": 599,
+        "unit_price": 0.124
+      },
+      {
+        "start": 600,
+        "end": 1999,
+        "unit_price": 0.1045
+      },
+      {
+        "start": 2000,
+        "end": 9999,
+        "unit_price": 0.0802
+      },
+      {
+        "start": 10000,
+        "end": 19999,
+        "unit_price": 0.0694
+      },
+      {
+        "start": 20000,
+        "end": -1,
+        "unit_price": 0.0629
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 15,
+    "attrition_quantity_observed": 8,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31B106KAHNNNE_C14860.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:35Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "CL31B106KAHNNNE"
+      },
+      "sha256": "0a5a9b716d7eccc4d2d2644403db6f7d1788e34bc293d5ff7cf6d973737a849b",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C107083": {
+    "code": "C107083",
+    "mpn": "CC0603KRX7R9BB224",
+    "manufacturer": "YAGEO",
+    "package": "0603",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 384024,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "220nF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 2.2e-07,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 50.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 499,
+        "unit_price": 0.0152
+      },
+      {
+        "start": 500,
+        "end": 1499,
+        "unit_price": 0.0119
+      },
+      {
+        "start": 1500,
+        "end": 3999,
+        "unit_price": 0.0104
+      },
+      {
+        "start": 4000,
+        "end": 23999,
+        "unit_price": 0.0093
+      },
+      {
+        "start": 24000,
+        "end": 47999,
+        "unit_price": 0.0089
+      },
+      {
+        "start": 48000,
+        "end": -1,
+        "unit_price": 0.0086
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0603KRX7R9BB224_C107083.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:29:26Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C107083"
+      },
+      "sha256": "68c79f261d99c8125294f07f3f16f258079cec36ca524ad547fe09d7320dfde5",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C22962": {
+    "code": "C22962",
+    "mpn": "0603WAF2200T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 2098404,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "220\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 220.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0033
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0026
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0023
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0018
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF2200T5E_C22962.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:32:32Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "0603WAF2200T5E"
+      },
+      "sha256": "6f72345f7eb7e017a53e4c38699361dbb38a61fb57c77d81800c9de20e08f647",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned036 new strict-live search; exact MPN selected locally",
+    "strict_live_evidence_failures": []
+  },
+  "C165948": {
+    "code": "C165948",
+    "mpn": "TYPE-C-31-M-12",
+    "manufacturer": "Korean Hroparts Elec",
+    "package": "SMD",
+    "classification": "Extended",
+    "library_type": "expand",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 367045,
+    "kind": null,
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Operating Temperature": "-30\u2103~+80\u2103",
+      "Number of Ports": "1",
+      "Length": "7.35mm",
+      "Current Rating-Power": "5A",
+      "Voltage Rating": "20V",
+      "Connector Type": "Type-C",
+      "Number of Contacts": "16P",
+      "Gender": "Female",
+      "Connect-Disconnect Life": "10,000 cycles",
+      "Mounting Type": "Surface Mount, Right Angle",
+      "Protocol Standard": "-"
+    },
+    "specs": {},
+    "prices": [
+      {
+        "start": 1,
+        "end": 49,
+        "unit_price": 0.1865
+      },
+      {
+        "start": 50,
+        "end": 149,
+        "unit_price": 0.1473
+      },
+      {
+        "start": 150,
+        "end": 999,
+        "unit_price": 0.128
+      },
+      {
+        "start": 1000,
+        "end": 1999,
+        "unit_price": 0.1039
+      },
+      {
+        "start": 2000,
+        "end": 4999,
+        "unit_price": 0.0991
+      },
+      {
+        "start": 5000,
+        "end": -1,
+        "unit_price": 0.0964
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 2,
+    "attrition_quantity_observed": 0,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205251630_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T03:24:52Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C165948"
+      },
+      "sha256": "2354976b477642812c066fde28c1dae731db3b464551b655a680206c5848bace",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    },
+    "evidence_reuse": "owned035 read-only evidence; original observation time retained",
+    "strict_live_evidence_failures": []
+  },
+  "C23352": {
+    "code": "C23352",
+    "mpn": "0603WAF2402T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 813766,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "24k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 24000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0024
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0015
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0013
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0012
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0012
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0603WAF2402T5E_C23352.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T05:13:31Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C23352"
+      },
+      "sha256": "21e1573f79779f051e0adbcfe7731216f231dbf158120b7942d96d0d8bc19418",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C13585": {
+    "code": "C13585",
+    "mpn": "CL31A106KBHNNNE",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "package": "1206",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 2284521,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "10uF",
+      "Temperature Coefficient": "X5R"
+    },
+    "specs": {
+      "value_si": 9.999999999999999e-06,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 50.0,
+      "dielectric": "X5R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 99,
+        "unit_price": 0.2724
+      },
+      {
+        "start": 100,
+        "end": 299,
+        "unit_price": 0.2162
+      },
+      {
+        "start": 300,
+        "end": 1999,
+        "unit_price": 0.1886
+      },
+      {
+        "start": 2000,
+        "end": 3999,
+        "unit_price": 0.1642
+      },
+      {
+        "start": 4000,
+        "end": 9999,
+        "unit_price": 0.1574
+      },
+      {
+        "start": 10000,
+        "end": -1,
+        "unit_price": 0.1533
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 5,
+    "attrition_quantity_observed": 4,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31A106KBHNNNE_C13585.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T05:13:20Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C13585"
+      },
+      "sha256": "1bdaa4ec0ecb06196b0c530a50f2a8f65f91644f0f087edeef1d79d9679cf190",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C21120": {
+    "code": "C21120",
+    "mpn": "CL10B224KA8NNNC",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 1192186,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "25V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "220nF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 2.2e-07,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 25.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 499,
+        "unit_price": 0.0093
+      },
+      {
+        "start": 500,
+        "end": 1499,
+        "unit_price": 0.0074
+      },
+      {
+        "start": 1500,
+        "end": 3999,
+        "unit_price": 0.0063
+      },
+      {
+        "start": 4000,
+        "end": 23999,
+        "unit_price": 0.005
+      },
+      {
+        "start": 24000,
+        "end": 47999,
+        "unit_price": 0.0045
+      },
+      {
+        "start": 48000,
+        "end": -1,
+        "unit_price": 0.0042
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10B224KA8NNNC_C21120.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T05:13:22Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C21120"
+      },
+      "sha256": "6c109f7bbf706bf97cbb803b4959ae72debc49acfa6ee32ffa6d27e9954da54b",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C22797": {
+    "code": "C22797",
+    "mpn": "0603WAF1302T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 348534,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "13k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 13000.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0027
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.0021
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0018
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0014
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0014
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1302T5E_C22797.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T05:13:26Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C22797"
+      },
+      "sha256": "28ca4063ae6aa833400a7c7ff7a333322f1b942ac10b8341d51c8a647a8a8e78",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C22940": {
+    "code": "C22940",
+    "mpn": "0603WAF2401T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 1265423,
+    "kind": "R",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Resistance": "2.4k\u03a9",
+      "Operating Temperature": "-55\u2103~+155\u2103",
+      "Power(Watts)": "100mW",
+      "Type": "Thick Film Resistor",
+      "Voltage-Supply(Max)": "75V",
+      "Tolerance": "\u00b11%",
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "specs": {
+      "value_si": 2400.0,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75.0
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 999,
+        "unit_price": 0.0026
+      },
+      {
+        "start": 1000,
+        "end": 4999,
+        "unit_price": 0.002
+      },
+      {
+        "start": 5000,
+        "end": 9999,
+        "unit_price": 0.0017
+      },
+      {
+        "start": 10000,
+        "end": 49999,
+        "unit_price": 0.0016
+      },
+      {
+        "start": 50000,
+        "end": 50199,
+        "unit_price": 0.0014
+      },
+      {
+        "start": 50200,
+        "end": -1,
+        "unit_price": 0.0014
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF2401T5E_C22940.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T05:13:29Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C22940"
+      },
+      "sha256": "41977fb60e01abc73e5f1f61e2b767f9b9cac5b69fb7fedc70d2ac7d80f9f74d",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C53987": {
+    "code": "C53987",
+    "mpn": "0603B472K500NT",
+    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
+    "package": "0603",
+    "classification": "Basic",
+    "library_type": "base",
+    "preferred_extended": false,
+    "economy_eligible": true,
+    "component_product_type": 0,
+    "stock": 892028,
+    "kind": "C",
+    "economy_evidence": "observed per-part componentProductType; frontend mapping is a dated observation, not authenticated order acceptance",
+    "attributes": {
+      "Voltage Rating": "50V",
+      "Tolerance": "\u00b110%",
+      "Capacitance": "4.7nF",
+      "Temperature Coefficient": "X7R"
+    },
+    "specs": {
+      "value_si": 4.700000000000001e-09,
+      "tolerance_fraction": 0.1,
+      "voltage_v": 50.0,
+      "dielectric": "X7R"
+    },
+    "prices": [
+      {
+        "start": 1,
+        "end": 499,
+        "unit_price": 0.0061
+      },
+      {
+        "start": 500,
+        "end": 1499,
+        "unit_price": 0.0048
+      },
+      {
+        "start": 1500,
+        "end": 3999,
+        "unit_price": 0.0041
+      },
+      {
+        "start": 4000,
+        "end": 23999,
+        "unit_price": 0.0033
+      },
+      {
+        "start": 24000,
+        "end": 47999,
+        "unit_price": 0.003
+      },
+      {
+        "start": 48000,
+        "end": -1,
+        "unit_price": 0.0028
+      }
+    ],
+    "assembly_mode": null,
+    "minimum_assembly_quantity_observed": 20,
+    "attrition_quantity_observed": 10,
+    "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0603B472K500NT_C53987.pdf",
+    "issues": [],
+    "evidence": {
+      "source_url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+      "retrieved_at_utc": "2026-10-17T05:13:23Z",
+      "http_status": 200,
+      "request": {
+        "currentPage": 1,
+        "pageSize": 20,
+        "keyword": "C53987"
+      },
+      "sha256": "799450c983d326135679d9c2bfc43789b65367131b980cea71ae17fc1df51303",
+      "mode": "live",
+      "schema_mapping_source": "https://jlcpcb.com/ssr/js/b1851ed7074a22a7e047.js",
+      "schema_mapping_observed_at_utc": "2026-10-05T04:51:32.467955Z"
+    }
+  },
+  "C23260": {
+    "code": "C23260",
+    "mpn": "0603WAF9101T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "stock": 699734,
+    "kind": "R",
+    "specs": {
+      "value_si": 9100,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75
+    },
+    "attributes": {
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "economy_eligible": null,
+    "evidence_note": "User-authorized value/code and supporting039 Basic observation; raw response/hash and per-part Economy evidence missing. MPN uses WAF resistance encoding; exact supplier identity recheck required in release stage. C23193 MPN explicitly provided by user. Stock dated approximate, not current allocation.",
+    "datasheet_url": ""
+  },
+  "C22765": {
+    "code": "C22765",
+    "mpn": "0603WAF1201T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "stock": 2491506,
+    "kind": "R",
+    "specs": {
+      "value_si": 1200,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75
+    },
+    "attributes": {
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "economy_eligible": null,
+    "evidence_note": "User-authorized value/code and supporting039 Basic observation; raw response/hash and per-part Economy evidence missing. MPN uses WAF resistance encoding; exact supplier identity recheck required in release stage. C23193 MPN explicitly provided by user. Stock dated approximate, not current allocation.",
+    "datasheet_url": ""
+  },
+  "C23193": {
+    "code": "C23193",
+    "mpn": "0603WAF5100T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "package": "0603",
+    "classification": "Basic",
+    "stock": 3330000,
+    "kind": "R",
+    "specs": {
+      "value_si": 510,
+      "tolerance_fraction": 0.01,
+      "power_w": 0.1,
+      "voltage_v": 75
+    },
+    "attributes": {
+      "Temperature Coefficient": "\u00b1100ppm/\u2103"
+    },
+    "economy_eligible": null,
+    "evidence_note": "User-authorized value/code and supporting039 Basic observation; raw response/hash and per-part Economy evidence missing. MPN uses WAF resistance encoding; exact supplier identity recheck required in release stage. C23193 MPN explicitly provided by user. Stock dated approximate, not current allocation.",
+    "datasheet_url": ""
+  }
+}

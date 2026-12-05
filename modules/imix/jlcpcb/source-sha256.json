@@ -1,0 +1,17 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "hardware/imix.kicad_pcb": "4915aeb6b15b33167156240cfd300496ac529eba97153b70664cd3140c965f37",
+    "hardware/imix.kicad_pro": "6b4cfec5c1272aace4c13a072669b0aaa79d76b38955a9fae91e453d621b5ba4",
+    "hardware/imix.kicad_sch": "429354893e38863ea2794794cf13491e17b8e9c6ff7fd2fbb364029b3f1e48c7",
+    "panels/front-pcb/imix-panel.kicad_pcb": "6d701f890885edde86a63548b755741adc3cc375954287992c864fdcccb7ec33",
+    "panels/front-pcb/imix-panel.kicad_pro": "e7156bbbb5883643c9fab0d81e72337c84d60000f11303adfe4c4a63853bb2f1"
+  },
+  "exports": {
+    "jlcpcb/carrier/imix-gerbers.zip": "bd48cf6b4399f584a1065b7a2ec6afae5b551e958d02b44e0086a7934e307cb9",
+    "jlcpcb/carrier/bom.csv": "f450b016cf429ffd3490b24bc3d5f9f85b13fcfbcb96443e34f2e0c58337d026",
+    "jlcpcb/carrier/positions.csv": "3ffd5771d3fc66101e07b95c91e6b652e43b0d58e5d9a8bd5ba900674dcb4d8a",
+    "jlcpcb/panel/imix-panel-gerbers.zip": "4c23f390df3830f64e05f9e97df4e4f484da6b36dc2f34d179f476382faa6e73"
+  }
+}

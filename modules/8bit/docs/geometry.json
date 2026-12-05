@@ -1,0 +1,597 @@
+{
+ "revision": "S6 schematic, 6HP placement (two columns, side power header): Bread Modular 8bit for Eurorack, 6HP",
+ "frame": "Panel frame: origin at the panel upper-left corner seen from the front, X across (right), Y down, mm. KiCad sheet position = kicad_origin + panel XY. The main PCB F side faces the panel, so the KiCad top view equals the front view (no mirroring).",
+ "kicad_origin_mm": [
+  100.0,
+  50.0
+ ],
+ "hp": 6,
+ "panel_mm": [
+  30.0,
+  128.5
+ ],
+ "panel_pcb_thickness_mm": 1.6,
+ "panel_print_thickness_mm": 2.0,
+ "rail_holes_mm": [
+  [
+   12.58,
+   3.0,
+   3.2
+  ],
+  [
+   12.58,
+   125.5,
+   3.2
+  ]
+ ],
+ "rail_clear_gap_Y_mm": [
+  8.0,
+  120.5
+ ],
+ "rail_note": "Single hole pair at X12.58 (Doepfer X7.5 moved 1HP right), as modules/12bit, hats and 16bit. The repository skiff rails are 10 mm wide centred on Y3.0/Y125.5, leaving the clear Y8.0..120.5 (112.5 mm) gap; the PCB keeps 1.25 mm margin at each end.",
+ "main_pcb": {
+  "outline_mm": [
+   0.5,
+   9.25,
+   29.5,
+   119.25
+  ],
+  "thickness_mm": 1.6,
+  "copper_layers": 2,
+  "note": "29.0 x 110.0 mm (as modules/12bit), 2 layers, 1.25 mm inside the skiff rail gap at each end; held by the four jack bushings/nuts. The pots have no bushing or nut (user stock): soldered only. All assembled SMD on B. 1 mm copper-edge keep-out (min_copper_edge_clearance 1.0)."
+ },
+ "columns_X_mm": [
+  7.95,
+  22.05
+ ],
+ "panel_order": "User, 2026-11-14: MIDI + CV on one line at the top; three knobs spread over the middle, zigzag left / right / left; MODE (record) button + its LED on one row above the outputs; OUT (DAC) + GATE as low as the 1 mm keep-out allows; power header upright at the right edge.",
+ "row_note": "Two columns X7.95 / X22.05 (as modules/12bit: the RV09 courtyards keep 1.02 mm to the board edges). Rows on a 20 mm pitch, the jack-to-knob spacing of modules/mcc: jacks Y17.5, P1 Y37.5 (left), P2 Y57.5 (right), P3 Y77.5 (left), MODE + LED Y97.5; OUT / GATE Y110.4 (courtyard 1.02 mm above the bottom edge). Neighbouring knobs are 24.5 mm apart centre to centre.",
+ "jack_part": "QingPu WQP-PJ301M-12",
+ "jack_footprint": "Jack_3.5mm_QingPu_WQP-PJ301M-12_Vertical",
+ "jack_rotation_note": "Rotation 0: T pad 4.92 mm above the bushing centre, TN 3.38 mm and S 6.48 mm below it.",
+ "jacks": [
+  {
+   "ref": "J1",
+   "role": "MIDI IN (TS)",
+   "XY": [
+    7.95,
+    17.5
+   ],
+   "rot": 0
+  },
+  {
+   "ref": "J2",
+   "role": "CV IN",
+   "XY": [
+    22.05,
+    17.5
+   ],
+   "rot": 0
+  },
+  {
+   "ref": "J3",
+   "role": "OUT (DAC, PA6)",
+   "XY": [
+    7.95,
+    110.4
+   ],
+   "rot": 0
+  },
+  {
+   "ref": "J6",
+   "role": "GATE OUT (PA7)",
+   "XY": [
+    22.05,
+    110.4
+   ],
+   "rot": 0
+  }
+ ],
+ "pots": [
+  {
+   "ref": "RV1",
+   "role": "P1 (50k, PA1)",
+   "shaft_XY": [
+    7.95,
+    37.5
+   ],
+   "rot": 0
+  },
+  {
+   "ref": "RV2",
+   "role": "P2 (50k, PA2)",
+   "shaft_XY": [
+    22.05,
+    57.5
+   ],
+   "rot": 0
+  },
+  {
+   "ref": "RV3",
+   "role": "P3 (50k, PB5; S6: was the passive low-pass)",
+   "shaft_XY": [
+    7.95,
+    77.5
+   ],
+   "rot": 0
+  }
+ ],
+ "pot_footprint": "Potentiometer_RV09",
+ "pot_shaft_offset_mm": [
+  -0.127,
+  -0.508
+ ],
+ "pot_note": "Bread Modular RV09 footprint (pins 7.5 mm below the shaft on 2.5 mm pitch, bracket tabs 9.6 mm apart on the shaft line). User stock pots, as modules/audio-out: no threaded bushing, no nut, 16 mm knurled shaft above the body; 3D proxy hardware/8BIT.3dshapes/RV09_proxy.step (from audio-out). pot_shaft_offset_mm = shaft centre relative to the footprint origin at rotation 0. Rotation 0: pins below the shaft, pin 1 on the left (front view), so CW turns the wiper toward pin 3.",
+ "button": {
+  "ref": "SW1",
+  "footprint": "SW_PUSH_6mm_H7.3mm",
+  "side": "F",
+  "XY": [
+   7.95,
+   97.5
+  ],
+  "part": "Generic 6 x 6 mm THT tact switch, 4 pins, 7 mm tall (body 3.1 mm, tapered round stem 3.9 mm, \u00d83.4 to \u00d83.2), pins 6.5 x 4.5 mm, 0.7 mm legs; pins 1-2 and 3-4 are joined inside (along the 6.5 mm side)",
+  "note": "THT on the carrier F side (faces the panel), hand-soldered; the legs come through to B. Stock KiCad SW_PUSH_6mm_H7.3mm. Placed by the pad-pattern centre = stem centre, rotation 0: pad 1 pair (BUTTON) on the top row Y95.25, pad 2 pair (GND) Y99.75; legs X4.70 / X11.20. The panel rear is 3.0 mm above the stem top; a one-piece printed cap (panels/button-actuator) bridges it.",
+  "rot": 0
+ },
+ "leds": [
+  {
+   "ref": "D1",
+   "role": "MODE_LED (PA5)",
+   "XY": [
+    22.05,
+    97.5
+   ],
+   "rot": 90,
+   "note": "3 mm red THT on F, pads along Y centred on XY; right of the MODE button, above the GATE jack."
+  }
+ ],
+ "panel_hole_diameters_mm": {
+  "jack": 6.2,
+  "pot": 7.2,
+  "led": 3.2,
+  "button": 4.2
+ },
+ "stack_Z_mm": {
+  "datum": "Z0 = main PCB F.Cu surface, +Z toward the panel",
+  "jack_body_top": 8.9,
+  "panel_rear_seat": 10.0,
+  "pj301m12_thread": [
+   10.0,
+   14.51
+  ],
+  "pj366st_thread": [
+   11.0,
+   15.96
+  ],
+  "nut_thickness": 2.0,
+  "led_body_bottom": 6.3,
+  "led_body_height": 5.3,
+  "led_model_body_bottom": 3.0,
+  "led_note": "3 mm LED body (flange to dome) is 5.3 mm; body bottom at Z6.3 puts the dome flush with the 1.6 mm FR4 panel front (Z11.6) and 0.4 mm recessed in the 2.0 mm print. The stock KiCad LED_D3.0mm model already stands its flange at Z3.0, so the board model offset is +3.3 mm.",
+  "source": "Slices of the Bread Modular AudioJacks STEP models (PJ301M-12.step, PJ366ST.step); the library marks them 'Untested', so measure real jacks before committing the LED stand-off.",
+  "pot_note": "User RV09 (as modules/audio-out): body 6.8 mm nominal, 1 mm collar, shaft to Z22.8 (11.2 mm past the FR4 front). No bushing, no nut. Measure a real pot before ordering panels.",
+  "switch_body_top": 3.1,
+  "switch_stem_top": 7.0,
+  "switch_stem_D": 3.3,
+  "switch_note": "Measured SW1: 7.0 mm tall, body 3.1 mm, tapered stem 3.9 mm (\u00d83.4 at the body to \u00d83.2 at the top). switch_stem_D is the mean stem diameter in the socket grip zone (Z4.5..7.0: \u00d83.33..3.2)."
+ },
+ "power_header": {
+  "ref": "J4",
+  "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+  "side": "B",
+  "pin1_XY_mm": [
+   23.8,
+   90.5
+  ],
+  "pin_columns_X_mm": [
+   23.8,
+   26.34
+  ],
+  "pin_rows_Y_mm": [
+   90.5,
+   87.96,
+   85.42,
+   82.88,
+   80.34
+  ],
+  "orientation": "Upright at the right board edge (user, 2026-11-14: power connector at the side), rot 180 on B, as modules/12bit: odd pins on the inner column X23.8, even pins on X26.34; pins 1/2 (-12 V) at the bottom Y90.5, pins 9/10 (+12 V) at the top Y80.34. Courtyard X22.01..28.13 (1.37 mm from the right edge).",
+  "idc16_socket_envelope_mm": {
+   "X": [
+    20.67,
+    29.47
+   ],
+   "Y": [
+    68.91,
+    94.31
+   ],
+   "bottom_above_B_mm": 2.5
+  },
+  "idc_note": "A 16-pin cable plugs on aligned at pin 1 (red stripe = -12 V, at the bottom); positions 11-16 overhang upward over the board, never past an edge. Envelope = 2x8 socket (25.4 x 6.4 mm body, 3.81 mm beyond the end pin centres) plus a 1.2 mm key bump on either side. No THT lead under it: the RV2 pins end at Y65.9 (3.0 mm above), the LED pads start at Y95.33 (1.0 mm below). B-side SMD under it must stay <= 2 mm tall."
+ },
+ "back_side_tht": [
+  {
+   "ref": "J4",
+   "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+   "XY": [
+    25.07,
+    85.42
+   ],
+   "rot": 180,
+   "note": "Eurorack power, right edge, upright, rot 180 on B: pins 1/2 (-12 V) at the bottom"
+  },
+  {
+   "ref": "J5",
+   "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+   "XY": [
+    26.6,
+    41.0
+   ],
+   "rot": 0,
+   "note": "UPDI (pin 1 UPDI at the top, pin 2 GND), right edge between the CV jack and P2, hand-soldered on B"
+  }
+ ],
+ "smd_parking": {
+  "side": "B",
+  "origin_XY": [
+   37.0,
+   12.0
+  ],
+  "pitch_XY": [
+   11.0,
+   11.0
+  ],
+  "columns": 7,
+  "note": "tools/build_layout.py parks every SMD part here, off the right board edge, in reference order. They move onto the board group by group with the manual routing (root AGENTS.md); the routed native PCB then owns placement and copper (docs/mechanics.md lists the groups)."
+ },
+ "panel_labels": [
+  {
+   "text": "8BIT",
+   "XY": [
+    15.0,
+    8.0
+   ],
+   "size": 2.5
+  },
+  {
+   "text": "MIDI",
+   "XY": [
+    7.95,
+    11.6
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "CV",
+   "XY": [
+    22.05,
+    11.6
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "P1",
+   "XY": [
+    7.95,
+    30.3
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "P2",
+   "XY": [
+    22.05,
+    50.3
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "P3",
+   "XY": [
+    7.95,
+    70.3
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "MODE",
+   "XY": [
+    7.95,
+    92.1
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT",
+   "XY": [
+    7.95,
+    104.5
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "GATE",
+   "XY": [
+    22.05,
+    104.5
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "BIG MODULAR",
+   "XY": [
+    15.0,
+    117.6
+   ],
+   "size": 1.2
+  }
+ ],
+ "button_actuator": {
+  "source": "panels/button-actuator/build_button_actuator.py (FreeCAD, STEP + STL)",
+  "cap": {
+   "note": "one piece, printed socket-down; press-fits over the switch stem, its flange is held behind the panel, its tip passes the panel hole",
+   "socket_D": 3.4,
+   "socket_Z": [
+    4.5,
+    7.0
+   ],
+   "body_D": 7.0,
+   "body_Z": [
+    4.5,
+    8.5
+   ],
+   "tip_D": 3.6,
+   "tip_Z": [
+    8.5,
+    13.5
+   ]
+  },
+  "travel_note": "Switch travel ~0.25 mm. Flange 1.4 mm above the switch body, 1.5 mm below the panel rear (the 0.3 mm of rev 1 let the panel press the flange and hold the switch on); tip 1.9 mm (FR4 front Z11.6) / 1.5 mm (print front Z12.0) proud of the panel."
+ },
+ "lfo_panel": {
+  "note": "LFO variant of the 6HP panel (firmware/lfo, no MIDI) for the same S6 carrier: every hole of the main panel except the J1 MIDI jack and the RV3 (P3) shaft. J1 and RV3 are not fitted: the LFO firmware reads neither, and S6 needs no wire bridge (RV3 is only an ADC knob now). GATE stays: the LFO drives PA7 as a square at the LFO rate. P1/P2 stay where the carrier pots are.",
+  "omit_jacks": [
+   "J1"
+  ],
+  "omit_pots": [
+   "RV3"
+  ],
+  "labels": [
+   {
+    "text": "8BIT",
+    "XY": [
+     15.0,
+     8.0
+    ],
+    "size": 2.5
+   },
+   {
+    "text": "CV",
+    "XY": [
+     22.05,
+     11.6
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "RATE",
+    "XY": [
+     7.95,
+     30.3
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "WAVE",
+    "XY": [
+     22.05,
+     50.3
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "LFO",
+    "XY": [
+     7.95,
+     77.5
+    ],
+    "size": 2.5
+   },
+   {
+    "text": "REC",
+    "XY": [
+     7.95,
+     92.1
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "OUT",
+    "XY": [
+     7.95,
+     104.5
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "GATE",
+    "XY": [
+     22.05,
+     104.5
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "BIG MODULAR",
+    "XY": [
+     15.0,
+     117.6
+    ],
+    "size": 1.2
+   }
+  ]
+ },
+ "lfo_4hp_panel": {
+  "note": "LFO panel for the old 4HP S5/R4 carrier (the board before the 6HP S6, git ec1ebe8^; its own 4HP panels were replaced by the 6HP set). Maintainer direction 2026-11-23: same as the old 4HP LFO panel (firmware/lfo) but with the J1 MIDI jack hole, so a board with J1 fitted takes this panel; it replaces the old 4HP LFO panel (no MIDI hole, git ec1ebe8^ panels/front-pcb/8bit-lfo-panel.kicad_pcb). Hole positions are the old 4HP contract (control column X10.0, git ec1ebe8^ docs/geometry.json); RV3 (P3, the 4HP passive low-pass knob) stays omitted with LFO at its spot: without RV3 a wire from RV3 pin 3 to the wiper pad (pin 2) keeps the DAC path (as the knob fully CW, docs/mechanics.md). firmware/lfo reads no MIDI; the hole only fits the jack.",
+  "hp": 4,
+  "panel_mm": [
+   20.0,
+   128.5
+  ],
+  "holes": [
+   {
+    "ref": "RAIL_TOP",
+    "XY": [
+     12.58,
+     3.0
+    ],
+    "d": 3.2
+   },
+   {
+    "ref": "RAIL_BOTTOM",
+    "XY": [
+     12.58,
+     125.5
+    ],
+    "d": 3.2
+   },
+   {
+    "ref": "J1",
+    "role": "MIDI_IN_TS",
+    "XY": [
+     10.0,
+     17.5
+    ],
+    "d": 6.2
+   },
+   {
+    "ref": "J2",
+    "role": "CV_IN",
+    "XY": [
+     10.0,
+     30.0
+    ],
+    "d": 6.2
+   },
+   {
+    "ref": "J3",
+    "role": "AUDIO_OUT",
+    "XY": [
+     10.0,
+     100.0
+    ],
+    "d": 6.2
+   },
+   {
+    "ref": "RV1",
+    "role": "RATE (PA1)",
+    "XY": [
+     10.0,
+     43.5
+    ],
+    "d": 7.2
+   },
+   {
+    "ref": "RV2",
+    "role": "WAVE (PA2)",
+    "XY": [
+     10.0,
+     58.5
+    ],
+    "d": 7.2
+   },
+   {
+    "ref": "SW1",
+    "role": "REC button",
+    "XY": [
+     7.0,
+     87.0
+    ],
+    "d": 4.2
+   },
+   {
+    "ref": "D1",
+    "role": "MODE LED",
+    "XY": [
+     15.5,
+     87.0
+    ],
+    "d": 3.2
+   }
+  ],
+  "labels": [
+   {
+    "text": "8BIT",
+    "XY": [
+     10.0,
+     8.0
+    ],
+    "size": 2.5
+   },
+   {
+    "text": "MIDI",
+    "XY": [
+     10.0,
+     11.6
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "CV",
+    "XY": [
+     10.0,
+     24.3
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "RATE",
+    "XY": [
+     10.0,
+     36.3
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "WAVE",
+    "XY": [
+     10.0,
+     51.3
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "LFO",
+    "XY": [
+     10.0,
+     72.0
+    ],
+    "size": 2.5
+   },
+   {
+    "text": "REC",
+    "XY": [
+     7.0,
+     81.6
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "OUT",
+    "XY": [
+     10.0,
+     93.6
+    ],
+    "size": 1.2
+   },
+   {
+    "text": "BIG MODULAR",
+    "XY": [
+     10.0,
+     114.0
+    ],
+    "size": 1.2
+   }
+  ]
+ }
+}

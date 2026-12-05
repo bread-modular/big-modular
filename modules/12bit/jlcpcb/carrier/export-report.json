@@ -1,0 +1,51 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.6",
+  "board": "modules/12bit/hardware/12bit.kicad_pcb",
+  "schematic": "modules/12bit/hardware/12bit.kicad_sch",
+  "source_sha256": {
+    "modules/12bit/hardware/12bit.kicad_pcb": "ce4c084521aa777cf1d73a8e3afe2e72b1b85720f5d266f183ed587028879e5c",
+    "modules/12bit/hardware/12bit.kicad_sch": "232e340bb8f31662b5e082b019f1fc0950bf08adddfd9be5e98be498d6f727ba"
+  },
+  "layers": [
+    "F.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 2,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "bottom",
+  "include_through_hole": false,
+  "component_count": 48,
+  "bom_row_count": 25,
+  "excluded": {
+    "D1": "Not an SMD footprint (use --include-through-hole)",
+    "J1": "Not an SMD footprint (use --include-through-hole)",
+    "J2": "Not an SMD footprint (use --include-through-hole)",
+    "J3": "Not an SMD footprint (use --include-through-hole)",
+    "J4": "Not an SMD footprint (use --include-through-hole)",
+    "J5": "Not an SMD footprint (use --include-through-hole)",
+    "J6": "Not an SMD footprint (use --include-through-hole)",
+    "JP1": "Excluded from BOM",
+    "RV1": "Not an SMD footprint (use --include-through-hole)",
+    "RV2": "Not an SMD footprint (use --include-through-hole)",
+    "RV3": "Not an SMD footprint (use --include-through-hole)",
+    "SW1": "Not an SMD footprint (use --include-through-hole)"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "12bit-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

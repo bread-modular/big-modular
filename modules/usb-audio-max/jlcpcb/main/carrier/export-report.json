@@ -1,0 +1,61 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.6",
+  "board": "modules/usb-audio-max/hardware/usb-audio-max.kicad_pcb",
+  "schematic": "modules/usb-audio-max/hardware/usb-audio-max.kicad_sch",
+  "source_sha256": {
+    "modules/usb-audio-max/hardware/usb-audio-max.kicad_pcb": "2c595e599ab32ca41b97e372cdf4624a0dcef69aec9351a07e2ae4b96d586974",
+    "modules/usb-audio-max/hardware/usb-audio-max.kicad_sch": "eb25e7086fa1fa6b5af7925d90c0835580514554afae7f6fb2b1bd977740e374"
+  },
+  "layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 4,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "bottom",
+  "include_through_hole": false,
+  "component_count": 200,
+  "bom_row_count": 42,
+  "excluded": {
+    "J1": "Not an SMD footprint (use --include-through-hole)",
+    "J2": "Not an SMD footprint (use --include-through-hole)",
+    "J3": "Not an SMD footprint (use --include-through-hole)",
+    "J4": "Not an SMD footprint (use --include-through-hole)",
+    "J6": "Not an SMD footprint (use --include-through-hole)",
+    "J7": "Not an SMD footprint (use --include-through-hole)",
+    "J11": "Not an SMD footprint (use --include-through-hole)",
+    "J12": "Not an SMD footprint (use --include-through-hole)",
+    "J13": "Not an SMD footprint (use --include-through-hole)",
+    "J14": "Not an SMD footprint (use --include-through-hole)",
+    "J15": "Not an SMD footprint (use --include-through-hole)",
+    "J16": "Not an SMD footprint (use --include-through-hole)",
+    "J21": "Not an SMD footprint (use --include-through-hole)",
+    "J22": "Not an SMD footprint (use --include-through-hole)",
+    "J23": "Not an SMD footprint (use --include-through-hole)",
+    "J24": "Not an SMD footprint (use --include-through-hole)",
+    "J25": "Not an SMD footprint (use --include-through-hole)",
+    "J26": "Not an SMD footprint (use --include-through-hole)",
+    "J27": "Not an SMD footprint (use --include-through-hole)",
+    "J28": "Not an SMD footprint (use --include-through-hole)"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "usb-audio-max-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

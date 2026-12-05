@@ -1,0 +1,17 @@
+# Local research cache: copyrighted PDFs / extracted text / screenshots are not deliverables
+research/
+.history/
+__pycache__/
+*.pyc
+*-backups/
+*.kicad_prl
+*.lck
+~*.lck
+*.bak
+*.FCBak
+.DS_Store
+
+# Portable KiCad toolkit scratch evidence and explicitly optional router runtimes
+/opt/kicad-tools/integration.tmp/
+/opt/kicad-routing/work.tmp/
+/opt/kicad-routing/runtime.tmp/

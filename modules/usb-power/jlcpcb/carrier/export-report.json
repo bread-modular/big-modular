@@ -1,0 +1,45 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.6",
+  "board": "modules/usb-power/hardware/usb-power.kicad_pcb",
+  "schematic": "modules/usb-power/hardware/usb-power.kicad_sch",
+  "source_sha256": {
+    "modules/usb-power/hardware/usb-power.kicad_pcb": "9af7362164024cbf7633330342c507518941e1b95ca605212c8e2e1d4dfce567",
+    "modules/usb-power/hardware/usb-power.kicad_sch": "4c3512d82c8a66903d2e7b917938ddf9b1f514697861766c53a8bb51eba13500"
+  },
+  "layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 4,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "both",
+  "include_through_hole": true,
+  "component_count": 112,
+  "bom_row_count": 44,
+  "excluded": {
+    "C62": "Do not populate",
+    "C93": "Do not populate",
+    "D10": "Do not populate",
+    "J7": "Excluded from position files"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "usb-power-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

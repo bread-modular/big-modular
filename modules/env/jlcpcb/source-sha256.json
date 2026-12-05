@@ -1,0 +1,17 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "hardware/env.kicad_pcb": "52f17ccbf3eed8ac9d8f442d443a8e9ce4311f3786809310df5fede27cb3ea6b",
+    "hardware/env.kicad_pro": "e6d7ff817ec3c7e4d4445ad57061dafb8d49e9cdf08a747443d04f12220dd735",
+    "hardware/env.kicad_sch": "eb3fa31c7f3f6d209deac558c743ad29b7f79e2e7d762b6ab682ea261060289b",
+    "panels/front-pcb/env-panel.kicad_pcb": "b4fe51e87cda4470639b13283c55074fc8afb5f667741ba2e21b7f9c18e0ad52",
+    "panels/front-pcb/env-panel.kicad_pro": "6d22f07fec3e78d77b7bd951908fa575494a745a4fc166cf66ae9bb95dc45946"
+  },
+  "exports": {
+    "jlcpcb/carrier/env-gerbers.zip": "3e9949ffe9fa48b4c84b7b20d42c240c75b3f204aa742f06d11ec70b1d95c774",
+    "jlcpcb/carrier/bom.csv": "d9d6c8f81d05499dbfb1d9c9be7f30a16b63a73d6d5023b1d9be1f0272c4f8be",
+    "jlcpcb/carrier/positions.csv": "3c2af74cff0a2c74cf52f59264490c6568a3b8f4db62bbc564b3a248d1f4ec25",
+    "jlcpcb/panel/env-panel-gerbers.zip": "cb2f1719bb98a430ed1d009e85d42e70af9a8d89079afe6111911505214acf74"
+  }
+}

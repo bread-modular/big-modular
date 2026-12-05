@@ -1,0 +1,20 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "panels/front-pcb/blank-2hp.kicad_pcb": "134395b2ec95c47fbe4b9aa977ea4b9841d0d34a616bfd5119ed7ce289a3e169",
+    "panels/front-pcb/blank-2hp.kicad_pro": "1d6146404e8f9ccce0f5e6952dbdb0b3765c4d214c74a9b12869f1bf55e019ed",
+    "panels/front-pcb/blank-4hp.kicad_pcb": "5364bd4a2f491daa76f498d0fd5035b754f5912f4b064863ce991cd6f31ee38a",
+    "panels/front-pcb/blank-4hp.kicad_pro": "47eb75e2728ca5b941509bccfc092be912b0fa275fe3b4e4fa6f93e87677b2a4",
+    "panels/front-pcb/blank-6hp.kicad_pcb": "892be96656a55b654a07a81197134f020a681b920a0b801df0303f09bd805355",
+    "panels/front-pcb/blank-6hp.kicad_pro": "a03adddc2bb05a8a5653522e40aed01f167ba4154989491cc28d9c0219e01043",
+    "panels/front-pcb/blank-8hp.kicad_pcb": "6ad6ae4a746ebaa42a1b0a11a9b99d61de40d51f01a8990616ea3fe6954be929",
+    "panels/front-pcb/blank-8hp.kicad_pro": "f454e6b334ca683e782fba4f3deab6d1a0779557dfc07966c560f5e3f790b228"
+  },
+  "exports": {
+    "jlcpcb/blank-2hp/blank-2hp-gerbers.zip": "43bd3e0a18687f50bdaa9e0684d72e1532e10951cab8fe773535b4eb63d9824b",
+    "jlcpcb/blank-4hp/blank-4hp-gerbers.zip": "549458ccebb5c3178bb72c431da5cc10fbf31d7af340d8ee8f8ee8329b4377b3",
+    "jlcpcb/blank-6hp/blank-6hp-gerbers.zip": "b74d2c2668f5dbf5ec20b7de3e26eaf89402992219526f8835112102d48376c3",
+    "jlcpcb/blank-8hp/blank-8hp-gerbers.zip": "1a9cb7fc5d9db4532a43889fcfce2ea851bb6ec7dfe4305ff3483ec12b19ab7c"
+  }
+}

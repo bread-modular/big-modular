@@ -1,0 +1,17 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "hardware/hats.kicad_pcb": "c2fbb2875363de2ed7a791098a4948e7793c39e1224948b810962d782b87cda9",
+    "hardware/hats.kicad_pro": "cad493fa027ee853bf6ab1eb0a396917ac8aa634b70e5d8949e53bbabb643232",
+    "hardware/hats.kicad_sch": "45a6ba6fc924ea9e41cf1603f46ccee692433d00136da52af3e2f92388c185e4",
+    "panels/front-pcb/hats-panel.kicad_pcb": "702e99fbd0a017f3c4ad28926fbada3e13336d775277315a3fb0d2df55bd2b86",
+    "panels/front-pcb/hats-panel.kicad_pro": "1532ee8aea234b7885b42a7099ed9d474e1b50d3268b2cad903bf7292cccb1ea"
+  },
+  "exports": {
+    "jlcpcb/carrier/hats-gerbers.zip": "407d76cfb367d0179fa2f8ec87df910d1a66078c2702e8bbdb6d72a335f4788a",
+    "jlcpcb/carrier/bom.csv": "6e4de473674b3b97e631b0fa881c9570f2abe5e425738aaeebe2ef744e723f11",
+    "jlcpcb/carrier/positions.csv": "92e22421e76210223cdb0a207ed72caec3f32912160bd93d9b5900c9055ca2f6",
+    "jlcpcb/panel/hats-panel-gerbers.zip": "3a030b8f551d60126b06f612f8f98e3f14e629032de172047d222e2d751e6f34"
+  }
+}

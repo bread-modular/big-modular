@@ -1,0 +1,219 @@
+{
+  "bed_mm": 256.0,
+  "edge_margin_mm": 6.0,
+  "part_gap_mm": 8.0,
+  "pieces": 13,
+  "plates": {
+    "plate-1-thread-test": {
+      "pieces": 2,
+      "footprint_mm": [
+        67.5,
+        41.0
+      ],
+      "height_mm": 14.0,
+      "items": [
+        {
+          "part": "joint-bolt",
+          "bed_xy_mm": [
+            94.248,
+            107.5
+          ],
+          "size_mm": [
+            23.0,
+            41.0,
+            9.8
+          ]
+        },
+        {
+          "part": "joint-knob",
+          "bed_xy_mm": [
+            125.248,
+            109.0
+          ],
+          "size_mm": [
+            36.5,
+            38.0,
+            14.0
+          ]
+        }
+      ],
+      "sha256": "5fcd5963bfe659dc5f1495e7bf78cf8b5a0e96e9312c6548a98bd7c811615e8e"
+    },
+    "plate-2-screws-and-knobs": {
+      "pieces": 6,
+      "footprint_mm": [
+        143.01,
+        68.46
+      ],
+      "height_mm": 18.0,
+      "items": [
+        {
+          "part": "joint-bolt",
+          "bed_xy_mm": [
+            56.496,
+            93.769
+          ],
+          "size_mm": [
+            23.0,
+            41.0,
+            9.8
+          ]
+        },
+        {
+          "part": "joint-bolt",
+          "bed_xy_mm": [
+            87.496,
+            93.769
+          ],
+          "size_mm": [
+            23.0,
+            41.0,
+            9.8
+          ]
+        },
+        {
+          "part": "joint-knob",
+          "bed_xy_mm": [
+            118.496,
+            95.269
+          ],
+          "size_mm": [
+            36.5,
+            38.0,
+            14.0
+          ]
+        },
+        {
+          "part": "joint-knob",
+          "bed_xy_mm": [
+            163.0,
+            95.269
+          ],
+          "size_mm": [
+            36.5,
+            38.0,
+            14.0
+          ]
+        },
+        {
+          "part": "jaw-thumbscrew",
+          "bed_xy_mm": [
+            104.539,
+            142.769
+          ],
+          "size_mm": [
+            19.46,
+            19.46,
+            18.0
+          ]
+        },
+        {
+          "part": "jaw-thumbscrew",
+          "bed_xy_mm": [
+            132.0,
+            142.769
+          ],
+          "size_mm": [
+            19.46,
+            19.46,
+            18.0
+          ]
+        }
+      ],
+      "sha256": "d01eb0c97c078e50a1bd882c0bc5ac4a50fe14fee9b84cee583a4fcfe35d53c8"
+    },
+    "plate-3-jaws": {
+      "pieces": 2,
+      "footprint_mm": [
+        92.0,
+        98.6
+      ],
+      "height_mm": 23.6,
+      "items": [
+        {
+          "part": "jaw-left",
+          "bed_xy_mm": [
+            82.0,
+            78.7
+          ],
+          "size_mm": [
+            42.0,
+            98.6,
+            23.6
+          ]
+        },
+        {
+          "part": "jaw-right",
+          "bed_xy_mm": [
+            132.0,
+            78.7
+          ],
+          "size_mm": [
+            42.0,
+            98.6,
+            23.6
+          ]
+        }
+      ],
+      "sha256": "a8c536c5cde7fd70d45b5c4775e2b65b2e74591d0bbfb2bac553936b46ea579b"
+    },
+    "plate-4-swivel-bracket": {
+      "pieces": 1,
+      "footprint_mm": [
+        60.44,
+        60.44
+      ],
+      "height_mm": 46.0,
+      "items": [
+        {
+          "part": "swivel-bracket",
+          "bed_xy_mm": [
+            97.779,
+            97.779
+          ],
+          "size_mm": [
+            60.44,
+            60.44,
+            46.0
+          ]
+        }
+      ],
+      "sha256": "d039246ddf4433d3c9fe4b01955b0a9505316c5785f50360983ae44fe6487330"
+    },
+    "plate-5-link-and-rail": {
+      "pieces": 2,
+      "footprint_mm": [
+        240.0,
+        100.0
+      ],
+      "height_mm": 19.44,
+      "items": [
+        {
+          "part": "arm-link",
+          "bed_xy_mm": [
+            10.0,
+            78.0
+          ],
+          "size_mm": [
+            236.0,
+            46.0,
+            13.44
+          ]
+        },
+        {
+          "part": "head-rail",
+          "bed_xy_mm": [
+            8.0,
+            132.0
+          ],
+          "size_mm": [
+            240.0,
+            46.0,
+            19.44
+          ]
+        }
+      ],
+      "sha256": "2fdf223e1957ddd925c6496270d3cff92921e40e8cc3fe9e4fe7a960818ab427"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.6",
+  "board": "modules/vca-mix/hardware/vca-mix.kicad_pcb",
+  "schematic": "modules/vca-mix/hardware/vca-mix.kicad_sch",
+  "source_sha256": {
+    "modules/vca-mix/hardware/vca-mix.kicad_pcb": "e217cd7b1c0e4cd5a70f22d3902deafbc025ae1c4dc07878f2bdcd359a374ec3",
+    "modules/vca-mix/hardware/vca-mix.kicad_sch": "969a716e5bdea6d1c99af1f277295e905e20ea041abd89d350cf68d39d1e8e0f"
+  },
+  "layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 4,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "bottom",
+  "include_through_hole": false,
+  "component_count": 88,
+  "bom_row_count": 17,
+  "excluded": {
+    "J1": "Not an SMD footprint (use --include-through-hole)",
+    "J2": "Not an SMD footprint (use --include-through-hole)",
+    "J3": "Not an SMD footprint (use --include-through-hole)",
+    "J4": "Not an SMD footprint (use --include-through-hole)",
+    "J5": "Not an SMD footprint (use --include-through-hole)",
+    "J6": "Not an SMD footprint (use --include-through-hole)",
+    "J7": "Not an SMD footprint (use --include-through-hole)",
+    "J8": "Not an SMD footprint (use --include-through-hole)",
+    "J9": "Not an SMD footprint (use --include-through-hole)",
+    "J10": "Not an SMD footprint (use --include-through-hole)",
+    "J11": "Not an SMD footprint (use --include-through-hole)",
+    "RV1": "Not an SMD footprint (use --include-through-hole)",
+    "RV2": "Not an SMD footprint (use --include-through-hole)",
+    "RV3": "Not an SMD footprint (use --include-through-hole)",
+    "RV4": "Not an SMD footprint (use --include-through-hole)",
+    "RV5": "Not an SMD footprint (use --include-through-hole)",
+    "RV6": "Not an SMD footprint (use --include-through-hole)",
+    "U104": "Not an SMD footprint (use --include-through-hole)",
+    "U204": "Not an SMD footprint (use --include-through-hole)",
+    "U304": "Not an SMD footprint (use --include-through-hole)"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "vca-mix-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

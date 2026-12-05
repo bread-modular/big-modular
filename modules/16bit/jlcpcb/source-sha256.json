@@ -1,0 +1,17 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "hardware/16bit.kicad_pcb": "6cd79181fe31e8ef086e6763ae78a85823dc5f32978989a645055c619b7f2a05",
+    "hardware/16bit.kicad_pro": "c900706434bc85d82a08bdb539912c25897c19516f1e8bdc43f2ca29872212a0",
+    "hardware/16bit.kicad_sch": "2501429c498721b70116b66f9d2b8eb4c65f5a72295e18f49ad33dcbaef7fe73",
+    "panels/front-pcb/16bit-panel.kicad_pcb": "fd14071ee4575fb221dce21e3572d25a77be7228c677345d8a2118defc20e30d",
+    "panels/front-pcb/16bit-panel.kicad_pro": "da9d97ae5b440cca0097db590d1f6c90e41f6a2c02534180f7577e4164a57822"
+  },
+  "exports": {
+    "jlcpcb/carrier/16bit-gerbers.zip": "68c63582c75c19dcca72027c898d007dc5870795677ef6796e5c632eee6e990d",
+    "jlcpcb/carrier/bom.csv": "3089f990ca4386c2618233cfb135af16737938970906aea94451c4f9674a5374",
+    "jlcpcb/carrier/positions.csv": "90e3f46a036d1097d3410091a92ecaab92dc3de5c54df46e916c1aea34b11cbc",
+    "jlcpcb/panel/16bit-panel-gerbers.zip": "668f0c1498c6d84e71d2ddd0424c8a57e02bc43e7b549fcdc6a0672b2a6054b4"
+  }
+}

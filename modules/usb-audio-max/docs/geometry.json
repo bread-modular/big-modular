@@ -1,0 +1,625 @@
+{
+ "revision": "S3 / R2, 12HP (2026-11-20, clock link: CLK OUT J6 / CLK IN J7; the 10HP S2 / R1 layout is kept, with 5.05 mm of board and panel added on each side, so the jack grid and the USB-C stay centred; link parts placed and routed by hand, the U4 clock buffer group and two ADC bridges re-routed to pass the four link lines, clock_link.routing). Two boards: carrier (jack board, 4 layers) and MCU board (4 layers, unchanged) stacked on the carrier F side on 2.54 mm strips, as modules/usb-audio. Both boards are placed and routed by hand: tools/build_layout.py is not rerun. Two M3x10 F-F hex standoffs MS1/MS2 beside the MCU board (mount_standoffs), coaxial panel holes H20/H21.",
+ "frame": "Panel frame: origin at the panel upper-left corner seen from the front, X across (right), Y down, mm. KiCad sheet position = kicad_origin + panel XY, for the carrier, the MCU board and the panel. The carrier F side faces the panel; the MCU board sits on the carrier F side with its own F side facing the panel, so both KiCad top views equal the front view (no mirroring).",
+ "kicad_origin_mm": [
+  94.95,
+  50.0
+ ],
+ "hp": 12,
+ "panel_mm": [
+  60.6,
+  128.5
+ ],
+ "panel_pcb_thickness_mm": 1.6,
+ "rail_holes_mm": [
+  [
+   12.58,
+   3.0,
+   3.2
+  ],
+  [
+   53.22,
+   3.0,
+   3.2
+  ],
+  [
+   12.58,
+   125.5,
+   3.2
+  ],
+  [
+   53.22,
+   125.5,
+   3.2
+  ]
+ ],
+ "rail_note": "Doepfer A-100 12HP: 60.6 mm wide; holes X12.58 (the Doepfer X7.5 moved 1HP right) and X12.58 + 8 x 5.08 = 53.22 (= Doepfer X7.5 + (HP - 3) x 5.08), both on the 2HP case spacer grid (mechanical/case/tools/build_case.py). Skiff rails: clear Y8.0..120.5.",
+ "rail_clear_gap_Y_mm": [
+  8.0,
+  120.5
+ ],
+ "hp_decision": "12HP (user 2026-11-19: clock link as modules/multi-mix, 12HP if needed, every socket centred). 10HP was the S2 size (fit study in docs/research.md section 5); its free pockets on B (17 x 7, 10 x 6, 8 x 6 mm) do not take two 2x5 headers and 21 link parts. At 12HP each side gains a 5.05 mm strip: the 2x5 headers stand upright in the strips beside the IN jacks and the link logic sits above them.",
+ "main_pcb": {
+  "outline_mm": [
+   0.5,
+   9.25,
+   60.1,
+   119.25
+  ],
+  "thickness_mm": 1.6,
+  "copper_layers": 4,
+  "note": "59.6 x 110.0 mm, 0.5 mm inside the 60.6 mm panel each side and 1.25 mm inside the rail gap at each end. Held by the 14 jack nuts and the two standoffs; the MCU board hangs on it. All SMD on B (single-sided assembly)."
+ },
+ "mcu_pcb": {
+  "outline_mm": [
+   15.8,
+   10.0,
+   44.8,
+   39.55
+  ],
+  "thickness_mm": 1.6,
+  "copper_layers": 4,
+  "note": "29.0 x 29.55 mm: the modules/usb-audio MCU board outline (R1/R2) and strip/USB-C positions, centred on the panel. All SMD on F (one assembly side), facing the panel. Unchanged by the 12HP carrier (same board, same files)."
+ },
+ "stack_Z_mm": {
+  "datum": "Z0 = carrier F.Cu, +Z toward the panel",
+  "panel_rear_seat": 10.0,
+  "note": "PJ301M-12 boss top = panel rear (as modules/usb-audio).",
+  "header_plastic": 2.5,
+  "mcu_board_bottom": 2.5,
+  "mcu_board_top": 4.1,
+  "usbc_height_above_mcu_board": 8.8,
+  "usbc_top": 12.9,
+  "panel_front": 11.6,
+  "usbc_proud_of_panel_front": 1.3,
+  "usbc_note": "As modules/usb-audio: the USB-C mouth must be no more than ~0.3 mm behind the panel front or the plug cannot seat; HRO TYPE-C-31-D-15 (8.8 mm) on a 1.6 mm MCU board on 2.5 mm header plastic puts it 1.3 mm proud of the 1.6 mm FR4 panel."
+ },
+ "jack_rotation_deg": 0,
+ "jack_columns_X_mm": [
+  12.05,
+  30.3,
+  48.55
+ ],
+ "jack_rows_Y_mm": [
+  46.3,
+  62.25,
+  78.2,
+  94.15,
+  110.1
+ ],
+ "jacks": [
+  {
+   "ref": "J11",
+   "role": "IN1",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    12.05,
+    46.3
+   ]
+  },
+  {
+   "ref": "J12",
+   "role": "IN2",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    30.3,
+    46.3
+   ]
+  },
+  {
+   "ref": "J13",
+   "role": "IN3",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    48.55,
+    46.3
+   ]
+  },
+  {
+   "ref": "J14",
+   "role": "IN4",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    12.05,
+    62.25
+   ]
+  },
+  {
+   "ref": "J15",
+   "role": "IN5",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    30.3,
+    62.25
+   ]
+  },
+  {
+   "ref": "J16",
+   "role": "IN6",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    48.55,
+    62.25
+   ]
+  },
+  {
+   "ref": "J21",
+   "role": "OUT1",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    12.05,
+    78.2
+   ]
+  },
+  {
+   "ref": "J22",
+   "role": "OUT2",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    30.3,
+    78.2
+   ]
+  },
+  {
+   "ref": "J23",
+   "role": "OUT3",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    48.55,
+    78.2
+   ]
+  },
+  {
+   "ref": "J24",
+   "role": "OUT4",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    12.05,
+    94.15
+   ]
+  },
+  {
+   "ref": "J25",
+   "role": "OUT5",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    30.3,
+    94.15
+   ]
+  },
+  {
+   "ref": "J26",
+   "role": "OUT6",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    48.55,
+    94.15
+   ]
+  },
+  {
+   "ref": "J27",
+   "role": "OUT7",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    12.05,
+    110.1
+   ]
+  },
+  {
+   "ref": "J28",
+   "role": "OUT8",
+   "part": "QingPu WQP-PJ301M-12",
+   "XY": [
+    30.3,
+    110.1
+   ]
+  }
+ ],
+ "layout_note": "User brief 2026-11-06: USB-C at the top (as modules/usb-audio); three columns, IN 1-6 in two rows of three, OUT 1-8 in three rows below, reading order; the ninth spot (bottom right) is empty on the panel and holds the power header on the back. 12HP (2026-11-19): the same grid, centred: columns X12.05 / X30.3 / X48.55 (12.05 mm from both panel edges, 18.25 mm pitch); rows Y46.3 / 62.25 / 78.2 / 94.15 / 110.1 (15.95 mm pitch). The 5.05 mm strips left and right of the 10HP layout hold the clock-link headers and logic (clock_link).",
+ "panel_hole_diameters_mm": {
+  "jack": 6.2
+ },
+ "usb_slot": {
+  "XY": [
+   30.3,
+   16.75
+  ],
+  "size_mm": [
+   11.0,
+   5.2
+  ],
+  "note": "Obround NPTH slot for the receptacle shell (8.94 x 3.16 mm) with ~0.27 mm clearance a side, as modules/usb-audio; the shell passes through and stands 1.3 mm proud. User 2026-11-19: extended 1.5 mm downwards (was 9.5 x 3.7 at Y16; top edge kept at Y14.15, bottom Y17.85 -> Y19.35), so it is now 0.27 mm above and ~1.77 mm below the shell. 2026-11-23 (fab review of modules/32bit, same slot): 9.5 -> 11.0 mm wide, same centre, top and bottom edge. At 9.5 the slot's R2.6 ends cut 0.034 mm into the shell's rounded upper corners (R1.58, nominal); at 11.0 the end circles sit over the shell's end circles, 0.27 mm clear round the upper half."
+ },
+ "carrier_headers": [
+  {
+   "ref": "J2",
+   "footprint": "PinHeader_1x10_P2.54mm_Vertical",
+   "pin1_XY": [
+    18.7,
+    13.0
+   ],
+   "side": "F"
+  },
+  {
+   "ref": "J3",
+   "footprint": "PinHeader_1x10_P2.54mm_Vertical",
+   "pin1_XY": [
+    41.9,
+    13.0
+   ],
+   "side": "F"
+  }
+ ],
+ "mcu_parts": [
+  {
+   "ref": "J102",
+   "footprint": "PinHeader_1x10_P2.54mm_Vertical",
+   "pin1_XY": [
+    18.7,
+    13.0
+   ],
+   "side": "F",
+   "note": "same holes as carrier J2"
+  },
+  {
+   "ref": "J103",
+   "footprint": "PinHeader_1x10_P2.54mm_Vertical",
+   "pin1_XY": [
+    41.9,
+    13.0
+   ],
+   "side": "F",
+   "note": "same holes as carrier J3"
+  },
+  {
+   "ref": "J101",
+   "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-D-15_Vertical",
+   "XY": [
+    30.3,
+    16.0
+   ],
+   "rot": 90,
+   "side": "F"
+  }
+ ],
+ "reserved_zones_mcu": [
+  {
+   "what": "U101 LQFP-64 (modules/usb-audio R2 spot: centre X30.3 Y31.75)",
+   "X": [
+    23.55,
+    37.05
+   ],
+   "Y": [
+    25.0,
+    38.5
+   ]
+  }
+ ],
+ "back_side_parts": [
+  {
+   "ref": "J1",
+   "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+   "XY": [
+    50.05,
+    110.1
+   ],
+   "rot": 180,
+   "band": "Eurorack power in the empty ninth jack spot (bottom right), vertical, pin 1 (-12 V) at the bottom row. THT, B side"
+  },
+  {
+   "ref": "J4",
+   "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+   "XY": [
+    10.05,
+    19.1
+   ],
+   "rot": 0,
+   "band": "SWD (WCH-LinkE): pin 1 +3V3 at the top (Y19.1), B side, top-left beside J2 (SWDIO/SWCLK on J2.3/J2.4), below the MS1 standoff (moved down 5.1 with the standoff batch); tails on F clear of the MCU board"
+  },
+  {
+   "ref": "SW1",
+   "footprint": "K2-1808SN-A4SW-01",
+   "XY": [
+    10.595,
+    30.55
+   ],
+   "rot": 0,
+   "band": "RESET, B side, below J4 (NRST on J2.5)"
+  },
+  {
+   "ref": "SW2",
+   "footprint": "K2-1808SN-A4SW-01",
+   "XY": [
+    10.595,
+    34.55
+   ],
+   "rot": 0,
+   "band": "BOOT, B side, below RESET (BOOT0 on J2.6)"
+  }
+ ],
+ "power_header": {
+  "ref": "J1",
+  "pin1_XY_mm": [
+   48.78,
+   115.18
+  ],
+  "column_X_mm": [
+   48.78,
+   51.32
+  ],
+  "idc16_socket_envelope_mm": {
+   "X": [
+    46.25,
+    53.85
+   ],
+   "Y": [
+    93.59,
+    118.99
+   ],
+   "bottom_above_B_mm": 2.5
+  },
+  "idc_note": "A 16-pin cable plugs on aligned at pin 1 (red stripe = -12 V, at the bottom); positions 11-16 overhang upward over the OUT6 jack tails, 2.5 mm above B (SMD under it must stay below 2.5 mm)."
+ },
+ "panel_labels": [
+  {
+   "text": "USB AUDIO MAX",
+   "XY": [
+    30.3,
+    9.4
+   ],
+   "size": 2.0
+  },
+  {
+   "text": "USB",
+   "XY": [
+    30.3,
+    20.8
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "IN 1",
+   "XY": [
+    12.05,
+    40.2
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "IN 2",
+   "XY": [
+    30.3,
+    40.2
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "IN 3",
+   "XY": [
+    48.55,
+    40.2
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "IN 4",
+   "XY": [
+    12.05,
+    56.15
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "IN 5",
+   "XY": [
+    30.3,
+    56.15
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "IN 6",
+   "XY": [
+    48.55,
+    56.15
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 1",
+   "XY": [
+    12.05,
+    72.1
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 2",
+   "XY": [
+    30.3,
+    72.1
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 3",
+   "XY": [
+    48.55,
+    72.1
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 4",
+   "XY": [
+    12.05,
+    88.05
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 5",
+   "XY": [
+    30.3,
+    88.05
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 6",
+   "XY": [
+    48.55,
+    88.05
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 7",
+   "XY": [
+    12.05,
+    104.0
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "OUT 8",
+   "XY": [
+    30.3,
+    104.0
+   ],
+   "size": 1.2
+  },
+  {
+   "text": "BIG\nMODULAR",
+   "XY": [
+    48.55,
+    110.1
+   ],
+   "size": 1.2
+  }
+ ],
+ "parking": {
+  "origin_XY": [
+   68.1,
+   10.0
+  ],
+  "gap_mm": 1.5,
+  "column_height_mm": 110.0
+ },
+ "mount_standoffs": {
+  "refs": [
+   "MS1",
+   "MS2"
+  ],
+  "XY_mm": [
+   [
+    10.05,
+    13.75
+   ],
+   [
+    50.55,
+    13.75
+   ]
+  ],
+  "panel_hole_refs": [
+   "H20",
+   "H21"
+  ],
+  "length_mm": 10.0,
+  "hex_af_mm": 5.5,
+  "thread": "M3 female both ends",
+  "carrier_hole_d_mm": 3.2,
+  "panel_hole_d_mm": 3.2,
+  "F_courtyard_R_mm": 3.3,
+  "carrier_B_keepout_R_mm": 3.4,
+  "panel_bolt_head_R_mm": 2.75,
+  "hardware": "per standoff: 1 x M3 F-F hex standoff 10 mm, 2 x M3x6 pan/button head (ISO 7380), as modules/4mix. Not M3x8: two M3x8 would meet inside a through-tapped 10 mm standoff.",
+  "note": "User 2026-11-08: two M3 hex standoffs at the top beside the USB-C port so pushing the plug does not move the carrier (modules/usb-audio needed a printed brace); the first try beside the strips at Y35.4 was rejected (user: on the top, around the USB port). Carrier F to panel rear is 10 mm (stack_Z_mm), so each standoff is coaxial: carrier hole = panel hole. Mirror images about the panel centre (10HP: X25.25, as high / far out as the 1 mm edge keep-out allowed; 12HP 2026-11-19: kept with the routed copper at X10.05 / X50.55, 10.05 mm from each panel edge, the new 5.05 mm strips are outside them), level with the USB-C (Y16): the hex (corners R3.18) clears the MCU board outline (X15.8..44.8) by >= 2.5 mm, the panel bolt heads (R2.75) sit between the rail band and the IN labels. No F copper inside R3.3 and no B copper inside R3.5; In1/In2 planes are cut by the NPTH only. Carrier footprints: board-only, empty Reference + MechanicalID MS1/MS2 (shared parity: mechanical), NPTH 3.2, F courtyard R3.3, B courtyard R3.4 (M3 head R2.85), 3D model standoff-m3x10.step from modules/4mix. Placed on the routed carrier by research/route/c_b30_standoffs_top.py: J4 SWD down 5.1, SW1/SW2 down, Y1 right 1.0 with C29 upright, C28 to the +3V3_C via by J2; buck core (L1 U2 C6 C7 C8 R3 R4 R5 R20) down 2.3 with its copper, C9/C10 left 0.5, C5 under C10, C4 left of L1, R13 upright by J3, FB2 below the core."
+ },
+ "kicad_origin_note": "12HP: the origin moved 5.05 mm left (was [100.0, 50.0] at 10HP) instead of moving the routed copper, so every KiCad sheet coordinate of the 10HP carrier, MCU board and panel is unchanged and every panel-frame X in this file is the 10HP value + 5.05.",
+ "clock_link": {
+  "note": "S3 (user 2026-11-19): the modules/multi-mix clock link, same circuit, pinout and ribbon. Two unshrouded 2x5 2.54 mm pin headers upright on B in the 12HP side strips beside the IN 1-3 jack row, level with each other; pin 1 at the top in the column nearer the panel right edge (as modules/multi-mix J6/J7). CLK OUT on the left edge, CLK IN on the right edge, so a clock slave sits to the left of its master. Not keyed (a 2x5 box header is 8.8 mm wide and does not fit the 5.05 mm strip beside the jack bodies): safety is the pinout (docs/research.md section 8).",
+  "headers": [
+   {
+    "ref": "J6",
+    "role": "CLK OUT",
+    "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+    "side": "B",
+    "pin1_XY": [
+     5.94,
+     41.0
+    ],
+    "column_X_mm": [
+     3.4,
+     5.94
+    ],
+    "rows_Y_mm": [
+     41.0,
+     43.54,
+     46.08,
+     48.62,
+     51.16
+    ]
+   },
+   {
+    "ref": "J7",
+    "role": "CLK IN",
+    "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+    "side": "B",
+    "pin1_XY": [
+     57.2,
+     41.0
+    ],
+    "column_X_mm": [
+     54.66,
+     57.2
+    ],
+    "rows_Y_mm": [
+     41.0,
+     43.54,
+     46.08,
+     48.62,
+     51.16
+    ]
+   }
+  ],
+  "idc10_socket_envelope_mm": {
+   "J6": {
+    "X": [
+     0.87,
+     8.47
+    ],
+    "Y": [
+     37.19,
+     54.97
+    ]
+   },
+   "J7": {
+    "X": [
+     52.13,
+     59.73
+    ],
+    "Y": [
+     37.19,
+     54.97
+    ]
+   },
+   "bottom_above_B_mm": 2.5
+  },
+  "idc_note": "10-way IDC socket 7.6 x 17.78 mm centred on the pins, 2.5 mm above B: inside the 60.6 mm panel width (0.87 mm each side). Its overhang past the pin rows covers only 0603 parts (0.55 mm high, 1.9 mm under the socket): R82 / R72 above J6, R70 and the top pad row of U12 (SC-70, 1.1 mm high) below it; R75 / R83 above J7 and R77 / R78 below it. J6: 0.69 mm below SW2 BOOT. The ribbon leaves sideways towards the neighbouring module.",
+  "parts": {
+   "frame": "panel frame (KiCad sheet - kicad_origin), part centres, all on B",
+   "west_strip": "X0.5..8: U11 SCKI mux, U14 (SCKI repeater + LINK_N buffer for ADR1), D3, R84, R60, R72, R76, R82, C44, C47 above J6 (Y22..38); U12 BCK / LRCK repeaters, R70, R71, C45 below J6 (Y53.6..57.8)",
+   "east_block": "U13 link receivers at X49.85 Y36.75 (pins 8-7-6-5 west, 1-2-3-4 east), R74 west of it (X45.5 Y37.6), R75 east (X54.8 Y37.1), C46 north (X47.85 Y34.25), R83 above J7.1 (X57.2 Y37.6), pull-downs R77 / R78 below J7 (Y54.2)",
+   "u4_group": "U4 clock buffer 0.64 mm south of its S2 spot (centre X39.65 Y39.94), C30 below R11 (X39.35 Y44.15); R11 / R12 unchanged"
+  },
+  "routing": {
+   "band": "B.Cu between the codec and the IN 1-3 jack row, north to south: CLKI_SCKI Y37.5, LINK_N Y37.9, LRCK_B Y38.3, BCK_B Y38.7 (X14.65..36.3). ADC_IN1 B bridge moved to Y39.4 and ADC_IN5 B bridge to Y36.85 for the pinch at X22.45..25.55",
+   "east": "CLKI_SCKI / CLKI_BCK / CLKI_LRCK leave J7 on F (X53.45 / 53.05 / 52.65) and cross the receiver block on F, one via each; BCK_C: R74 -> B Y38.3 -> via X41.65 Y38.3 -> F under U4 -> via at U4.1; LRCK_C: R75 -> B Y39.1 -> via at U4.3",
+   "west": "BCK_B X10.15 / LRCK_B X9.75 south between J6 and the IN 1 jack to U12 (LRCK_B under the U12 body to pin 3); LINK_N via X13.05 Y37.9 and CLKI_SCKI via X8.45 Y37.25 to F, into the strip to vias X3.55 Y29.6 (LINK_N trunk) and X2.35 Y28.05 (R76 / U11.1)",
+   "in2": "+3V3_C island P3V3C_In2_U4: U4 patch X37.05..41.05 Y35.8..43.7 + strip Y36.9..38.6 to X49.05 + tab X46.45..49.05 Y32.9..36.9 (U13 / C46 supply via X48.65 Y33.35); +5VA, +12V_F and both +3V3_C islands one piece each",
+   "counts": "253 vias, none in SMD pads; no tracks on In1 / In2; In1 GND one piece + 10 spoke-tied fragments (8 as S2 at the jack TN / S pads and J1, 2 inside J6 / J7 between the ground pins)"
+  },
+  "silk": "B.SilkS 0.8 mm, upright beside the headers: 'CLK OUT - NOT POWER' right of J6 (X8.8), 'CLK IN - NOT POWER' left of J7 (X51.75); pin 1 (red wire) = square pad + silk corner + a filled triangle pointing at it with a '1' (1.0 mm), outside the header body and the IDC socket: east of J6 pin 1 (triangle X7.85..8.75, 'CLK OUT' text moved 3.3 mm down for it), between J7 pin 1 and the east edge (X58.85..59.6, 0.45 mm from the edge)"
+ }
+}

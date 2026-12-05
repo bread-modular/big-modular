@@ -1,0 +1,57 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.6",
+  "board": "modules/mcc/hardware/mcc.kicad_pcb",
+  "schematic": "modules/mcc/hardware/mcc.kicad_sch",
+  "source_sha256": {
+    "modules/mcc/hardware/mcc.kicad_pcb": "68fa5b80d353423f6c3291b70dc06557a05c9e6712f1e769729a04d91fb602b5",
+    "modules/mcc/hardware/mcc.kicad_sch": "3071429902812b74a6de5574a5ab26794f905b695be2f35be41cfc75f15703eb"
+  },
+  "layers": [
+    "F.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 2,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "bottom",
+  "include_through_hole": false,
+  "component_count": 50,
+  "bom_row_count": 23,
+  "excluded": {
+    "D4": "Not an SMD footprint (use --include-through-hole)",
+    "D5": "Not an SMD footprint (use --include-through-hole)",
+    "D6": "Not an SMD footprint (use --include-through-hole)",
+    "J1": "Not an SMD footprint (use --include-through-hole)",
+    "J2": "Not an SMD footprint (use --include-through-hole)",
+    "J3": "Not an SMD footprint (use --include-through-hole)",
+    "J4": "Not an SMD footprint (use --include-through-hole)",
+    "J11": "Not an SMD footprint (use --include-through-hole)",
+    "J12": "Not an SMD footprint (use --include-through-hole)",
+    "J13": "Not an SMD footprint (use --include-through-hole)",
+    "J14": "Not an SMD footprint (use --include-through-hole)",
+    "JP1": "Excluded from BOM",
+    "JP2": "Excluded from BOM",
+    "RV1": "Not an SMD footprint (use --include-through-hole)",
+    "RV2": "Not an SMD footprint (use --include-through-hole)",
+    "RV3": "Not an SMD footprint (use --include-through-hole)",
+    "RV4": "Not an SMD footprint (use --include-through-hole)",
+    "SW1": "Not an SMD footprint (use --include-through-hole)"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "mcc-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}

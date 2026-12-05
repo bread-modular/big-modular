@@ -1,0 +1,17 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_cli": "10.0.6",
+  "sources": {
+    "hardware/drive.kicad_pcb": "26de1c957df5976c27f19bb67ddc247dd3879a100199718ac35ae82c07ab763e",
+    "hardware/drive.kicad_pro": "45937dcca1acdfb53c1e0e721106636510b2e105366d28807bcac30bb212ba5e",
+    "hardware/drive.kicad_sch": "b2b602ca74d829630763e5ac36a94ca05e0e6a61a236aa1b64bbd114fab61597",
+    "panels/front-pcb/drive-panel.kicad_pcb": "9fccd7b1304cfd0bf460bd952ffdfab20cde6a0e766ccf98df02c8d9df338bb6",
+    "panels/front-pcb/drive-panel.kicad_pro": "90b53ff2378bce697dd4cf319fa5ff631d50b861f4df06b1016e2b6488073412"
+  },
+  "exports": {
+    "jlcpcb/carrier/drive-gerbers.zip": "4ce2f8f38147148a994475e80987e279a4e201d3af51fd36f1fd824ced4917ea",
+    "jlcpcb/carrier/bom.csv": "a1179ebece1700adb2552dce6ced24be45f98fb805a955ad6c1df6853769c4f5",
+    "jlcpcb/carrier/positions.csv": "e4bc04d01a2cf23c819da9c1fdb558d02d73e0ebb0cd7e7b39f8098f0fea7664",
+    "jlcpcb/panel/drive-panel-gerbers.zip": "bacda3033aa9f259bfefe561c7541a7595176615675cbebb8db90bc7cfc61d87"
+  }
+}

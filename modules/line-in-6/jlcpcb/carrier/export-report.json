@@ -1,0 +1,64 @@
+{
+  "generator": "bread-modular/kicad-jlcpcb",
+  "kicad_version": "10.0.8",
+  "board": "modules/line-in-6/hardware/line-in-6.kicad_pcb",
+  "schematic": "modules/line-in-6/hardware/line-in-6.kicad_sch",
+  "source_sha256": {
+    "modules/line-in-6/hardware/line-in-6.kicad_pcb": "7c0ef658c2d49e8cec9ecff997d74b5736830f38c86155cb8cc60416b0cacb73",
+    "modules/line-in-6/hardware/line-in-6.kicad_sch": "e78766df1d00208abc97acff5a7a37cddb0c6cd21bd66d359482d15b69c39ada"
+  },
+  "layers": [
+    "F.Cu",
+    "B.Cu",
+    "F.Mask",
+    "B.Mask",
+    "F.SilkS",
+    "B.SilkS",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+  ],
+  "copper_layer_count": 2,
+  "origin": "KiCad drill/place origin",
+  "units": "mm",
+  "side": "top",
+  "include_through_hole": false,
+  "component_count": 129,
+  "bom_row_count": 15,
+  "excluded": {
+    "J1": "Not an SMD footprint (use --include-through-hole)",
+    "J2": "Not an SMD footprint (use --include-through-hole)",
+    "J3": "Not an SMD footprint (use --include-through-hole)",
+    "J102": "Excluded from BOM",
+    "J202": "Excluded from BOM",
+    "J302": "Excluded from BOM",
+    "J402": "Excluded from BOM",
+    "J502": "Excluded from BOM",
+    "J602": "Excluded from BOM",
+    "J701": "Excluded from BOM",
+    "J801": "Excluded from BOM",
+    "JP101": "Excluded from BOM",
+    "JP102": "Excluded from BOM",
+    "JP201": "Excluded from BOM",
+    "JP202": "Excluded from BOM",
+    "JP301": "Excluded from BOM",
+    "JP302": "Excluded from BOM",
+    "JP401": "Excluded from BOM",
+    "JP402": "Excluded from BOM",
+    "JP501": "Excluded from BOM",
+    "JP502": "Excluded from BOM",
+    "JP601": "Excluded from BOM",
+    "JP602": "Excluded from BOM",
+    "JP701": "Excluded from BOM",
+    "JP801": "Excluded from BOM"
+  },
+  "missing_part_numbers": [],
+  "warnings": [
+    "Export is not a DRC or assembly approval: refill zones and save before export; review Gerbers, holes, part matches, centroids and rotations in JLCPCB's preview."
+  ],
+  "files": [
+    "line-in-6-gerbers.zip",
+    "bom.csv",
+    "positions.csv"
+  ]
+}
