@@ -5,6 +5,10 @@ Module paths are module-relative.
 
 ## Current state
 
+- **The original S3 has the best noise handling, despite being the simplest (user, 2026-12-07)**: the CS4272
+  of S4 did not fix the noise, which comes mostly from `master`; the software fixes (master 0.6.0: idle `spin`,
+  parallel-bus expander) cure most of it on the original S3. By ear on the user's S3 board, not measured on S3
+  (the bench figures below are from S4). Noted in `README.md` (versions table) and `Code.md` (S3).
 - **The built S3 board is the bare-chip S3 (user, 2026-12-07: "it's the ESP32 chip version. Not the wroom")**:
   the restored `hardware/s3/` (commit `ea2fb5e`, 2026-11-15; no hardware change until the S4 commit `ccb3bfc`)
   is the board in the user's rack, so S2 (WROOM-1U) is not restored. On it the bare-chip circuit boots from

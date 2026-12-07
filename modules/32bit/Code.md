@@ -37,6 +37,9 @@ were left as they were, so a rerun reproduces the current files.
 - **This is the built board** (user, 2026-12-07: "it's the ESP32 chip version. Not the wroom"): commit `ea2fb5e`
   (2026-11-15), unchanged until `ccb3bfc`. It boots from U2 at 40 MHz and takes firmware over USB-C (runs
   master 0.6.0); PSRAM not exercised by master.
+- **Best noise handling of the three, though the simplest** (user, 2026-12-07): the CS4272 of S4 did not fix
+  the noise (it comes mostly from `master`), master 0.6.0's software fixes (idle `spin`, parallel-bus expander)
+  cure most of it on S3. By ear on the built board, not measured on S3.
 - Its old contract is in git history (`Code.md` before commit `ccb3bfc`).
 
 ## ES1 (S3 + own codec supply and clock)
