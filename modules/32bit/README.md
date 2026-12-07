@@ -16,6 +16,12 @@ systems; the reason for the codec change is in `docs/research.md` section 9.
 | `s3` | The original one-board ES8388 design (MIDI in, 2 audio + 2 CV in, back USB-C) | `./flash.sh s3 master` (also polysynth, fxrack) | Built (the bare ESP32-S3 chip version, not the WROOM S2); runs master 0.6.0, "way way better" by ear than 0.4.2 (user, 2026-12-07) |
 | `es1` | S3 with its own codec supply and codec clock | `./flash.sh es1 ...` | Exported, not built |
 
+**Noise: the original S3 handles it best (user, 2026-12-07)**, although it is the simplest of the three
+(one board, ES8388 on the shared +3V3, MCLK from the ESP32-S3). The CS4272 of S4 did not fix the noise: most
+of it comes from `master` (chain gain, busy-CPU block-rate tones), and the software fixes in master 0.6.0
+(idle `spin`, the parallel-bus expander) cure most of it on S3. By ear on the user's S3 board; the bench
+figures in `firmware/README.md` are from S4.
+
 **ES1 variant (2026-11-23, `hardware/es1/`, `docs/research.md` section 10):** the S3 board (ES8388, MIDI in,
 2 audio + 2 CV in, back USB-C) with its own codec supply (LP5907 from +5V) and its own codec clock (11.2896 MHz
 oscillator, ES8388 = I2S master), to build next to S4 and compare. Firmware: `BOARD=es1 ./compile.sh ...`.
