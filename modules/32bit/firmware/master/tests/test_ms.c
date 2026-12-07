@@ -823,6 +823,95 @@ static void test_parallel(void) {
     CHECK(NEAR(off, 0.0f, 0.001f), "parallel with closed sends: %.4f dB", off);
 }
 
+// The parallel bus with its compressor out of the way (threshold at 0 dB, no
+// make-up, return 0 dB, mix send 0 dB): the bus adds the mix once more, +6 dB.
+static void par_unity(void) {
+    neutral();
+    P[MS_P_PAR_ON] = 1;
+    P[MS_P_PAR_SEND_K] = -60;
+    P[MS_P_PAR_SEND_M] = 0;
+    P[MS_P_PAR_THR] = 0;
+    P[MS_P_PAR_MAKEUP] = 0;
+    P[MS_P_PAR_RET] = 0;
+}
+
+static void test_expander(void) {
+    // Off (factory): the bus is not touched, quiet or loud.
+    float off_q, off_l, on_q, on_l, on_mid;
+    par_unity();
+    CHECK(P[MS_P_PAR_EXP_ON] == 0, "expander off by default");
+    start();
+    off_q = gain_at(1000, 1e-4f, false);  // -80 dBFS
+    start();
+    off_l = gain_at(1000, 0.1f, false);  // -20 dBFS
+    CHECK(NEAR(off_q, 6.02f, 0.02f) && NEAR(off_l, 6.02f, 0.02f), "expander off: %.2f / %.2f dB", off_q, off_l);
+
+    // On (threshold -60, 1:4, range 40): -80 dBFS is 20 dB under, wants 60, takes the
+    // range: the bus returns 40 dB down. -20 dBFS passes.
+    par_unity();
+    P[MS_P_PAR_EXP_ON] = 1;
+    start();
+    on_q = gain_at(1000, 1e-4f, false);
+    start();
+    on_l = gain_at(1000, 0.1f, false);
+    float want_q = db(1.0f + ms_db_to_lin(-40.0f));
+    CHECK(NEAR(on_q, want_q, 0.02f), "expander, -80 dBFS: %.3f dB (want %.3f)", on_q, want_q);
+    CHECK(NEAR(on_l, 6.02f, 0.02f), "expander, -20 dBFS: %.3f dB", on_l);
+
+    // On the slope: -70 dBFS peaks at 1:2 are 10 dB under, so the bus returns 10 dB down.
+    par_unity();
+    P[MS_P_PAR_EXP_ON] = 1;
+    P[MS_P_PAR_EXP_RATIO] = 2;
+    start();
+    on_mid = gain_at(1000, ms_db_to_lin(-70.0f), false);
+    float want_mid = db(1.0f + ms_db_to_lin(-10.0f));
+    CHECK(NEAR(on_mid, want_mid, 0.1f), "expander, -70 dBFS at 1:2: %.2f dB (want %.2f)", on_mid, want_mid);
+    printf("parallel expander (-60 dB, 1:4, range 40): the bus returns %.1f dB at -80 dBFS, %.2f dB at -20 dBFS; "
+           "-70 dBFS at 1:2: %.1f dB\n",
+           db(ms_db_to_lin(on_q) - 1.0f), db(ms_db_to_lin(on_l) - 1.0f), db(ms_db_to_lin(on_mid) - 1.0f));
+
+    // The hold keeps a low note above the threshold open between its peaks: a
+    // 40 Hz sine 10 dB over the threshold is not turned down at all. Without the
+    // hold the gain closes in every zero crossing.
+    float gr_hold[2];
+    for (int h = 0; h < 2; h++) {
+        par_unity();
+        P[MS_P_PAR_EXP_ON] = 1;
+        P[MS_P_PAR_EXP_HOLD] = h ? 30 : 0;
+        P[MS_P_PAR_EXP_REL] = 10;
+        start();
+        int n = 44100;
+        sine(buf_m, n, 40, ms_db_to_lin(-50.0f));
+        run(NULL, buf_m, buf_o, n / 2);
+        ms_meters_t mt;
+        ms_dsp_take_meters(&dsp, &mt);
+        run(NULL, buf_m + n / 2, buf_o, n / 2);
+        ms_dsp_take_meters(&dsp, &mt);
+        gr_hold[h] = mt.gr_exp;
+    }
+    CHECK(gr_hold[1] < 0.01f, "40 Hz at -50 dBFS, hold 30 ms: %.3f dB reduction", gr_hold[1]);
+    CHECK(gr_hold[0] > 3.0f, "40 Hz at -50 dBFS, no hold: %.1f dB reduction", gr_hold[0]);
+
+    // Opens fast, closes after the hold and the release: a -20 dBFS burst after silence.
+    par_unity();
+    P[MS_P_PAR_EXP_ON] = 1;
+    start();
+    int n = 44100;
+    memset(buf_m, 0, sizeof(float) * n);
+    sine(buf_k, n / 4, 1000, 0.1f);
+    memcpy(buf_m + n / 4, buf_k, sizeof(float) * (n / 4));
+    run(NULL, buf_m, buf_o, n);
+    // 2 ms into the burst: open within 1 dB (the bus adds +6 dB when open).
+    const int b0 = n / 4, ms = (int)(FS / 1000);
+    float early = db(rms(buf_o, b0 + 2 * ms, b0 + 3 * ms) / (0.1f * 0.70710678f));
+    CHECK(early > 5.0f, "burst: +%.2f dB 2 ms after its start", early);
+    // After the burst the bus closes: 30 ms hold, then the 150 ms release towards
+    // the 40 dB range, 0.5 s later 40 x (1 - e^-(0.47 / 0.15)) = 38.26 dB.
+    ms_meters_t mt;
+    ms_dsp_take_meters(&dsp, &mt);
+    CHECK(NEAR(mt.gr_exp, 38.26f, 0.2f), "0.5 s after the burst: %.2f dB reduction", mt.gr_exp);
+}
+
 static void test_chain(void) {
     // Bypass and the neutral chain pass kick + mix.
     neutral();
@@ -1079,7 +1168,7 @@ static void test_protocol(void) {
     CHECK(n_lines == 1 && values == names, "meters: %d values for %d names: %s", values, names, lines[0]);
     // io 2.5 ms + factory look-aheads 1.0 + 1.5 ms + the glue's 0.1 ms (44 + 66 + 4 samples)
     CHECK(strcmp(lines[0], "m|0.0 -120.0 -120.0 -20.0 -120.0 -120.0 -120.0 -120.0 0.00 0.00 3.25 0.00 0.00 0.00 0.00 "
-                           "41 57 5.09 0 0.000 0.000 0 0 0.00") == 0,
+                           "41 57 5.09 0 0.000 0.000 0 0 0.00 0.00") == 0,
           "meter line: %s", lines[0]);
 
     send(&pr, "get");
@@ -1521,6 +1610,7 @@ int main(void) {
     test_glue();
     test_glue_circuit();
     test_parallel();
+    test_expander();
     test_chain();
     test_fuzz();
     test_params();

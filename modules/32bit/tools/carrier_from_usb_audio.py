@@ -2,7 +2,7 @@
 
 Run from modules/32bit with KiCad's Python (pcbnew 10), after tools/build_schematic.py:
   python3 -B tools/carrier_from_usb_audio.py            # dry run: what changes, copper conflicts
-  python3 -B tools/carrier_from_usb_audio.py --write    # writes hardware/32bit.kicad_{pro,pcb}
+  python3 -B tools/carrier_from_usb_audio.py --write    # writes hardware/s4/32bit.kicad_{pro,pcb}
 
 What it does (what KiCad's "Update PCB from Schematic" would do, plus the copper bookkeeping):
 - copies ../usb-audio/hardware/usb-audio.kicad_{pro,pcb} (footprint library USBAUDIO -> 32BIT, the
@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_layout as BL  # noqa: E402  (schematic_netlist, place, vendor_model)
 
 MODULE = Path(__file__).resolve().parents[1]
-HW = MODULE / 'hardware'
+HW = MODULE / 'hardware/s4'
 SRC = MODULE.parent / 'usb-audio/hardware'
 OX, OY = 100.0, 50.0
 

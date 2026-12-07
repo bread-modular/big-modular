@@ -57,10 +57,10 @@ static void measure(const char *name) {
     ms_meters_t m;
     ms_dsp_take_meters(&dsp, &m);
     printf("BENCH %s: %.0f ns per sample, worst block %.0f ns per sample (reduction: klim %.1f, bands %.1f %.1f %.1f, "
-           "par %.1f, glue %.1f, lim %.1f dB)\n",
+           "exp %.1f, par %.1f, glue %.1f, lim %.1f dB)\n",
            name, 1000.0 * (double)total / (4.0 * LOOP), 1000.0 * (double)worst / BLOCK, (double)m.gr_klim,
-           (double)m.gr_mb[0], (double)m.gr_mb[1], (double)m.gr_mb[2], (double)m.gr_par, (double)m.gr_glue,
-           (double)m.gr_lim);
+           (double)m.gr_mb[0], (double)m.gr_mb[1], (double)m.gr_mb[2], (double)m.gr_exp, (double)m.gr_par,
+           (double)m.gr_glue, (double)m.gr_lim);
 }
 
 #ifdef MS_BENCH_AUDIO
@@ -121,7 +121,7 @@ void app_main(void) {
 
     // Everything on at its costliest: 48 dB/oct low and high cuts, RMS detectors,
     // glue sidechain filter + soft clip, longest look-aheads, limiters driven hard
-    // with auto release.
+    // with auto release, the parallel bus's expander.
     values[MS_P_K_FLT_LC_SLOPE] = 2;
     values[MS_P_K_FLT_HC_ON] = 1;
     values[MS_P_K_FLT_HC_SLOPE] = 2;
@@ -140,6 +140,7 @@ void app_main(void) {
     values[MS_P_K_LIM_LA] = 5;
     values[MS_P_LIM_GAIN] = 12;
     values[MS_P_LIM_LA] = 5;
+    values[MS_P_PAR_EXP_ON] = 1;
     measure("everything on");
 
     ms_params_defaults(values);

@@ -6,13 +6,20 @@ two control pots, a MODE button and an LED in place of the volume pots. The **MC
 8 MB PSRAM inside, W25Q128JVSIQ 16 MB flash, 40 MHz crystal) is soldered on two 1x10 strips over the
 carrier's front side and carries the USB-C, which comes out through the front panel. Two M3x10 standoffs
 above the MCU board take the plug forces. It runs the `master` end-of-chain processor in front of PA
-systems; the reason for the codec change is in `docs/research.md` section 9. The S3 design (one board,
-ES8388, MIDI and CV inputs, USB-C on the back) is in git history.
+systems; the reason for the codec change is in `docs/research.md` section 9.
 
-**ES1 variant (2026-11-23, `hardware/es/`, `docs/research.md` section 10):** the S3 board (ES8388, MIDI in,
+**Three versions, each in its own folder** (`hardware/<v>/`, `panels/<v>/`, `jlcpcb/<v>/`; user, 2026-12-07):
+
+| Version | Board | Firmware | State |
+|---|---|---|---|
+| `s4` | CS4272 carrier + ESP32-S3 MCU board (this page) | `./flash.sh s4 master` | Built, bench-tested with `master` |
+| `s3` | The original one-board ES8388 design (MIDI in, 2 audio + 2 CV in, back USB-C) | `./flash.sh s3 master` (also polysynth, fxrack) | Built (the bare ESP32-S3 chip version, not the WROOM S2); runs master 0.6.0, "way way better" by ear than 0.4.2 (user, 2026-12-07) |
+| `es1` | S3 with its own codec supply and codec clock | `./flash.sh es1 ...` | Exported, not built |
+
+**ES1 variant (2026-11-23, `hardware/es1/`, `docs/research.md` section 10):** the S3 board (ES8388, MIDI in,
 2 audio + 2 CV in, back USB-C) with its own codec supply (LP5907 from +5V) and its own codec clock (11.2896 MHz
 oscillator, ES8388 = I2S master), to build next to S4 and compare. Firmware: `BOARD=es1 ./compile.sh ...`.
-Hand-routed, ERC 0 / DRC 0, JLCPCB export in [`jlcpcb/es/`](jlcpcb/es/README.md); not built.
+Hand-routed, ERC 0 / DRC 0, JLCPCB export in [`jlcpcb/es1/`](jlcpcb/es1/README.md); not built.
 
 | Panel (top to bottom) | Circuit |
 |---|---|
@@ -31,29 +38,34 @@ on +3V3 (datasheet estimate), so roughly 0.2 A from +12 V and 20 mA from -12 V; 
 BOOT buttons are on the carrier's back.
 
 **Status: carrier S4 / R2 + MCU board S1 / R2, both hand-routed, 4 layers; panel P2. ERC 0, DRC 0,
-0 unconnected, parity 0 on both boards. JLCPCB export in [`jlcpcb/`](jlcpcb/README.md) (two orders:
+0 unconnected, parity 0 on both boards. JLCPCB export in [`jlcpcb/s4/`](jlcpcb/s4/README.md) (two orders:
 carrier 88 parts bottom side + panel, MCU board 25 parts top side, Economic PCBA). Fab-reviewed
-2026-11-23; not supplier-accepted, not built.** The `master` firmware still needs its CS4272 driver.
+2026-11-23; not supplier-accepted. First board built 2026-12-07: runs `master` with its CS4272 driver
+(bench results in `firmware/README.md`).**
 
 | Path | Contents |
 |---|---|
-| `hardware/` | `32bit.kicad_{pro,sch,pcb}` (29 x 110 mm carrier) and `32bit-mcu.kicad_{pro,sch,pcb}` (29 x 29.55 mm MCU board), pinned symbols / footprints (`32BIT.kicad_sym`, `32BIT.pretty` + `PROVENANCE.json`, `32BIT.3dshapes`) |
-| `panels/front-pcb/32bit-panel.kicad_{pro,pcb}` | 6HP FR4 front panel: NPTH only, USB-C slot, silkscreen labels |
-| `panels/front-cad/` | FreeCAD printable panel (`.FCStd`, `.step`, `.stl`) generated from the panel PCB |
+| `hardware/s4/` | `32bit.kicad_{pro,sch,pcb}` (29 x 110 mm carrier) and `32bit-mcu.kicad_{pro,sch,pcb}` (29 x 29.55 mm MCU board), pinned symbols / footprints (`32BIT.kicad_sym`, `32BIT.pretty` + `PROVENANCE.json`, `32BIT.3dshapes`) |
+| `hardware/s3/`, `hardware/es1/` | The S3 board `32bit.kicad_*` and the ES1 board `32bit-es.kicad_*`, each with its own library copy |
+| `panels/s4/front-pcb/32bit-panel.kicad_{pro,pcb}` | 6HP FR4 front panel: NPTH only, USB-C slot, silkscreen labels |
+| `panels/s4/front-cad/` | FreeCAD printable panel (`.FCStd`, `.step`, `.stl`) generated from the panel PCB |
+| `panels/s3/`, `panels/es1/` | The S3 panel (MIDI / CV jacks, no USB slot) and its ES1 copy, FR4 + printed ([`panels/README.md`](panels/README.md)) |
 | `docs/research.md` | Decisions and circuit notes; section 9 is S4, 9.2 the fab review |
 | `docs/geometry.json` | 6HP panel, placement and stack contract |
 | `docs/32bit-schematic.pdf`, `docs/32bit-mcu-schematic.pdf`, `docs/fit/` | Schematic PDFs; native ERC / DRC JSON; assembly renders |
-| `jlcpcb/` | JLCPCB Gerbers, BOM, CPL, upload map and sourcing notes |
-| `firmware/` | `master`, `fxrack`, `polysynth` (ESP-IDF); see `firmware/README.md` |
-| `tools/` | Generators (`circuit_carrier.py`, `circuit_mcu.py` hold the circuit tables), checks and the shared-tool profiles |
+| `jlcpcb/s4/`, `jlcpcb/s3/`, `jlcpcb/es1/` | JLCPCB Gerbers, BOM, CPL, upload map and sourcing notes per version ([`jlcpcb/README.md`](jlcpcb/README.md)) |
+| `firmware/` | `master`, `noop` (S4), `fxrack`, `polysynth` (ESP-IDF); see `firmware/README.md` |
+| `tools/` | S4 generators (`circuit_carrier.py`, `circuit_mcu.py` hold the circuit tables), checks and the shared-tool profiles; `tools/s3/`, `tools/es1/` for the other two |
 
 Checks (from `modules/32bit`):
 
 ```sh
 python3 -B ../../opt/kicad-tools/kicad_tools.py check --config tools/kicad-project.json --reports research/check-NEW
 python3 -B ../../opt/kicad-tools/kicad_tools.py check --config tools/kicad-project-mcu.json --reports research/check-mcu-NEW
-python3 -B tools/check_edges.py     # courtyards to the edge, SMD to pot / jack pads
-python3 -B tools/render_fit.py      # docs/fit/ renders of the stack
+python3 -B ../../opt/kicad-tools/kicad_tools.py check --config tools/s3/kicad-project.json --reports research/check-s3-NEW
+python3 -B ../../opt/kicad-tools/kicad_tools.py check --config tools/es1/kicad-project.json --reports research/check-es1-NEW
+python3 -B tools/check_edges.py     # S4: courtyards to the edge, SMD to pot / jack pads
+python3 -B tools/render_fit.py      # S4: docs/fit/ renders of the stack
 ```
 
 Both boards are routed by hand: `tools/build_layout.py` only rebuilds the panel now (`build_layout.py panel`).

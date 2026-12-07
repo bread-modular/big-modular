@@ -1,4 +1,4 @@
-"""Write the 32bit S4 KiCad project files (hardware/32bit{,-mcu}.kicad_pro, panel .kicad_pro).
+"""Write the 32bit S4 KiCad project files (hardware/s4/32bit{,-mcu}.kicad_pro, panel .kicad_pro).
 
 Run from modules/32bit:  python3 -B tools/build_project.py
 
@@ -37,7 +37,7 @@ def project(name, rails):
 def main():
     """The carrier project (hardware/32bit.kicad_pro) is the routed modules/usb-audio S5 carrier's, copied
     with the board (tools/carrier_from_usb_audio.py); only the MCU board and the panel are written here."""
-    hw = MODULE / 'hardware'
+    hw = MODULE / 'hardware/s4'
     for name, rails in RAILS.items():
         d = project(name, rails)
         sheet = d['schematic']['top_level_sheets'][0]
@@ -47,7 +47,7 @@ def main():
         (hw / f'{name}.kicad_pro').write_text(json.dumps(d, indent=2) + '\n')
     p = json.loads(PANEL_TEMPLATE.read_text())
     p['meta']['filename'] = '32bit-panel.kicad_pro'
-    (MODULE / 'panels/front-pcb/32bit-panel.kicad_pro').write_text(json.dumps(p, indent=2) + '\n')
+    (MODULE / 'panels/s4/front-pcb/32bit-panel.kicad_pro').write_text(json.dumps(p, indent=2) + '\n')
     print('project files written')
 
 

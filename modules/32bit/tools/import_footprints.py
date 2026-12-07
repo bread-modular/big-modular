@@ -1,4 +1,4 @@
-"""Import the pinned 32bit S4 footprints into hardware/32BIT.pretty (one-time, reviewable).
+"""Import the pinned 32bit S4 footprints into hardware/s4/32BIT.pretty (one-time, reviewable).
 
 Forked from modules/usb-audio (S4 = its carrier + an ESP32-S3 MCU board). The library is rebuilt from
 scratch: footprints no longer listed are removed (the S3 ES8388 / module parts are in git history).
@@ -22,7 +22,7 @@ Sources are read-only:
   (recommended PCB layout, docs/research.md section 5), with the proxy model from
   tools/make_usbc_model.py.
 
-hardware/32BIT.pretty/PROVENANCE.json records source paths and SHA-256 of every input
+hardware/s4/32BIT.pretty/PROVENANCE.json records source paths and SHA-256 of every input
 and output.
 """
 import argparse
@@ -257,7 +257,7 @@ def main():
         p for p in Path(__file__).resolve().parents if (p / 'opt/kicad-tools').is_dir()).parent / 'bread-modular'))
     args = ap.parse_args()
     bm = Path(args.bread_modular)
-    hw = MODULE / 'hardware'
+    hw = MODULE / 'hardware/s4'
     LIB, MODELS = hw / f'{LIBNAME}.pretty', hw / f'{LIBNAME}.3dshapes'
     jacks = bm / 'opt/AudioJacks'
     LIB.mkdir(exist_ok=True)

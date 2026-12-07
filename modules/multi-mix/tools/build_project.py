@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 MODULE = Path(__file__).resolve().parents[1]
-TEMPLATE = MODULE.parents[0] / '32bit/hardware/32bit.kicad_pro'
+TEMPLATE = MODULE.parents[0] / '32bit/hardware/s4/32bit.kicad_pro'
 
 # Power class: the rails plus the power-path nets between them (+5VA pre-drop / pass transistor, buck
 # input filter and switch node) and the oscillator's filtered supply.

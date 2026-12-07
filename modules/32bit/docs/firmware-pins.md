@@ -3,12 +3,13 @@
 Use this page when porting the Bread Modular `code/32bit` firmware. It lists every GPIO the BM
 32bit-5v board uses, what the 32bit module does with it, and every hardware change that matters to
 firmware. Source of truth for the nets: S4 = `tools/circuit_mcu.py` (`MCU_PINS`) and
-`hardware/32bit-mcu.kicad_sch`; the S3 tables further down came from `tools/circuit32.py` (git history).
+`hardware/s4/32bit-mcu.kicad_sch`; the S3 tables further down come from `tools/s3/circuit32.py` and
+`hardware/s3/32bit.kicad_sch`, ES1 from `tools/es1/circuit_es.py`.
 
 ## S4 (2026-11-23): ESP32-S3 MCU board on the CS4272 carrier
 
 S4 is a different board pair (docs/research.md section 9): the ES8388, MIDI, the CV inputs and the S3 GPIO map
-below are gone. Source of truth: `MCU_PINS` in `tools/circuit_mcu.py` and `hardware/32bit-mcu.kicad_sch`.
+below are gone. Source of truth: `MCU_PINS` in `tools/circuit_mcu.py` and `hardware/s4/32bit-mcu.kicad_sch`.
 
 | Function | GPIO (QFN-56 pin) | Note |
 |---|---|---|
@@ -26,10 +27,14 @@ below are gone. Source of truth: `MCU_PINS` in `tools/circuit_mcu.py` and `hardw
 | USB D- / D+ | GPIO19 (25) / GPIO20 (26) | USB Serial/JTAG + OTG (full speed), Web Serial, download |
 | EN / GPIO0 | CHIP_PU (4) / GPIO0 (5) | RESET / BOOT buttons on the carrier B side |
 
-No MCLK pin: the codec has its own oscillator. Firmware: `master` needs a CS4272 driver (I2C control-port setup,
-I2S slave, 24-bit) in place of the ES8388 setup; not written yet. Radio never used.
+No MCLK pin: the codec has its own oscillator. Firmware: `master` 0.5.0 (2026-12-07) has the CS4272 driver
+(`firmware/master/main/src/bm_cs4272.c`: control port, master, single speed MCLK / 512 = 48 kHz, I2S 24-bit) and
+these pins, built with `BOARD=s4` / `./flash.sh s4` (`CODEC_CS4272=1`); `noop` (S4 only) uses the same driver
+and pins (0.2.0 / 0.3.0: the same I2S on 18 / 17 / 16 / 13, MODE 38, LED 39 as a plain output; 0.1.0 held DAC 13 low and
+left 16 / 17 / 18 unread). Bench-tested on the first S4 board over a
+loop cable (`firmware/README.md`, master, Bench test). Radio never used.
 
-## ES1 variant (2026-11-23, `hardware/es/`)
+## ES1 variant (2026-11-23, `hardware/es1/`)
 
 The S3 GPIO map below, with one change: **GPIO21 is open** (no MCLK out). Y2 (11.2896 MHz) clocks the ES8388,
 which is the I2S master and drives SCLK (IO14) and LRCK (IO12); the ESP32-S3 is an I2S slave (`BOARD=es1`,

@@ -1,38 +1,101 @@
 #!/usr/bin/env bash
 #
-# jumper.sh — sourced by compile.sh / flash.sh. Resolves the firmware
-# (polysynth|fxrack|master) and the JP1 MIDI input setting, and exports them for
-# opt/esp32-tools. The firmware name may come before or after the JP1 setting
-# (`fxrack p` or `p fxrack`), or from $FIRMWARE. With ASK_FIRMWARE=1 (flash.sh)
-# and no firmware given, it is picked from a menu (Enter = polysynth);
-# otherwise it defaults to polysynth. JP1 comes from the arguments, $JP1 or a
-# menu. JUMPER_ARGC = how many arguments were consumed (flash.sh passes the
-# rest on as the port).
+# jumper.sh — sourced by compile.sh / flash.sh. Resolves the board (= the audio
+# codec), the firmware (polysynth|fxrack|master|noop) and the JP1 MIDI input setting,
+# and exports them for opt/esp32-tools.
+#
+# Board, firmware and JP1 setting may come in any order as the first arguments
+# (`s4 master`, `s3 p fxrack`, `fxrack p`), or from $BOARD / $FIRMWARE / $JP1.
+# Whatever is not given is picked from a menu: first the board, then the
+# firmware (only those the board can run), then JP1 (only for a MIDI firmware).
+# compile.sh skips the firmware menu (default: master on s4, polysynth on the
+# ES8388 boards). JUMPER_ARGC = how many arguments were consumed (flash.sh
+# passes the rest on as the port).
+#
+#   s4   CS4272 carrier (S4, hardware/s4/): codec = I2S clock master on its 24.576 MHz
+#        oscillator, 48 kHz. No MIDI, no CV inputs: master, and noop (inputs passed
+#        to the outputs with no processing: for finding where noise comes from).
+#   s3   ES8388 carrier (S3, hardware/s3/): the ESP32-S3 makes MCLK on GPIO21, 44.1 kHz.
+#   es1  ES8388 carrier with its own clock (ES1, hardware/es1/): Y2 11.2896 MHz,
+#        ES8388 = I2S master, 44.1 kHz.
 #
 #   p   JP1 1-2 (protected NPN front end): RX inverted (UART_SIGNAL_RXD_INV)
 #   d   JP1 2-3 (direct, as Bread Modular): no inversion
 #
-# BOARD=es1 builds for the 32bit ES1 board (codec clock master); default BOARD=s3.
-#
-# master has no MIDI: it needs no JP1 setting (`./compile.sh master`), and one
-# given anyway is ignored.
+# master and noop have no MIDI: they need no JP1 setting (`./compile.sh s4 master`),
+# and one given anyway is ignored.
 
 FW_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TOOLS_DIR="$FW_DIR/../../../opt/esp32-tools"
-FIRMWARES=(polysynth fxrack master)
-NO_MIDI_FIRMWARES=(master)
+BOARDS=(s4 s3 es1)
+DEFAULT_BOARD=s4
+FIRMWARES=(polysynth fxrack master noop)
+NO_MIDI_FIRMWARES=(master noop)
 SETTINGS=(p d)
-DEFAULT_FIRMWARE=polysynth
 
-uses_midi() { case " ${NO_MIDI_FIRMWARES[*]} " in *" ${1:-} "*) false ;; *) true ;; esac; }
-is_firmware() { case " ${FIRMWARES[*]} " in *" ${1:-} "*) [[ -n "${1:-}" ]] ;; *) false ;; esac; }
-is_setting() { case " ${SETTINGS[*]} " in *" ${1:-} "*) [[ -n "${1:-}" ]] ;; *) false ;; esac; }
+board_info() {
+  case "$1" in
+    s4) echo "CS4272 carrier (S4, latest), 48 kHz" ;;
+    s3) echo "ES8388 carrier (S3), ESP32-S3 makes MCLK, 44.1 kHz" ;;
+    es1) echo "ES8388 carrier with its own clock (ES1), 44.1 kHz" ;;
+  esac
+}
+board_firmwares() {
+  case "$1" in
+    s4) echo "master noop" ;;
+    *) echo "polysynth fxrack master" ;;  # noop: S4 only
+  esac
+}
+board_default_firmware() { case "$1" in s4) echo master ;; *) echo polysynth ;; esac; }
+
+in_list() { local x="$1"; shift; [[ -n "$x" ]] && case " $* " in *" $x "*) true ;; *) false ;; esac; }
+uses_midi() { ! in_list "${1:-}" "${NO_MIDI_FIRMWARES[@]}"; }
+is_firmware() { in_list "${1:-}" "${FIRMWARES[@]}"; }
+is_setting() { in_list "${1:-}" "${SETTINGS[@]}"; }
+is_board() { in_list "${1:-}" "${BOARDS[@]}"; }
+board_runs() { in_list "$2" $(board_firmwares "$1"); }
+
+# menu <title> <default or ""> <items...>: sets MENU_PICK.
+menu() {
+  local title="$1" default="$2" i mark sel
+  shift 2
+  local items=("$@")
+  echo "==> $title"
+  for i in "${!items[@]}"; do
+    mark=""
+    [[ "${items[$i]}" == "$default" ]] && mark="  (default)"
+    echo "  $((i + 1))) ${MENU_LABELS[$i]:-${items[$i]}}$mark"
+  done
+  while true; do
+    if [[ -n "$default" ]]; then
+      printf "Enter number (1-%d, Enter = %s): " "${#items[@]}" "$default"
+    else
+      printf "Enter number (1-%d): " "${#items[@]}"
+    fi
+    if ! read -r sel; then
+      echo >&2
+      echo "No input: give the choice on the command line (see the usage above)." >&2
+      exit 1
+    fi
+    if [[ -z "$sel" && -n "$default" ]]; then
+      MENU_PICK="$default"
+      return
+    elif [[ "$sel" =~ ^[0-9]+$ ]] && (( sel >= 1 && sel <= ${#items[@]} )); then
+      MENU_PICK="${items[$((sel - 1))]}"
+      return
+    fi
+    echo "Invalid selection. Try again." >&2
+  done
+}
 
 JUMPER_ARGC=0
+ARG_BOARD=""
 ARG_FIRMWARE=""
 ARG_JP1=""
-for arg in "${1:-}" "${2:-}"; do
-  if [[ -z "$ARG_FIRMWARE" ]] && is_firmware "$arg"; then
+for arg in "${1:-}" "${2:-}" "${3:-}"; do
+  if [[ -z "$ARG_BOARD" ]] && is_board "$arg"; then
+    ARG_BOARD="$arg"
+  elif [[ -z "$ARG_FIRMWARE" ]] && is_firmware "$arg"; then
     ARG_FIRMWARE="$arg"
   elif [[ -z "$ARG_JP1" ]] && is_setting "$arg"; then
     ARG_JP1="$arg"
@@ -43,57 +106,65 @@ for arg in "${1:-}" "${2:-}"; do
 done
 # An unknown first argument that is not a port is a typo, not a port.
 if [[ $JUMPER_ARGC -eq 0 && -n "${1:-}" && "${1}" != /* ]]; then
-  echo "Unknown argument '$1' (expected a firmware: ${FIRMWARES[*]}, a JP1 setting: ${SETTINGS[*]}, or a port)" >&2
+  echo "Unknown argument '$1' (expected a board: ${BOARDS[*]}, a firmware: ${FIRMWARES[*]}," \
+    "a JP1 setting: ${SETTINGS[*]}, or a port)" >&2
   exit 1
 fi
 
+BOARD="${ARG_BOARD:-${BOARD:-}}"
 FIRMWARE="${ARG_FIRMWARE:-${FIRMWARE:-}}"
 JP1="${ARG_JP1:-${JP1:-}}"
 
-if [[ -z "$FIRMWARE" ]]; then
-  if [[ "${ASK_FIRMWARE:-0}" == 1 ]]; then
-    echo "==> Select the firmware to flash:"
-    for i in "${!FIRMWARES[@]}"; do
-      mark=""
-      [[ "${FIRMWARES[$i]}" == "$DEFAULT_FIRMWARE" ]] && mark="  (default)"
-      echo "  $((i + 1))) ${FIRMWARES[$i]}$mark"
-    done
-    while true; do
-      printf "Enter number (1-%d, Enter = %s): " "${#FIRMWARES[@]}" "$DEFAULT_FIRMWARE"
-      read -r SEL
-      if [[ -z "$SEL" ]]; then
-        FIRMWARE="$DEFAULT_FIRMWARE"
-        break
-      elif [[ "$SEL" =~ ^[0-9]+$ ]] && (( SEL >= 1 && SEL <= ${#FIRMWARES[@]} )); then
-        FIRMWARE="${FIRMWARES[$((SEL - 1))]}"
-        break
-      fi
-      echo "Invalid selection. Try again." >&2
-    done
-  else
-    FIRMWARE="$DEFAULT_FIRMWARE"
-  fi
-fi
-if ! is_firmware "$FIRMWARE"; then
+if [[ -n "$FIRMWARE" ]] && ! is_firmware "$FIRMWARE"; then
   echo "Unknown firmware '$FIRMWARE' (expected: ${FIRMWARES[*]})" >&2
   exit 1
 fi
 
+# 1) Board = audio codec. A firmware given first limits the menu to the boards that run it.
+if [[ -z "$BOARD" ]]; then
+  CHOICES=()
+  for b in "${BOARDS[@]}"; do
+    [[ -z "$FIRMWARE" ]] || board_runs "$b" "$FIRMWARE" && CHOICES+=("$b")
+  done
+  DEFAULT="$DEFAULT_BOARD"
+  in_list "$DEFAULT" "${CHOICES[@]}" || DEFAULT="${CHOICES[0]}"
+  MENU_LABELS=()
+  for b in "${CHOICES[@]}"; do MENU_LABELS+=("$(printf '%-4s %s' "$b" "$(board_info "$b")")"); done
+  menu "Select the board (audio codec):" "$DEFAULT" "${CHOICES[@]}"
+  MENU_LABELS=()
+  BOARD="$MENU_PICK"
+fi
+if ! is_board "$BOARD"; then
+  echo "Unknown BOARD '$BOARD' (expected: ${BOARDS[*]})" >&2
+  exit 1
+fi
+
+# 2) Firmware, from those the board runs.
+read -r -a BOARD_FIRMWARES <<< "$(board_firmwares "$BOARD")"
+if [[ -z "$FIRMWARE" ]]; then
+  if [[ ${#BOARD_FIRMWARES[@]} -eq 1 ]]; then
+    FIRMWARE="${BOARD_FIRMWARES[0]}"
+    echo "==> Firmware: $FIRMWARE (the only one for $BOARD)"
+  elif [[ "${ASK_FIRMWARE:-0}" == 1 ]]; then
+    menu "Select the firmware to flash:" "$(board_default_firmware "$BOARD")" "${BOARD_FIRMWARES[@]}"
+    FIRMWARE="$MENU_PICK"
+  else
+    FIRMWARE="$(board_default_firmware "$BOARD")"
+  fi
+fi
+if ! board_runs "$BOARD" "$FIRMWARE"; then
+  echo "Firmware '$FIRMWARE' does not run on board $BOARD (it runs: ${BOARD_FIRMWARES[*]})" >&2
+  exit 1
+fi
+
+# 3) JP1, for the MIDI firmwares only.
 if ! uses_midi "$FIRMWARE"; then
   JP1=""
 elif [[ -z "$JP1" ]]; then
-  echo "==> Select the JP1 MIDI input setting on the board:"
-  echo "  1) p  (JP1 1-2 = protected input)"
-  echo "  2) d  (JP1 2-3 = direct input)"
-  while true; do
-    printf "Enter number (1-2): "
-    read -r SEL
-    if [[ "$SEL" =~ ^[1-2]$ ]]; then
-      JP1="${SETTINGS[$((SEL - 1))]}"
-      break
-    fi
-    echo "Invalid selection. Try again." >&2
-  done
+  MENU_LABELS=("p  (JP1 1-2 = protected input)" "d  (JP1 2-3 = direct input)")
+  menu "Select the JP1 MIDI input setting on the board:" "" "${SETTINGS[@]}"
+  MENU_LABELS=()
+  JP1="$MENU_PICK"
 fi
 
 case "$JP1" in
@@ -106,21 +177,21 @@ case "$JP1" in
     ;;
 esac
 
-if [[ -n "$JP1" ]]; then
-  echo "==> 32bit $FIRMWARE firmware for JP1=$JP1 ($MIDI_DEFINES)"
-else
-  echo "==> 32bit $FIRMWARE firmware (no MIDI, no JP1 setting)"
-fi
-# Board: BOARD=s3 (default; the S3 board, ESP32-S3 makes the codec MCLK) or BOARD=es1 (the ES1 board:
-# Y2 clocks the ES8388, which is the I2S master; docs/research.md section 10).
-case "${BOARD:-s3}" in
-  s3) CODEC_DEFINES="CODEC_CLOCK_MASTER=0" ;;
-  es1) CODEC_DEFINES="CODEC_CLOCK_MASTER=1" ;;
-  *)
-    echo "Unknown BOARD '${BOARD}' (expected: s3, es1)" >&2
-    exit 1
-    ;;
+# CODEC_CS4272: the S4 board (CS4272 driver, S4 pins, 48 kHz). CODEC_CLOCK_MASTER: the codec makes
+# the I2S clocks and the ESP32-S3 is a slave (S4, ES1); 0 = the ESP32-S3 makes MCLK (S3).
+case "$BOARD" in
+  s4) CODEC_DEFINES="CODEC_CS4272=1 CODEC_CLOCK_MASTER=1" ;;
+  s3) CODEC_DEFINES="CODEC_CS4272=0 CODEC_CLOCK_MASTER=0" ;;
+  es1) CODEC_DEFINES="CODEC_CS4272=0 CODEC_CLOCK_MASTER=1" ;;
 esac
-echo "==> Board ${BOARD:-s3} ($CODEC_DEFINES)"
+# Only master and noop know CODEC_CS4272 (polysynth / fxrack never run on S4).
+case "$FIRMWARE" in master | noop) ;; *) CODEC_DEFINES="${CODEC_DEFINES#CODEC_CS4272=0 }" ;; esac
+
+if [[ -n "$JP1" ]]; then
+  echo "==> 32bit $FIRMWARE firmware, board $BOARD, JP1=$JP1 ($MIDI_DEFINES $CODEC_DEFINES)"
+else
+  echo "==> 32bit $FIRMWARE firmware, board $BOARD ($CODEC_DEFINES)"
+fi
+export BOARD FIRMWARE
 export ESP32_PROJECT_ROOT="$FW_DIR/$FIRMWARE"
 export ESP32_DEFINES="${MIDI_DEFINES:+$MIDI_DEFINES }$CODEC_DEFINES"

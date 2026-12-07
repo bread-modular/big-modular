@@ -1,25 +1,56 @@
-# 32bit contract (S4: carrier S4 / R2, MCU board S1 / R2, panel P2)
+# 32bit contract: three versions (S4, S3, ES1)
 
-| | |
-|---|---|
-| KiCad projects | `hardware/32bit.kicad_{pro,sch,pcb}` (carrier), `hardware/32bit-mcu.kicad_{pro,sch,pcb}` (MCU board) |
-| Panel | `panels/front-pcb/32bit-panel.kicad_{pro,pcb}` (FR4, NPTH only), `panels/front-cad/` (printed) |
-| Generators | `tools/build_schematic.py` + `circuit_carrier.py` / `circuit_mcu.py`, `build_project.py`, `import_footprints.py`, `build_layout.py panel`, `carrier_from_usb_audio.py` (one-time S4 start) |
-| Shared-tool profiles | `tools/kicad-project.json` (carrier + panel manifest), `tools/kicad-project-mcu.json` |
-| Placement and stack contract | `docs/geometry.json` |
-| Circuit intent and decisions | `docs/research.md` section 9 (9.1 result, 9.2 fab review); S1..S3 in sections 1-8 are history |
-| Firmware pin map | `docs/firmware-pins.md` |
-| Evidence | `docs/fit/` (native ERC / DRC JSON, renders), `docs/32bit-schematic.pdf`, `docs/32bit-mcu-schematic.pdf` |
+Each version has its own folder in `hardware/`, `jlcpcb/` and `panels/` (user, 2026-12-07: "keep the original"
+S3 next to S4 and ES1). Change a version only in its own folders; they share no KiCad file.
 
-The S3 contract (one board, ES8388, MIDI, CV inputs) is in git history.
+| Version | KiCad sources | Panel | Generators, profile | Docs | Export |
+|---|---|---|---|---|---|
+| **S4** (CS4272 carrier S4 / R2 + MCU board S1 / R2, panel P2) | `hardware/s4/32bit.kicad_{pro,sch,pcb}` (carrier), `hardware/s4/32bit-mcu.kicad_{pro,sch,pcb}` (MCU board) | `panels/s4/front-pcb/32bit-panel.kicad_{pro,pcb}`, `panels/s4/front-cad/` | `tools/*.py` (below), `tools/kicad-project.json` (carrier + panel), `tools/kicad-project-mcu.json` | `docs/geometry.json`, `docs/fit/`, `docs/32bit{,-mcu}-schematic.pdf`, `docs/research.md` section 9 | `jlcpcb/s4/` |
+| **S3** (the original ES8388 board, S3 / R3) | `hardware/s3/32bit.kicad_{pro,sch,pcb}` | `panels/s3/front-pcb/32bit-panel.kicad_{pro,pcb}`, `panels/s3/front-cad/` | `tools/s3/` (`build_schematic.py`, `circuit32.py`, `build_layout.py`, `import_footprints.py`), `tools/s3/kicad-project.json` | `docs/s3/` (`geometry.json`, `fit/`, schematic PDF), `docs/research.md` sections 1-8 | `jlcpcb/s3/` |
+| **ES1** (S3 + own codec supply and clock) | `hardware/es1/32bit-es.kicad_{pro,sch,pcb}` | `panels/es1/front-pcb/32bit-es-panel.kicad_{pro,pcb}`, `panels/es1/front-cad/` | `tools/es1/` (`build_schematic.py`, `circuit_es.py`, `import_footprints.py`), `tools/es1/kicad-project.json` | `docs/es1/`, `docs/research.md` section 10 | `jlcpcb/es1/` |
 
-**ES1 variant** (user, 2026-11-23: keep the CS4272 S4, add an ES8388 board with its own clock and supply to
-order both): `hardware/es/32bit-es.kicad_{pro,sch,pcb}`, generator `tools/es/build_schematic.py` +
-`circuit_es.py` (the S3 generator + U10 / C49 / C50 / Y2 / C51), `tools/es/import_footprints.py`,
-`tools/es/kicad-project.json` (manifest `jlcpcb/es/source-sha256.json`), `docs/es/`, `panels/es/`,
-`jlcpcb/es/`; decisions and result in `docs/research.md` section 10. Its contract is the S3 one plus: the codec
-supply comes only from U10 (never from +3V3), the ES8388 is the I2S master on Y2's 11.2896 MHz (firmware
-`BOARD=es1`), GPIO21 stays open, no hole under 0.3 mm. Change it in `hardware/es/` only; S4 files are separate.
+Shared by all three: `tools/sexp.py`, `docs/firmware-pins.md` (GPIO maps of every version), `firmware/`
+(`./flash.sh s4|s3|es1`). The S4 generators also read `docs/geometry.json` and `docs/research.md`.
+
+Moved on 2026-12-07: S4 from `hardware/`, `panels/front-*`, `jlcpcb/main|mcu/`; ES1 from `hardware/es/`,
+`panels/es/`, `jlcpcb/es/`, `tools/es/`, `docs/es/`; S3 restored from git history (the tree before commit
+`ccb3bfc`, i.e. the S3 / R3 state of 2026-11-15 to 2026-11-23). No KiCad or fabrication file changed; the
+export manifests and reports carry the new paths, the tools' path constants follow. Strings the generators
+write into generated files (title blocks, `sym-lib-table` descriptions, the `schematic-symbols.json` note)
+were left as they were, so a rerun reproduces the current files.
+
+## S3 (the original, ES8388, one board)
+
+- Bread Modular `32bit-5v` on one 4-layer 6HP carrier: ESP32-S3R8 + W25Q128JVSIQ + 40 MHz crystal (S3, replacing
+  the WROOM module of S2), ES8388 codec, TS MIDI in (JP1), two audio in (TL074 followers, IN R not normalled),
+  two CV in with 50k attenuator pots, TL072 +/-5 V outputs, MODE button + LED, USB-C and BOOT / RESET on the
+  back (top edge). All SMD on B.
+- The ESP32-S3 is the I2S master and makes MCLK on GPIO21 from its PLL; the codec shares the ESP32-S3's +3V3
+  (AMS1117-3.3) behind R5. Firmware `BOARD=s3` (`./flash.sh s3 ...`): polysynth, fxrack, master.
+- Routing R3 by hand (`docs/research.md` sections 6-8); shared `check` 2026-12-07 in `hardware/s3/`: ERC 0,
+  DRC 0 / 0 / 0, manifest equal.
+- **Older than three repository rules, kept as built:** 18 footprint thermal vias (U1, U4) drilled 0.2 mm
+  (`min_through_hole_diameter` 0.2 in its `.kicad_pro`; root `AGENTS.md`: bring them to 0.3 mm when this board
+  is next changed), courtyards under 1 mm from the edge and four user-accepted parts under 2 mm from jack /
+  pot pads (R2, `docs/research.md` section 7), and an export without the pre-order check. Re-export (and
+  recheck those) before ordering it again: `jlcpcb/s3/README.md`.
+- **This is the built board** (user, 2026-12-07: "it's the ESP32 chip version. Not the wroom"): commit `ea2fb5e`
+  (2026-11-15), unchanged until `ccb3bfc`. It boots from U2 at 40 MHz and takes firmware over USB-C (runs
+  master 0.6.0); PSRAM not exercised by master.
+- Its old contract is in git history (`Code.md` before commit `ccb3bfc`).
+
+## ES1 (S3 + own codec supply and clock)
+
+User, 2026-11-23: keep the CS4272 S4, add an ES8388 board with its own clock and supply to order both. ES1 is
+the S3 generator + U10 / C49 / C50 / Y2 / C51 (`tools/es1/circuit_es.py`); decisions and result in
+`docs/research.md` section 10. Its contract is the S3 one plus: the codec supply comes only from U10 (never
+from +3V3), the ES8388 is the I2S master on Y2's 11.2896 MHz (firmware `BOARD=es1`), GPIO21 stays open, no
+hole under 0.3 mm. Not built yet.
+
+# S4 contract (carrier S4 / R2, MCU board S1 / R2, panel P2)
+
+Paths in this part are S4's: `hardware/` = `hardware/s4/`, `panels/front-*` = `panels/s4/front-*`,
+`jlcpcb/` = `jlcpcb/s4/`.
 
 ## Fixed by the brief (user, 2026-11-23)
 
@@ -85,5 +116,5 @@ supply comes only from U10 (never from +3V3), the ES8388 is the I2S master on Y2
 - Courtyards >= 1.02 mm (carrier) / 1.06 mm (MCU board) from the edge; SMD >= 2.03 mm from pot / jack pads.
 - All 46 LCSC codes live on 2026-11-23: MPN and package equal, free stock above the need, minimum
   purchase 1.
-- Not done: JLCPCB preview (rotations, pin 1), supplier acceptance, build, any measurement. No CS4272
-  board has been built yet (modules/usb-audio S5 is the same codec circuit).
+- Not done then: JLCPCB preview (rotations, pin 1), supplier acceptance, build, any measurement. Since
+  2026-12-07 the first S4 board is built and runs `master` (bench results in `firmware/README.md`).

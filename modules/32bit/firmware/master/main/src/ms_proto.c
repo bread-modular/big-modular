@@ -12,7 +12,7 @@
 // Levels in dB (full scale = 0), gain reductions in dB, cpu in %, latency in ms.
 const char ms_meter_names[] =
     "raw_k raw_m in_k in_m kick mix par out gr_klim gr_lo gr_mid gr_hi gr_par gr_glue gr_lim "
-    "cpu cpu_max lat_ms unsaved cv1 cv2 btn eng led";
+    "cpu cpu_max lat_ms unsaved cv1 cv2 btn eng led gr_exp";
 
 static const char *const kind_names[] = {"lin", "log", "bool", "enum"};
 
@@ -83,13 +83,13 @@ static void cmd_meters(ms_proto_t *pr) {
     char line[320];
     snprintf(line, sizeof(line),
              "m|%.1f %.1f %.1f %.1f %.1f %.1f %.1f %.1f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.0f %.0f %.2f %d "
-             "%.3f %.3f %d %d %.2f",
+             "%.3f %.3f %d %d %.2f %.2f",
              (double)peak_db(m.raw_k), (double)peak_db(m.raw_m), (double)peak_db(m.in_k), (double)peak_db(m.in_m),
              (double)peak_db(m.kick), (double)peak_db(m.mix), (double)peak_db(m.par), (double)peak_db(m.out),
              (double)m.gr_klim, (double)m.gr_mb[0], (double)m.gr_mb[1], (double)m.gr_mb[2], (double)m.gr_par,
              (double)m.gr_glue, (double)m.gr_lim, (double)st.cpu, (double)st.cpu_max, (double)lat_ms,
              pr->unsaved ? 1 : 0, (double)pr->ctl.cv_pos[0], (double)pr->ctl.cv_pos[1], pr->ctl.down ? 1 : 0,
-             ms_ctl_engaged(&pr->ctl, pr->values), (double)st.led);
+             ms_ctl_engaged(&pr->ctl, pr->values), (double)st.led, (double)m.gr_exp);
     out(pr, line);
 }
 

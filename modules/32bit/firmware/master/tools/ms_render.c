@@ -188,9 +188,9 @@ int main(int argc, char **argv) {
     printf("peaks (dB): kick in %.1f, mix in %.1f, kick %.1f, mix %.1f, parallel %.1f, out %.1f\n",
            (double)db(mt.in_k), (double)db(mt.in_m), (double)db(mt.kick), (double)db(mt.mix), (double)db(mt.par),
            (double)db(mt.out));
-    printf("most gain reduction (dB): kick limiter %.1f, bands %.1f / %.1f / %.1f, parallel %.1f, glue %.1f, "
-           "limiter %.1f\n",
-           (double)mt.gr_klim, (double)mt.gr_mb[0], (double)mt.gr_mb[1], (double)mt.gr_mb[2], (double)mt.gr_par,
-           (double)mt.gr_glue, (double)mt.gr_lim);
+    printf("most gain reduction (dB): kick limiter %.1f, bands %.1f / %.1f / %.1f, parallel expander %.1f, "
+           "parallel %.1f, glue %.1f, limiter %.1f\n",
+           (double)mt.gr_klim, (double)mt.gr_mb[0], (double)mt.gr_mb[1], (double)mt.gr_mb[2], (double)mt.gr_exp,
+           (double)mt.gr_par, (double)mt.gr_glue, (double)mt.gr_lim);
     return 0;
 }

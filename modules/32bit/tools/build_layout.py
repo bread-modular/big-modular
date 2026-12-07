@@ -6,14 +6,14 @@ rebuilt.
   python3 -B tools/build_layout.py mcu panel
 
 Writes:
-- hardware/32bit-mcu.kicad_pcb   MCU board, 4 layers: USB-C J101 and the header holes J102/J103 placed
+- hardware/s4/32bit-mcu.kicad_pcb   MCU board, 4 layers: USB-C J101 and the header holes J102/J103 placed
                                  (same XY as the carrier J6/J7), the rest parked right of the board (F side)
-- panels/front-pcb/32bit-panel.kicad_pcb  passive 6HP FR4 panel: NPTH holes, USB-C slot, labels
+- panels/s4/front-pcb/32bit-panel.kicad_pcb  passive 6HP FR4 panel: NPTH holes, USB-C slot, labels
 
 The carrier is not built here: it is the routed modules/usb-audio S5 / R5 carrier, converted once by
 tools/carrier_from_usb_audio.py and then edited by hand. References, values, fields, symbol links and pad
 nets come from the netlists kicad-cli exports from the schematics (what "Update PCB from Schematic" would
-do). 3D models are vendored into hardware/_kicad_models/<sha256>/<name> and bound via ${KIPRJMOD}.
+do). 3D models are vendored into hardware/s4/_kicad_models/<sha256>/<name> and bound via ${KIPRJMOD}.
 """
 import hashlib
 import json
@@ -30,7 +30,7 @@ from pathlib import Path
 import pcbnew
 
 MODULE = Path(__file__).resolve().parents[1]
-HW = MODULE / 'hardware'
+HW = MODULE / 'hardware/s4'
 GEO = json.loads((MODULE / 'docs/geometry.json').read_text())
 LIBNAME = '32BIT'
 LIB = HW / f'{LIBNAME}.pretty'
@@ -124,7 +124,7 @@ MODEL_VARS = {'KICAD10_3DMODEL_DIR': '/usr/share/kicad/3dmodels', 'KIPRJMOD': st
 
 
 def vendor_model(token):
-    """Copy a footprint's model into hardware/_kicad_models/<sha256>/ and return its ${KIPRJMOD} token."""
+    """Copy a footprint's model into hardware/s4/_kicad_models/<sha256>/ and return its ${KIPRJMOD} token."""
     path = token
     for var, val in MODEL_VARS.items():
         path = path.replace('${%s}' % var, os.environ.get(var, val))
@@ -419,7 +419,7 @@ def build_mcu():
 
 
 def build_panel():
-    path = MODULE / 'panels/front-pcb/32bit-panel.kicad_pcb'
+    path = MODULE / 'panels/s4/front-pcb/32bit-panel.kicad_pcb'
     board = new_board(path, 'Big Modular - 32BIT 6HP front panel', [
         'S4 / P2: passive panel, NPTH only (holes, 11.0 x 5.2 mm USB-C slot, 2 standoff bolt holes), no copper',
         'Geometry contract: ../../docs/geometry.json',

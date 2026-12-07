@@ -48,6 +48,6 @@ def check(path, box, origin=None):
 
 import sys
 if 'mcu' not in sys.argv[1:]:
-    check(MODULE / 'hardware/32bit.kicad_pcb', GEO['main_pcb']['outline_mm'])
-if 'carrier' not in sys.argv[1:] and (MODULE / 'hardware/32bit-mcu.kicad_pcb').exists():
-    check(MODULE / 'hardware/32bit-mcu.kicad_pcb', GEO['mcu_pcb']['outline_mm'], GEO['mcu_kicad_origin_mm'])
+    check(MODULE / 'hardware/s4/32bit.kicad_pcb', GEO['main_pcb']['outline_mm'])
+if 'carrier' not in sys.argv[1:] and (MODULE / 'hardware/s4/32bit-mcu.kicad_pcb').exists():
+    check(MODULE / 'hardware/s4/32bit-mcu.kicad_pcb', GEO['mcu_pcb']['outline_mm'], GEO['mcu_kicad_origin_mm'])

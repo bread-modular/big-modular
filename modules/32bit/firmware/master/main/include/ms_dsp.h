@@ -7,12 +7,15 @@
 //                          |                                 |                 |
 //                          | key (at the limiter's input)    +-> send -+       |
 //                          v                                           v       v
-//   IN R mix  -> trim -> filter -> 3-band dynamics ---------+--> send -> parallel compressor -> return
-//                                                            |                                    |
-//                                                            +--> mix level ---------------------(+)
-//                                                                                                 |
-//   OUT L = OUT R <- output level <- limiter <- filter <- glue compressor <-----------------------+
+//   IN R mix  -> trim -> filter -> 3-band dynamics ---------+--> send -> expander -> parallel compressor -> return
+//                                                            |                                                |
+//                                                            +--> mix level ---------------------------------(+)
+//                                                                                                             |
+//   OUT L = OUT R <- output level <- limiter <- filter <- glue compressor <-----------------------------------+
 //
+// The parallel bus's expander (factory: off) turns down what is quieter than its
+// threshold before the compressor and its make-up lift it: the noise floor of the
+// inputs between the notes.
 // The effects of each strip run in the order the settings give (k_order, m_order,
 // o_order); the drawing is the factory order. A filter is a low cut and a high cut.
 //
@@ -74,6 +77,24 @@ typedef struct {
     float gr;  // gain reduction, dB >= 0
     float ms;  // mean square
 } ms_comp_state_t;
+
+// Downward expander (the parallel bus, before its compressor): below the
+// threshold the gain falls (ratio - 1) dB for each dB the level is under it, at
+// most range dB. The detector is the peak of each sample; the gain opens with the
+// attack, and only after the level has stayed under the opening for the hold time
+// does it close with the release, so a low note does not ripple between its peaks.
+typedef struct {
+    float thr_db;
+    float slope;     // ratio - 1
+    float range_db;  // most gain reduction
+    float att, rel;  // one-pole coefficients per sample on the gain reduction
+    uint32_t hold;   // samples
+} ms_exp_coef_t;
+
+typedef struct {
+    float gr;       // gain reduction, dB >= 0
+    uint32_t held;  // samples of hold left
+} ms_exp_state_t;
 
 // Glue compressor: the sidechain of an analog VCA bus compressor (SSL G series),
 // as a circuit model and not a copy of one unit.
@@ -206,8 +227,10 @@ typedef struct {
     bool mb_band_on[MS_BANDS];
     ms_comp_coef_t mb[MS_BANDS];
 
-    // Parallel compressor
+    // Parallel bus: expander, then the compressor
     bool par_on;
+    bool par_exp_on;
+    ms_exp_coef_t par_exp;
     ms_comp_coef_t par;
 
     // Glue compressor
@@ -237,6 +260,7 @@ typedef struct {
     float gr_par;
     float gr_glue;
     float gr_lim;
+    float gr_exp;  // parallel bus expander
 } ms_meters_t;
 
 typedef struct {
@@ -253,6 +277,7 @@ typedef struct {
     ms_svf_state_t k_x1[3], k_x2[3];
     ms_comp_state_t mb[MS_BANDS];
 
+    ms_exp_state_t par_exp;
     ms_comp_state_t par;
     ms_glue_state_t glue;
     ms_svf_state_t glue_sc_hp;

@@ -56,9 +56,9 @@ def fit_footprint(board, ref, step, z):
 def main():
     FIT.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
-    hw = MODULE / 'hardware'
+    hw = MODULE / 'hardware/s4'
     carrier, mcu = hw / '32bit.kicad_pcb', hw / '32bit-mcu.kicad_pcb'
-    panel = MODULE / 'panels/front-pcb/32bit-panel.kicad_pcb'
+    panel = MODULE / 'panels/s4/front-pcb/32bit-panel.kicad_pcb'
     origin = f'{OX}x{OY}mm'
     mcu_refs = placed_refs(mcu, GEO['mcu_pcb']['outline_mm'], MOX, MOY)  # J102/J103 = carrier J6/J7 strips (drawn there)
     run('pcb', 'export', 'step', *VARS, '--force', '--user-origin', f'{MOX}x{MOY}mm', '--include-silkscreen',
