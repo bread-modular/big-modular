@@ -3,13 +3,13 @@
 Run from modules/32bit:
   python3 -B tools/build_schematic.py
 
-Two KiCad projects share hardware/ (one symbol library, one footprint library):
-- hardware/32bit.kicad_sch      carrier (jack board): power, CS4272 codec, analog in/out, control pots,
+Two KiCad projects share hardware/s4/ (one symbol library, one footprint library):
+- hardware/s4/32bit.kicad_sch      carrier (jack board): power, CS4272 codec, analog in/out, control pots,
                                 MODE button + LED, the MCU-board headers, RESET/BOOT (tools/circuit_carrier.py)
-- hardware/32bit-mcu.kicad_sch  MCU board: ESP32-S3R8, flash, crystal, USB-C (tools/circuit_mcu.py)
+- hardware/s4/32bit-mcu.kicad_sch  MCU board: ESP32-S3R8, flash, crystal, USB-C (tools/circuit_mcu.py)
 
-Writes hardware/32BIT.kicad_sym (stock KiCad 10 symbols, derived symbols flattened),
-hardware/sym-lib-table and both flat root schematics, then lets `kicad-cli sch upgrade --force`
+Writes hardware/s4/32BIT.kicad_sym (stock KiCad 10 symbols, derived symbols flattened),
+hardware/s4/sym-lib-table and both flat root schematics, then lets `kicad-cli sch upgrade --force`
 re-save them natively.
 
 The drawing engine is modules/32bit's (modules/16bit's): each block is wired (drawing(): polylines
@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/sexp.py, tools
 from sexp import parse, dump, nodes, one, walk, atom
 
 MODULE = Path(__file__).resolve().parents[1]
-HW = MODULE / 'hardware'
+HW = MODULE / 'hardware/s4'
 STOCK = Path('/usr/share/kicad/symbols')
 LIB = '32BIT'
 STUB = 2.54

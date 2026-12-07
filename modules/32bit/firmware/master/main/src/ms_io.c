@@ -1,9 +1,11 @@
-// CV knobs and MODE button of the S3 / ES1 board (docs/firmware-pins.md): CV1 on
-// GPIO1 (ADC1 CH0), CV2 on GPIO2 (ADC1 CH1), MODE on GPIO8 to GND. The S4 board
-// has them elsewhere (POT1 GPIO7, POT2 GPIO6, MODE GPIO38, LED GPIO39) and no
-// CS4272 driver in this firmware yet.
+// Knobs and MODE button (docs/firmware-pins.md).
 //
-// Each CV goes through a +-12 V follower and level shift:
+// S4 (CODEC_CS4272): POT1 = CV1 on GPIO7 (ADC1 CH6), POT2 = CV2 on GPIO6 (ADC1
+// CH5), MODE on GPIO38 to GND. Each pot is a plain divider from POT_TOP (3.03 V)
+// to GND: 0..3.03 V maps to 0..1, with a 2 % dead zone at each end.
+//
+// S3 / ES1: CV1 on GPIO1 (ADC1 CH0), CV2 on GPIO2 (ADC1 CH1), MODE on GPIO8 to
+// GND. Each CV goes through a +-12 V follower and level shift:
 //   V_adc = 0.276 x V_cv + 1.628 V
 // unpatched the jack is normalled to +5 V through the knob, so the knob spans
 // 0..+5 V = 1.63..3.01 V at the ADC; that maps to 0..1, with a 2 % dead zone at
@@ -20,14 +22,21 @@
 
 #define CV_ADC_UNIT ADC_UNIT_1
 #define CV_ATTEN ADC_ATTEN_DB_12
+#define CV_DEAD_ZONE 0.02f
+#define CV_AVERAGE 4
+#if CODEC_CS4272
+#define CV_GAIN 1.0f        // the pot drives the ADC pin directly
+#define CV_OFFSET_MV 0.0f
+#define CV_FULL_SCALE_V 3.03f  // POT_TOP
+#define BUTTON_PIN GPIO_NUM_38
+static const adc_channel_t channels[2] = {ADC_CHANNEL_6, ADC_CHANNEL_5};  // GPIO7, GPIO6
+#else
 #define CV_GAIN 0.276f        // V_adc per V_cv
 #define CV_OFFSET_MV 1628.0f  // V_adc at 0 V CV
 #define CV_FULL_SCALE_V 5.0f
-#define CV_DEAD_ZONE 0.02f
-#define CV_AVERAGE 4
 #define BUTTON_PIN GPIO_NUM_8
-
 static const adc_channel_t channels[2] = {ADC_CHANNEL_0, ADC_CHANNEL_1};
+#endif
 static adc_oneshot_unit_handle_t adc;
 static adc_cali_handle_t cali;
 static bool adc_ok, cali_ok;

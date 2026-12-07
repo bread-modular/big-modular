@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "bm_cs4272.h"
 #include "bm_es8388.h"
 #include "driver/i2s_std.h"
 #include "esp_attr.h"
@@ -23,6 +24,11 @@ static int32_t rxbuf[BUFF_LEN];
 static int32_t txbuf[BUFF_LEN];
 
 static bm_audio_loop_t audio_loop = NULL;
+static bool codec_ok;
+static uint8_t codec_chip_id;
+
+bool bm_audio_codec_ok(void) { return codec_ok; }
+uint8_t bm_audio_codec_id(void) { return codec_chip_id; }
 
 static volatile uint32_t rx_ovf_count, tx_ovf_count, tx_late_count;
 
@@ -83,6 +89,15 @@ void bm_setup_audio(bm_audio_config_t config) {
         audio_loop = config.audio_loop;
     }
 
+#if CODEC_CS4272
+    // 1) S4: CS4272 on I2C SDA GPIO9 / SCL GPIO8, RST GPIO12 (docs/firmware-pins.md). It is the clock
+    //    master; if it does not come up there are no I2S clocks and the audio task waits (no output).
+    static bm_cs4272_t cs;
+    esp_err_t codec_err = bm_cs4272_init(&cs, I2C_NUM_0, GPIO_NUM_9, GPIO_NUM_8, GPIO_NUM_12);
+    if (codec_err != ESP_OK) ESP_LOGE(LOG_TAG, "CS4272 setup failed (%s): no audio", esp_err_to_name(codec_err));
+    codec_ok = codec_err == ESP_OK;
+    codec_chip_id = cs.chip_id;
+#else
     // 1) setup es8388
     bm_es8388_t es = {0};
     // 32bit R1: SDA IO39, SCL IO38 (BM 32bit-5v: IO48 / IO47), docs/firmware-pins.md
@@ -109,6 +124,8 @@ void bm_setup_audio(bm_audio_config_t config) {
     // (64 fs, datasheet table 2); ADCFsRatio / DACFsRatio stay 256 fs from the init sequence.
     ESP_ERROR_CHECK(bm_es8388_write_reg(&es, ES8388_MASTERMODE, 0x84));
 #endif
+    codec_ok = true;
+#endif
 
     // 2) Allocate a full-duplex pair on I2S0 as master
     i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0,
@@ -129,11 +146,20 @@ void bm_setup_audio(bm_audio_config_t config) {
         .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(bm_SAMPLE_RATE),
         .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_STEREO),
         .gpio_cfg = {
+#if CODEC_CS4272
+            // S4: SCLK GPIO18, LRCK GPIO17 (both from the codec), ADC data GPIO16, DAC data GPIO13.
+            .mclk = I2S_GPIO_UNUSED,
+            .bclk = GPIO_NUM_18,
+            .ws = GPIO_NUM_17,
+            .dout = GPIO_NUM_13,
+            .din = GPIO_NUM_16,
+#else
             .mclk = CODEC_CLOCK_MASTER ? I2S_GPIO_UNUSED : GPIO_NUM_21,  // ES1: GPIO21 open
             .bclk = GPIO_NUM_14,
             .ws = GPIO_NUM_12,
             .dout = GPIO_NUM_13,
             .din = GPIO_NUM_11,
+#endif
             .invert_flags = {
                 .mclk_inv = false,
                 .bclk_inv = false,

@@ -5,6 +5,92 @@ Module paths are module-relative.
 
 ## Current state
 
+- **The built S3 board is the bare-chip S3 (user, 2026-12-07: "it's the ESP32 chip version. Not the wroom")**:
+  the restored `hardware/s3/` (commit `ea2fb5e`, 2026-11-15; no hardware change until the S4 commit `ccb3bfc`)
+  is the board in the user's rack, so S2 (WROOM-1U) is not restored. On it the bare-chip circuit boots from
+  U2 (W25Q128) on the 40 MHz crystal and takes firmware over its USB-C (master 0.4.2 earlier, 0.6.0 flashed by
+  the user). Not shown by that: PSRAM (master does not enable it; fxrack's delay buffers would), and U8 /
+  +3V3 heat.
+- **One folder per version (2026-12-07, uncommitted; `Code.md` top, `jlcpcb/README.md`, `panels/README.md`)**:
+  user: master 0.6.0 flashed on their S3 board, "it's way way better" (by ear, against 0.4.2; not measured, U8 /
+  +3V3 heat with idle `spin` not checked); no ES1 board yet; "keep the original" and make S4 / S3 / ES1
+  directories with their own version in hardware, JLCPCB and panels. Now `hardware/{s4,s3,es1}/`,
+  `jlcpcb/{s4,s3,es1}/` (S4 keeps `main/` + `mcu/` inside `s4/`; `jlcpcb/README.md` is an index),
+  `panels/{s4,s3,es1}/front-{pcb,cad}/`; tools `tools/` (S4), `tools/s3/`, `tools/es1/` (was `tools/es/`);
+  docs `docs/` (S4), `docs/s3/`, `docs/es1/` (was `docs/es/`). S3 restored byte-exact from git (tree before
+  `ccb3bfc`: S3 / R3 sources, its 2026-11-15 export, panel, generators, geometry, fit evidence). No KiCad or
+  fab file changed; manifests and export reports carry the new paths (hashes re-verified; S3's absolute
+  workspace paths now repo-relative). Shared `check` on S4 carrier, S4 MCU, S3, ES1: ERC 0, DRC 0 / 0 / 0, no
+  exclusions, manifests equal; panel DRC 0 x 3; `check_edges.py` S4 as before; the three printed-panel scripts
+  run in a scratch copy give byte-identical STLs (`research/split-2026-12-07/`). Outside the module, three
+  template / source paths follow the move (path only): `devices/clock-center/tools/build_project.py`,
+  `modules/multi-mix/tools/build_project.py`, `modules/4mix/tools/import_footprints.py`.
+  **S3 holes:** its 18 footprint thermal vias (U1, U4) are 0.2 mm and its `.kicad_pro` minimum hole is 0.2
+  (exported before the 0.3 mm rule): bring them to 0.3 mm when S3 is next changed, and re-export with the
+  pre-order check before ordering it again (`jlcpcb/s3/README.md`). Entries below use the paths of their day
+  (`hardware/` = now `hardware/s4/` from S4 on, `hardware/s3/` before; `*/es/` = now `*/es1/`).
+- **master 0.6.0 on the ES8388 boards (2026-12-07, uncommitted; `firmware/README.md` master State and
+  Steady supply current)**: user: "make all these changes to the other two" was meant as master on the
+  ES8388 boards (S3 / ES1), not polysynth / fxrack: "Undo those". The polysynth 0.1.1 / fxrack 0.2.0 port
+  (idle spin; fxrack input expander on CC 27) is reverted, both back to HEAD 0.1.0 (rebuilt S3 `p`, host
+  tests pass). master needs no port: one source for S4 / S3 / ES1, so the S3 / ES1 builds already have
+  the `test` / `noise` commands, idle `spin` (block rate 2756 Hz there), the expander and the page; only
+  codec setup, pins and 44.1 kHz differ. Built S3 / ES1 / S4 0 warnings, host tests 1016 pass (they run at
+  44.1 kHz), web check 110 pass. **Not flashed on an ES8388 board** (only the S4 board connected): flash
+  with `./flash.sh s3 master`. Open: +3V3 regulator heat with `spin` on an ES8388 board; whether the
+  user's S3 board (master 0.4.2, sleeping cores, 2756 Hz block rate) is the source of the 689 / 2756 Hz
+  tone family on the S4 board's inputs.
+- **master 0.6.0 (2026-12-07, uncommitted; `firmware/README.md` section Parallel bus expander)**: user: "the most
+  [noise is] coming from Parallel", "add the expander FX before the compressor. We can turn it on if needed."
+  Downward expander on the parallel bus before its compressor (`par_exp_*`: threshold -60, 1:4, range 40,
+  attack 0.5 ms, hold 30 ms, release 150 ms; **off by default**), meter `gr_exp`, page slot Expander on the
+  PARALLEL strip. Host tests 1016 pass, S4 + ES1 build 0 warnings. **Flashed on the first S4 board**
+  (`hello|master|0.6.0`). Real output (user patched it to B2X2 IN1, live sources in, nothing playing): on
+  0.5.2 -58.7 dBFS rms (half of it tones: 689 / 2756 / 5513 / 11025 Hz from a 44.1 kHz device, 2349 Hz,
+  200 Hz family); on 0.6.0 with the user's settings **expander off -54.2 / on -65.8 dBFS rms** (A -55.9 /
+  -67.3; gr_exp 40 dB in silence; `research/master/expander-2026-12-07/exp_ab.py`), left off (not saved).
+  Page (user: "update the web UI", "show me how to run it"): phone strip-header padding fix (web check 110
+  pass, no failure left), Firefox named as a Web Serial browser (the user's Firefox 161 drives the module).
+  Run: `firmware/master/web/run.sh`, open `http://localhost:3000`, Connect.
+- **master 0.5.2 (2026-12-07, uncommitted; `firmware/README.md` section Noise check switches)**: user: noop
+  "way way quieter" than master, "when the ESP is getting busy, it adds noise". 0.5.1 added the bench `noise`
+  command (LED PWM / steady, knob reads, idle cores, chain / sum / mute; not saved). Measured through the usb-audio
+  2x2 (silence in): master -55 dBFS out vs noop's sum path -83; the difference is the chain's gain at the user's
+  saved settings (**+35 dB below -40 dBFS in**), lifting the usb-audio board's -91 dBFS input noise; the busy CPU
+  only adds a 3 kHz block-rate tone (-67 dBFS out after the gain; `mute` with full load is as quiet as idle).
+  0.5.2: `noise idle sleep|spin1|spin`, **default `spin`** (both idle cores keep running): 3 kHz -67 -> -87 dBFS.
+  Built (0 warnings), flashed on the first S4 board, default verified after power-up. Open: input gate /
+  expander (proposed to the user), +3V3 current / U2 heat with `spin`, USB ground loop test (32bit USB-C out).
+- **noop 0.3.0 (2026-12-07, uncommitted; `firmware/README.md` section noop)**: user on 0.2.0: "a bit" of noise,
+  then "input 1 and 2 together and send the result [to] both outs". MCU pass now sums IN1 + IN2 per frame (64-bit,
+  clipped at full scale, unity per input) to OUT1 and OUT2; codec loop stays stereo (the CS4272 loop can't mix).
+  Flashed on the first S4 board: `noop_0.3.0`, 240 MHz, `CS4272 up`, 2999 blocks in the first second, 0 I2S
+  overflows; not heard by me (no usb-audio board connected). 0.2.0 below is the unmixed version.
+- **noop 0.2.0 (2026-12-07, replaced by 0.3.0)**: user: noop 0.1.0 (codec on, DAC
+  fed zeros, MCU idle at 80 MHz) "produce no noise at all", now "a noise passover without doing any processing".
+  `firmware/noop/` (S4 only; `./flash.sh s4 noop`): master's CS4272 driver and master's I2S unchanged (slave,
+  16-frame blocks, 3 DMA buffers, core-1 task at top priority, 240 MHz, 1000 Hz tick); the task reads a block and
+  writes the same buffer out, nothing else. MODE = MCU pass (LED on, boot) / codec loop (LED off: CS4272 LOOP bit,
+  `CS4272_MODE2_LOOP` added to `bm_cs4272.h`, ESP32-S3 I2S stopped). Flashed on the first S4 board: 240 MHz,
+  `CS4272 up`, 2999 blocks in the first second, 0 I2S overflows. Open: listening / measuring MCU pass vs codec loop
+  vs master (usb-audio board not connected), MODE not pressed yet. The board runs noop now: flash master again to
+  go back (its saved settings stay in NVS). 0.1.0 (silent, user) is replaced; its result is in the README.
+- **S4 first bring-up + master 0.5.0 (2026-12-07, uncommitted; `firmware/README.md` sections Board and master /
+  Bench test)**: user: first S4 board (CS4272) on USB, "allow to select the audio codec when flashing", master only
+  for this board. `flash.sh` / `compile.sh` ask for the board first (`s4` default, `s3`, `es1`; also on the command
+  line in any order), then the firmwares that board runs (s4: master only). master: CS4272 driver
+  (`bm_cs4272.c`), S4 pins, 48 kHz, S4 pots / MODE / LED; `test` bench commands (tone / quiet / latency /
+  capture over a loop cable). Flashed on the board: the MCU board boots (ESP32-S3R8, 16 MB flash, 40 MHz), the
+  CS4272 answers and runs as clock master at 48 kHz. Loop OUT -> IN: gain -0.6 dB, flat to -0.27 dB at 22 kHz,
+  THD+N -93..-97 dB (50 Hz..20 kHz, -6..-0.1 dBFS), noise -107 dBFS, crosstalk -108 dB, in -> out 2.19 ms; chain
+  34 % / 37 % CPU. Host tests 964 pass; S3 / ES1 master, polysynth, fxrack still build. **Through a usb-audio
+  board (crossed, same day; `firmware/README.md` Bench test):** the chain on the module equals `ms_render`
+  (tone steps within 0.36 dB, demo loop envelopes within 0.36 dB, meters = render), 60 s tone with no click or
+  dropout; noise in silence: -91 dBFS arriving from the usb-audio outputs (module's own loop -107), -84.5 out
+  in bypass, -78.6 (-79.9 A) out with the factory chain (parallel make-up lifts it ~6 dB); a 3 kHz tone (the
+  module's block rate) at -96 dBFS couples through the ground between the boards. Open: pots / MODE / LED on
+  S4, levels in volts at the jacks, U2 heat, noise with the module's USB unplugged and with the live sources,
+  listening.
 - **ES1 variant (2026-11-23, uncommitted; docs/research.md section 10, `jlcpcb/es/README.md`)**: user: keep the
   CS4272 S4 and add the ES8388 board "with the PLL and the separate power supply" to order both and compare.
   `hardware/es/32bit-es.*` = S3 / R3 + U10 LP5907MFX-3.3 (+5V -> +3V3_A -> R5 10R -> +3V3_8388; the codec no
@@ -36,7 +122,7 @@ Module paths are module-relative.
   `tools/import_footprints.py` and the project's 0.3 mm minimum-hole rule updated, `research/fab-review/t02.py`),
   so no hole on either board is under 0.3 mm; ERC 0 / DRC 0 / unconnected 0 / parity 0, `mcu/` re-exported
   (BOM / CPL unchanged). `docs/fit/` (assembly renders, ERC / DRC JSON), the schematic PDFs, `Code.md` and
-  `README.md` now describe S4. Open: CS4272 driver in `master`, JLCPCB preview, bench (U2 heat first). **Everything from here down describes S3 (ES8388) and is history once S4 is accepted.**
+  `README.md` now describe S4. Open: JLCPCB preview, bench (U2 heat first; CS4272 driver in `master` since 0.5.0, see the top entry). **Everything from here down describes S3 (ES8388) and is history once S4 is accepted.**
 - **S3 schematic** (2026-11-15, `hardware/32bit.kicad_sch`, ERC 0, netlist asserted, 116 parts / 118 nets):
   the ESP32-S3-WROOM-1U-N16R8 module (JLCPCB Standard PCBA only) is replaced by its contents, all
   Economic: **U1 ESP32-S3R8** (QFN-56, 8 MB octal PSRAM inside, C2913194), **U2 W25Q128JVSIQ** 16 MB
@@ -113,6 +199,8 @@ Module paths are module-relative.
 
 ## Boundaries
 
-Shared tools stay in `../../opt/`. Use `tools/kicad-project.json` for doctor/check.
+Shared tools stay in `../../opt/`. Use the version's profile for doctor/check: `tools/kicad-project.json`
+(S4 carrier + panel), `tools/kicad-project-mcu.json` (S4 MCU board), `tools/s3/kicad-project.json`,
+`tools/es1/kicad-project.json`.
 Raw reports and caches go in the ignored `research/`. Bread Modular is read-only.
 No merges, pushes, orders or uploads.

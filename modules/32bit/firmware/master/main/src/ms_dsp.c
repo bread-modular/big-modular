@@ -201,6 +201,33 @@ static float comp_run(const ms_comp_coef_t *c, ms_comp_state_t *s, const float *
     return gr_max * amount;
 }
 
+// Downward expander (see ms_exp_coef_t). Writes the linear gain for each sample
+// of the detector signal; returns the largest gain reduction (dB) of the block.
+static float exp_run(const ms_exp_coef_t *c, ms_exp_state_t *s, const float *det, float *gain, int n) {
+    float gr = s->gr, gr_max = 0.0f;
+    uint32_t held = s->held;
+    for (int i = 0; i < n; i++) {
+        float under = c->thr_db - DB_PER_LOG2 * ms_fast_log2(fabsf(det[i]) + 1e-10f);
+        float want = under > 0.0f ? c->slope * under : 0.0f;
+        if (want > c->range_db) want = c->range_db;
+        if (want <= gr) {
+            // Loud enough to open it this far (or hold it open): start the hold again.
+            gr += c->att * (want - gr);
+            held = c->hold;
+        } else if (held) {
+            held--;
+        } else {
+            gr += c->rel * (want - gr);
+        }
+        if (gr < 1e-9f) gr = 0.0f;
+        if (gr > gr_max) gr_max = gr;
+        gain[i] = ms_fast_exp2(-LOG2_PER_DB * gr);
+    }
+    s->gr = gr;
+    s->held = held;
+    return gr_max;
+}
+
 // The glue's sidechain (see ms_glue_coef_t). Writes the linear gain for each
 // sample of the detector input; returns the largest gain reduction (dB).
 static float glue_run(const ms_glue_coef_t *c, ms_glue_state_t *s, const float *det, float *gain, int n) {
@@ -495,11 +522,15 @@ void ms_dsp_process(ms_dsp_t *d, const float *in_k, const float *in_m, float *ou
     }
     peak_into(&mt->mix, m, n);
 
-    // Main sum, with the parallel compressor fed from both channels.
+    // Main sum, with the parallel bus (expander, compressor) fed from both channels.
     for (int i = 0; i < n; i++) x[i] = k[i] * g[MS_G_LVL_K] + m[i] * g[MS_G_LVL_M];
     if (c->par_on) {
         float p[MS_BLOCK_MAX];
         for (int i = 0; i < n; i++) p[i] = k[i] * g[MS_G_SEND_K] + m[i] * g[MS_G_SEND_M];
+        if (c->par_exp_on) {
+            max_into(&mt->gr_exp, exp_run(&c->par_exp, &d->par_exp, p, gain, n));
+            for (int i = 0; i < n; i++) p[i] *= gain[i];
+        }
         max_into(&mt->gr_par, comp_run(&c->par, &d->par, p, gain, n, 1.0f));
         for (int i = 0; i < n; i++) {
             p[i] *= gain[i] * g[MS_G_PAR_RET];

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Serves the settings page on http://localhost:3000 (Web Serial needs localhost or
-# https; Chrome / Edge). Whatever listens on the port is stopped first.
+# https; Chrome / Edge / Firefox). Whatever listens on the port is stopped first.
 #
 #   ./run.sh            then open http://localhost:3000  (add ?demo to try it without the module)
 #   PORT=3001 ./run.sh  another port

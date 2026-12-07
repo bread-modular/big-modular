@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 MODULE = Path(__file__).resolve().parents[1]
-TEMPLATE = MODULE.parents[1] / 'modules/32bit/hardware/32bit-mcu.kicad_pro'
+TEMPLATE = MODULE.parents[1] / 'modules/32bit/hardware/s4/32bit-mcu.kicad_pro'
 
 PROJECTS = {
     'clock-center': dict(rails=['GND', '+5V', '+3V3', '+1V1', '/VBUS_PC', '/VREG_LX'],

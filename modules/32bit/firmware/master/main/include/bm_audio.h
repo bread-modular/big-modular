@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -7,7 +8,12 @@
 extern "C" {
 #endif
 
+#if CODEC_CS4272
+// S4: the CS4272 runs from its 24.576 MHz oscillator, MCLK / 512.
+#define bm_SAMPLE_RATE 48000
+#else
 #define bm_SAMPLE_RATE 44100
+#endif
 
 // Small blocks for a short way through the module: the output lags the input
 // by BM_AUDIO_DMA_DESC_NUM (+ up to 1) blocks of BM_AUDIO_FRAMES frames, plus
@@ -40,6 +46,10 @@ typedef struct {
 } bm_audio_stats_t;
 
 void bm_audio_get_stats(bm_audio_stats_t *st);
+
+// The codec answered and took its settings (CS4272: the chip ID register; ES8388: 0).
+bool bm_audio_codec_ok(void);
+uint8_t bm_audio_codec_id(void);
 
 #ifdef __cplusplus
 }

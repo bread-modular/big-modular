@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   32bit master: settings page. Talks to the module over its USB-C port with Web
-  Serial (Chrome / Edge on a computer; not Firefox or Safari). Run ./run.sh and
+  Serial (Chrome / Edge / Firefox on a computer; not Safari). Run ./run.sh and
   open http://localhost:3000, or open this file directly.
 
   Left: a mixer of four channel strips (kick, mix, parallel bus, master), each
@@ -375,7 +375,7 @@
   body.mobile .slotname { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.mobile .fadrow { min-height: 0; }
   body.narrow .stop { flex-direction: column; align-items: stretch; }
-  body.narrow .shead { padding: 6px 6px 3px; }
+  body.narrow .shead { padding: 5px 6px 4px; }
   body.narrow .ssub { display: none; }
   body.narrow .sname { font-size: 11px; letter-spacing: 0.06em; }
   body.narrow .mbtns { padding: 0 5px 5px; gap: 4px; }
@@ -588,6 +588,8 @@ const STRIPS = [
     channel: ["par_send_k", "par_send_m", "par_ret"],
     hint: "The parallel bus: what the two sends feed in, and how loud the compressed signal returns into the main.",
     devices: [
+      { id: "par_exp", name: "Expander", match: /^par_exp_/, on: "par_exp_on", gr: ["gr_exp"], view: "expander",
+        hint: "Downward expander before the compressor: turns down what is quieter than its threshold (the inputs' noise between the notes), so the compressor and its make-up do not lift it." },
       { id: "par", name: "Compressor", match: /^par_/, on: "par_on", gr: ["gr_par"], view: "compressor",
         hint: "Kick send + mix send into one heavy compressor. The return fader mixes it under the main, for thickness." },
     ],
@@ -814,6 +816,7 @@ class DemoLink {
       gr_klim: gr(v("k_lim_on"), (kick + v("k_lim_gain") - v("k_lim_ceil")) * hit),
       gr_lo: band("lo", 0), gr_mid: band("mid", -10), gr_hi: band("hi", -22),
       gr_par: gr(v("par_on"), (Math.max(kick, mix) - 6 - v("par_thr")) * (1 - 1 / v("par_ratio")) * (0.8 + 0.2 * hit)),
+      gr_exp: gr(v("par_on") && v("par_exp_on"), expGr(Math.max(kick, mix) - 6, v("par_exp_thr"), v("par_exp_ratio"), v("par_exp_range"))),
       gr_glue: gr(v("glue_on"), (-6 + 6 * hit + Math.sin(t * 1.3) - v("glue_thr")) * 0.5),
       gr_lim: gr(v("lim_on"), (-2 + 3 * hit + v("lim_gain") - v("lim_ceil")) * hit),
       cpu: bypass ? 4 : 47, cpu_max: bypass ? 6 : 58,
@@ -880,11 +883,13 @@ const fmtUnit = (p, v) => {
   if (p.kind === "bool") return v >= 0.5 ? "on" : "off";
   if (isOff(p, v)) return "off";
   if (p.unit === "Q") return "Q " + fmt(p, v);
+  if (p.unit === "1:") return "1:" + fmt(p, v);  // expander ratio
   return minus(fmt(p, v)) + (p.unit.startsWith(":") ? "" : " ") + p.unit;
 };
 // Typed text as a value: "off", "1.2k", "−3", "12,5".
 const parseValue = (p, text) => {
   text = text.trim().replace(",", ".").replace("−", "-").replace(/^q\s*/i, "");
+  if (p.unit === "1:") text = text.replace(/^1\s*:\s*/, "");
   if (/^(off|-?inf|-?∞)$/i.test(text)) return p.min;
   const m = /^(-?[\d.]+)\s*(k)?/i.exec(text);
   return m ? parseFloat(m[1]) * (m[2] ? 1000 : 1) : NaN;
@@ -1342,12 +1347,13 @@ function levelFor(gr, f) {
 }
 
 // Transfer curve: input level -> output level, the 1:1 line dashed, the threshold
-// marked and a dot where the compressor works now.
-function transferDraw(ch, grAt, thr, grName, makeup) {
-  const L = 30, R = 10, T = 22, B = 18, lo = -60, hi = 6;
+// marked and a dot where the compressor works now. opts: lo / hi / grid (dB) of
+// the axes, levelAt(gr) for the dot when the reduction does not grow with the level.
+function transferDraw(ch, grAt, thr, grName, makeup, opts = {}) {
+  const L = 30, R = 10, T = 22, B = 18, lo = opts.lo ?? -60, hi = opts.hi ?? 6;
   const side = Math.min(ch.w - L - R, ch.h - T - B);
   const x = (db) => L + (db - lo) / (hi - lo) * side, y = (db) => T + (hi - db) / (hi - lo) * side;
-  for (const db of [0, -12, -24, -36, -48]) {
+  for (const db of opts.grid ?? [0, -12, -24, -36, -48]) {
     svgEl("line", { class: db === 0 ? "gl0" : "gl", x1: x(lo), x2: x(hi), y1: y(db), y2: y(db) }, ch.svg);
     svgEl("line", { class: db === 0 ? "gl0" : "gl", x1: x(db), x2: x(db), y1: y(lo), y2: y(hi) }, ch.svg);
     svgEl("text", { class: "ax", x: L - 4, y: y(db) + 3, "text-anchor": "end" }, ch.svg).textContent = minus(String(db));
@@ -1359,7 +1365,7 @@ function transferDraw(ch, grAt, thr, grName, makeup) {
   for (let db = lo; db <= hi; db += 0.5) pts.push([x(db), y(clamp(db - grAt(db) + makeup, lo, hi))]);
   svgEl("path", { d: path(pts), fill: "none", stroke: "var(--accent)", "stroke-width": 2 }, ch.svg);
   const gr = state.meters[grName] ?? 0;
-  const at = gr > 0.05 ? levelFor(gr, grAt) : null;
+  const at = gr > 0.05 ? (opts.levelAt ? opts.levelAt(gr) : levelFor(gr, grAt)) : null;
   if (at !== null && at <= hi) svgEl("circle", { cx: x(at), cy: y(clamp(at - gr + makeup, lo, hi)), r: 5, fill: "var(--text-primary)", stroke: "var(--surface-0)", "stroke-width": 2 }, ch.svg);
   ch.readout.textContent = `GR ${grText(gr)}`;
   // the area right of the square: nothing
@@ -1567,6 +1573,34 @@ function viewCompressor(dev, body) {
   if (isMobile()) body.append(mid, right); else body.append(curve.box, mid, right);
 }
 
+// Expander (parallel bus, before the compressor): the static curve with the
+// working point, the reduction over time, the settings.
+const expGr = (x, thr, ratio, range) => Math.min(range, Math.max(0, thr - x) * (ratio - 1));
+function viewExpander(dev, body) {
+  const p = (k) => P(`par_exp_${k}`);
+  if (!has("par_exp_thr", "par_exp_ratio", "par_exp_range", "par_exp_att", "par_exp_hold", "par_exp_rel")) return viewGeneric(dev, body);
+  const curve = chart("", "Curve (in → out)", (ch) => {
+    const thr = p("thr").value, ratio = p("ratio").value, range = p("range").value;
+    // at the full range the level can be anywhere below the bend: the dot sits on the bend
+    transferDraw(ch, (x) => expGr(x, thr, ratio, range), thr, "gr_exp", 0,
+      { lo: -96, hi: 0, grid: [0, -24, -48, -72], levelAt: (gr) => thr - Math.min(gr, range) / (ratio - 1) });
+  });
+  curve.box.style.flex = "0 0 230px";
+  const hist = chart("grow", "Reduction and the bus return, last 10 s", (ch) => historyDraw(ch, [["par", "Return"]], "gr_exp", null));
+  state.detailMeters.push(() => { hist.render(); curve.render(); });
+  const mid = el("div", "dcol grow");
+  if (isMobile()) {
+    curve.box.style.flex = "1 1 0";
+    hist.box.style.flex = "1.5 1 0";
+    mid.append(graphs(curve.box, hist.box));
+  } else mid.append(hist.box);
+  const right = el("div", "dcol fixed");
+  fixedWidth(right, 300);
+  right.append(card("Expander", knobs(knob(p("thr"), { label: "Threshold" }), knob(p("ratio"), { label: "Ratio" }), knob(p("range"), { label: "Range" }),
+    knob(p("att"), { label: "Attack" }), knob(p("hold"), { label: "Hold" }), knob(p("rel"), { label: "Release" }))));
+  if (isMobile()) body.append(mid, right); else body.append(curve.box, mid, right);
+}
+
 // Glue: static curve, an analog reduction needle, the timing, the settings.
 const GLUE_KNEE = [6, 4, 4];
 function viewGlue(dev, body) {
@@ -1767,7 +1801,7 @@ function viewGeneric(dev, body) {
   body.append(col);
 }
 
-const VIEWS = { filter: viewFilter, limiter: viewLimiter, compressor: viewCompressor, glue: viewGlue, multiband: viewMultiband, channel: viewChannel };
+const VIEWS = { filter: viewFilter, limiter: viewLimiter, compressor: viewCompressor, expander: viewExpander, glue: viewGlue, multiband: viewMultiband, channel: viewChannel };
 
 // ---------------------------------------------------------------- the mixer
 
@@ -1997,6 +2031,7 @@ function summaryOf(dev) {
     case "limiter": return `ceiling ${t(pre + "_ceil")} · ${isOn(pre + "_auto") && P(pre + "_auto") ? "auto" : t(pre + "_rel")}`;
     case "multiband": return `${t("mb_sc")} key · ${t("mb_f1").replace(" Hz", "")} / ${t("mb_f2")}`;
     case "compressor": return `${t("par_thr")} · ${t("par_ratio")}`;
+    case "expander": return `${t("par_exp_thr")} · ${t("par_exp_ratio")}`;
     case "glue": return `${t("glue_thr")} · ${t("glue_ratio")}:1`;
     default: return `${dev.sections.reduce((n, s) => n + s.params.length, 0)} settings`;
   }
@@ -2533,7 +2568,7 @@ $("barBypass").onclick = () => $("bypass").onclick();
 
 $("connect").onclick = async () => {
   if (state.link) return disconnect();
-  if (!("serial" in navigator)) return note("This browser has no Web Serial. Use Chrome or Edge on a computer" + (isMobile() ? ", or try the demo." : "."), true);
+  if (!("serial" in navigator)) return note("This browser has no Web Serial. Use Chrome, Edge or Firefox on a computer" + (isMobile() ? ", or try the demo." : "."), true);
   let port;
   try { port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] }); } catch (e) { return; }
   const link = new SerialLink(port, onLine, () => { if (state.link === link) disconnect("The module was unplugged."); });

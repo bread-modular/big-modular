@@ -23,6 +23,7 @@ const ms_group_def_t ms_group_defs[] = {
     {"mb_mid", "Mid band"},
     {"mb_hi", "High band"},
     {"par", "Parallel compression"},
+    {"par_exp", "Parallel bus expander"},
     {"glue", "Glue compressor"},
     {"o_flt", "Master filter"},
     {"lim", "Limiter"},
@@ -272,8 +273,15 @@ void ms_coefs_from_params(const float v[MS_P_COUNT], float fs, int block, ms_coe
         c->g[MS_G_MB_LO + b] = ms_db_to_lin(p[5]) * mb_out;
     }
 
-    // Parallel compressor
+    // Parallel bus: expander, then the compressor
     c->par_on = v[MS_P_PAR_ON] >= 0.5f;
+    c->par_exp_on = v[MS_P_PAR_EXP_ON] >= 0.5f;
+    c->par_exp.thr_db = v[MS_P_PAR_EXP_THR];
+    c->par_exp.slope = v[MS_P_PAR_EXP_RATIO] - 1.0f;
+    c->par_exp.range_db = v[MS_P_PAR_EXP_RANGE];
+    c->par_exp.att = ms_time_coef(fs, v[MS_P_PAR_EXP_ATT] * 0.001f);
+    c->par_exp.rel = ms_time_coef(fs, v[MS_P_PAR_EXP_REL] * 0.001f);
+    c->par_exp.hold = (uint32_t)(v[MS_P_PAR_EXP_HOLD] * 0.001f * fs + 0.5f);
     comp_set(&c->par, fs, v[MS_P_PAR_THR], v[MS_P_PAR_RATIO], COMP_KNEE_DB, v[MS_P_PAR_ATT] * 0.001f,
              v[MS_P_PAR_REL] * 0.001f, COMP_RANGE_DB);
 

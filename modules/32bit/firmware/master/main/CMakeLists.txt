@@ -7,6 +7,7 @@ idf_component_register(
     SRCS
         "main.c"
         "src/bm_audio.c"
+        "src/bm_cs4272.c"
         "src/bm_es8388.c"
         "src/bm_led.c"
         "src/ms_ctl.c"
@@ -32,6 +33,7 @@ idf_component_register(
 
 target_compile_definitions(${COMPONENT_LIB} PRIVATE
     CODEC_CLOCK_MASTER=${CODEC_CLOCK_MASTER}
+    CODEC_CS4272=${CODEC_CS4272}
     FIRMWARE_NAME="master"
     FIRMWARE_VERSION="${FIRMWARE_VERSION}"
 )

@@ -1,9 +1,17 @@
 # 32bit firmware (ESP32-S3)
 
-Three firmwares, one ESP-IDF project each: `polysynth` (default), `fxrack`
+Three firmwares, one ESP-IDF project each: `polysynth`, `fxrack`
 (the Bread Modular 32bit fxrack, see [fxrack](#fxrack)) and `master` (end-of-chain
-processor for a live set, set up from a web page over USB, see [master](#master)).
-Pick one with the first argument of `compile.sh` / `flash.sh`.
+processor for a live set, set up from a web page over USB, see [master](#master)),
+plus `noop`, a bench firmware that mixes the two inputs to both outputs with no other processing (see [noop](#noop)).
+Pick the board (audio codec) first, then the firmware: `flash.sh` asks for both
+(section Board). The S4 board (CS4272) runs master and noop; polysynth and fxrack need MIDI (and fxrack
+the CV jacks), which only the ES8388 boards have, so they run on S3 / ES1.
+
+master is one source for every board: its changes since 0.5.0 (the `test` / `noise` bench commands, both
+idle cores running, the parallel bus expander, the page) are in the S3 / ES1 (ES8388) builds too; only the
+codec driver, the pins and the sample rate differ (sections Board and
+[Steady supply current](#steady-supply-current-master-every-board)). polysynth and fxrack stay at 0.1.0.
 
 ## polysynth
 
@@ -84,6 +92,24 @@ Its analog output can go to +4.5 dB (33), but ~0.9 Vrms full scale on a 3.3 V
 supply has only ~2 dB to the rail, so a full-scale signal would clip in the
 codec; the level is made in the digital domain instead.
 
+## Steady supply current (master, every board)
+
+master 0.5.2 and later, on every board (S4, S3, ES1: one source): both cores' idle tasks keep running
+instead of waiting for an interrupt (an ESP-IDF idle hook that returns false, `master/main/main.c`;
+`noise idle` switches it on the bench). A core that waits has its clock gated and wakes for every audio
+block, so the ESP32-S3's supply current steps at the block rate and the audio picks that up as a tone.
+Measured on the S4 board (section Noise check switches): the 3 kHz block-rate tone (48 kHz / 16) fell by
+19..22 dB with both cores running (-67 -> -87 dBFS at the output), by only 13..16 dB with the audio core
+alone, so both run. On the ES8388 boards the block rate is 44.1 kHz / 16 = **2756 Hz**; same code, not
+measured there (the user's S3 board on 0.6.0 sounds "way way better" than on 0.4.2, by ear). Cost: the ESP32-S3 draws its 240 MHz running current all the time, on the board's +3V3
+regulator; not measured.
+
+polysynth and fxrack are unchanged (0.1.0: the cores sleep between their 64-frame blocks, 689 Hz at
+44.1 kHz). The 689 / 2756 / 5513 / 11025 Hz tone family on the S4 master's inputs (Noise check switches,
+Parallel bus expander) sits at 44.1 kHz / 64 and / 16: the block rates of polysynth / fxrack and of master
+on an ES8388 board. If an ES8388 32bit running master 0.5.1 or older (sleeping cores), polysynth or fxrack
+shares the rack, it is a candidate source; not checked.
+
 ## JP1 setting (required)
 
 JP1 picks the MIDI input path and the firmware must match it, as in the 8bit /
@@ -97,43 +123,56 @@ interactively, or `JP1=`):
 
 A build without the setting stops at CMake (and `bm_midi.c` has an `#error`).
 
-## Board: S3 or ES1
+## Board (audio codec): S4, S3 or ES1
 
-Two ES8388 boards differ in who makes the I2S clocks. Pick the board with `BOARD=` (all three firmwares):
+Pick the board first: it decides the codec driver, the pins, the clocks and which firmwares can run.
+`flash.sh` and `compile.sh` ask for it in a menu (Enter = s4) unless it is on the command line
+(`s4`, `s3`, `es1`, in any order with the firmware and the JP1 setting) or in `BOARD=`. Then `flash.sh`
+asks for the firmware, from those the board runs (s4: master or noop, Enter = master), then for
+JP1 if the firmware uses MIDI.
 
-| `BOARD=` | Board | Define | Clocks |
+| Board | Codec, clocks | Defines | Firmwares |
 |---|---|---|---|
-| `s3` (default) | S3 carrier (`hardware/` before S4, the built boards) | `CODEC_CLOCK_MASTER=0` | ESP32-S3 = I2S master, MCLK 256 fs on GPIO21 from its PLL |
-| `es1` | ES1 carrier (`hardware/es/`, docs/research.md section 10) | `CODEC_CLOCK_MASTER=1` | Y2 11.2896 MHz -> ES8388 MCLK; ES8388 = I2S master (register 8 = 0x84: BCLK = MCLK / 4 = 64 fs), ESP32-S3 = slave, GPIO21 unused |
+| `s4` (default) | S4 carrier (`hardware/s4/`, the latest): **CS4272**, I2S clock master on its 24.576 MHz oscillator (MCLK / 512 = **48 kHz**, SCLK 64 fs, I2S 24-bit); ESP32-S3 = slave. S4 pins (`../docs/firmware-pins.md`): I2C SDA 9 / SCL 8, RST 12, SCLK 18, LRCK 17, ADC 16, DAC 13, POT1 / POT2 GPIO7 / 6, MODE 38, LED 39 | `CODEC_CS4272=1 CODEC_CLOCK_MASTER=1` | master, noop (no MIDI, no CV jacks) |
+| `s3` | S3 carrier (`hardware/s3/`, the original; built and in use): ES8388; ESP32-S3 = I2S master, MCLK 256 fs on GPIO21 from its PLL, 44.1 kHz | `CODEC_CLOCK_MASTER=0` | polysynth, fxrack, master |
+| `es1` | ES1 carrier (`hardware/es1/`, docs/research.md section 10): ES8388 on Y2 11.2896 MHz, ES8388 = I2S master (register 8 = 0x84: BCLK = MCLK / 4 = 64 fs), ESP32-S3 = slave, GPIO21 unused, 44.1 kHz | `CODEC_CLOCK_MASTER=1` | polysynth, fxrack, master |
 
-Both keep 44.1 kHz, 24-bit (master) or 16-bit (fxrack, polysynth) words. Use the matching build: an ES1 build on an S3
-board gets no MCLK (silence), an S3 build on an ES1 board runs the codec on Y2 against the ESP32-S3's own BCLK /
-LRCK (two unrelated clocks: clicks and drift). The ES1 builds compile; no ES1 board exists yet, so they are not
-bench-tested.
+`CODEC_CS4272` is a master / noop define only (noop builds for S4 only). Use the matching build: the pins differ between S4 and the
+ES8388 boards (an S3 build on S4 drives the codec's I2C pins as the MODE button), an ES1 build on an S3
+board gets no MCLK (silence), an S3 build on an ES1 board runs the codec on Y2 against the ESP32-S3's
+own BCLK / LRCK (two unrelated clocks: clicks and drift). The ES1 builds compile; no ES1 board exists
+yet, so they are not bench-tested. The S4 build is bench-tested (section master, Bench test). master's S3 /
+ES1 builds have every master change (one source, section master State); the user flashed master 0.6.0 on
+their S3 board on 2026-12-07 and hears it "way way better" than 0.4.2 (not measured).
 
-```sh
-BOARD=es1 ./compile.sh master
-BOARD=es1 ./flash.sh p fxrack
-```
+The CS4272 driver is `master/main/src/bm_cs4272.c`: RST low, then high; `03h` to register 7 (control
+port + power-down) within 10 ms; registers 1..6 (single speed, ratio 512, master, I2S; no auto-mute,
+no de-emphasis; 0 dB both channels; ADC I2S, high-pass on), three read back; then `02h` to register 7
+(power up). If the codec does not answer on I2C, the log says so, `test` reports `ok=0` and there is no
+audio (no clocks).
 
 ## Use
 
 ```sh
 ./setup.sh                    # once: checks / reuses ESP-IDF v5.5.1 (~/esp/esp-idf, ~/.espressif)
-./compile.sh p                # build only (polysynth = the default)
-./compile.sh p fxrack         # build the fxrack firmware (also: fxrack p)
-./compile.sh master           # build master (no MIDI in it: no JP1 setting)
-./flash.sh                    # pick the firmware, JP1 and the port from menus
-./flash.sh p                  # pick the firmware (Enter = polysynth) and the port
-./flash.sh p fxrack           # build + flash fxrack over the module's USB-C, no firmware menu
-./flash.sh p fxrack /dev/ttyACM0   # explicit port (macOS: /dev/cu.usbmodemXXXX)
-./flash.sh master             # build + flash master
-MONITOR=1 ./flash.sh p fxrack # flash, then show the log (Ctrl-] quits)
+./flash.sh                    # menus: board (codec), firmware, JP1, port
+./flash.sh s4                 # S4 (CS4272): pick master or noop, then the port
+./flash.sh s4 master /dev/ttyACM0   # no menus (macOS: /dev/cu.usbmodemXXXX)
+./flash.sh s4 noop            # S4: the noop bench firmware (noise check)
+./flash.sh s3 p fxrack        # ES8388 S3 board, fxrack, JP1 = p
+./flash.sh s3                 # S3: pick the firmware (Enter = polysynth), then JP1
+./flash.sh s3 master          # master on the ES8388 S3 board (no MIDI: no JP1)
+./compile.sh s4               # build only (s4: master)
+./compile.sh s4 noop          # build noop
+./compile.sh s3 p             # build polysynth for S3 (the default firmware of the ES8388 boards)
+./compile.sh es1 fxrack p     # build fxrack for ES1
+MONITOR=1 ./flash.sh s3 p fxrack   # flash, then show the log (Ctrl-] quits)
 ```
 
-`flash.sh` asks which firmware to flash (as the 16bit `flash.sh` asks for the
-app) unless it is on the command line or in `FIRMWARE=`; `compile.sh` never
-asks and builds polysynth by default.
+`flash.sh` asks for what is not on the command line or in `BOARD=` / `FIRMWARE=` / `JP1=` (the
+firmware menu as the 16bit `flash.sh` asks for the app); `compile.sh` asks for the board and JP1 but
+not for the firmware (master on s4, polysynth on s3 / es1; name noop to build it). With no terminal input a menu stops the
+script instead of waiting.
 
 The scripts are wrappers (`jumper.sh`) over the shared `opt/esp32-tools`, like
 the ATtiny1616 firmwares over `opt/attiny1616-tools`. `setup.sh` downloads
@@ -279,7 +318,7 @@ the LED, button debounce, and the motion recorder
 MIDI Start, abort, overdub hold / click / new CC; in the app, a recorded CV1
 overrides the live knob and the overdub LED blinks).
 
-Built with ESP-IDF v5.5.1 (2026-11-06), `p` and `d`: 284 KB app (hall reverb, motion recorder), no warnings;
+0.1.0: built with ESP-IDF v5.5.1 (2026-11-06), `p` and `d`: 284 KB app (hall reverb, motion recorder), no warnings;
 host tests pass. Not bench-tested: input -> output level (ES8388 ADC at 0 dB
 PGA on the x0.18 input divider, DAC at 0 dB into the x3.55 stage), PSRAM load
 and CPU time are still to be checked on the module.
@@ -336,10 +375,12 @@ MIDI, so no JP1 setting.
 IN L kick -> trim -> filter -> limiter ----------------+--> kick level --+
                        | key, at the limiter's input   +--> send --+     |
                        v                                           v     v
-IN R mix  -> trim -> filter -> 3-band dynamics --------+--> send -> parallel compressor -> return
-                                                       +--> mix level ------------------------(+)
-OUT L = OUT R <- output level <- limiter <- filter <- glue compressor <-----------------------+
+IN R mix  -> trim -> filter -> 3-band dynamics --------+--> send -> expander -> parallel compressor -> return
+                                                       +--> mix level ------------------------------------(+)
+OUT L = OUT R <- output level <- limiter <- filter <- glue compressor <-----------------------------------+
 ```
+
+The parallel bus's expander (0.6.0) is off in the factory settings.
 
 The drawing is the factory order. Since 0.3.0 the effects of each strip run in
 any order (settings `k_order`, `m_order`, `o_order`; on the page: drag a slot up /
@@ -353,7 +394,8 @@ limiter's input, so it keeps its lead over the delayed mix.
 | Filter (kick, mix, master) | one device on each of the three strips: a low cut (high pass) and a high cut (low pass), each with its own switch; Butterworth at resonance 0.71, the resonance is the Q of a 12 dB/oct cut and on 24 / 48 dB/oct scales the sharpest section (Q 2 = +6 dB at the cut frequency on 12 dB/oct) | on; per cut: on, 10 Hz..20 kHz, resonance 0.5..6 (0.71), 12 / 24 / 48 dB/oct. Factory: kick low cut 25 Hz 24 dB/oct; mix low cut 40 Hz 12 dB/oct; master low cut 30 Hz 12 dB/oct, high cut off (16 kHz); the high cuts off |
 | Kick limiter | look-ahead peak limiter | on, gain 0..24 dB, ceiling (-3 dB), release 1..1000 ms (60), auto release (off), look-ahead 0..5 ms (1.0) |
 | Multiband dynamics | Linkwitz-Riley 24 dB/oct split into low / mid / high (120 Hz, 2.5 kHz); each band a downward compressor keyed by **the same band of the kick** (or of the mix itself: sidechain Self). The key is taken before the kick limiter, so it leads the audio by that look-ahead | on, sidechain Kick / Self, sidechain gain, the two split frequencies, peak / RMS detector, soft knee (6 dB), amount 0..100 %, output, solo band; per band: on, threshold, ratio 1..20, attack 0.1..200 ms, release 5..2000 ms, gain |
-| Parallel compression | kick send + mix send -> one heavy compressor (6 dB knee) -> make-up -> return into the main | on, the two sends, threshold (-35 dB), ratio 1.5..20 (10), attack (2 ms), release (150 ms), make-up (20 dB), return (-6 dB) |
+| Parallel compression | kick send + mix send -> expander -> one heavy compressor (6 dB knee) -> make-up -> return into the main | on, the two sends, threshold (-35 dB), ratio 1.5..20 (10), attack (2 ms), release (150 ms), make-up (20 dB), return (-6 dB) |
+| Parallel bus expander (0.6.0) | downward expander on the bus before its compressor: below the threshold the gain falls (ratio - 1) dB per dB under it, at most the range. Peak detector; the gain opens with the attack and closes with the release only after the level has stayed under the opening for the hold time (a low note does not ripple between its peaks). It keeps the inputs' noise between the notes out of the compressor and its make-up | on (**off**), threshold -90..-20 dB (-60), ratio 1:1.5..1:20 (1:4), range 1..80 dB (40), attack 0.05..50 ms (0.5), hold 0..500 ms (30), release 10..2000 ms (150) |
 | Glue compressor | bus compressor on the main sum: a circuit model of the analog VCA bus compressor behind the Glue (feedback detector, RC timing, gain cell colour; section Glue compressor below) with the Glue's controls: ratio 2 / 4 / 10, attack .01 .. 30 ms and release .1 .. 1.2 s in the same steps, release A (two capacitors: a short peak recovers in ~0.1 s, a long loud passage over ~5 s), range (most reduction), dry / wet, sidechain high pass, soft clip (bends from -6 dB to a -0.5 dB top) | on, threshold (-10 dB), ratio (2), attack (10 ms), release (A), make-up, range, dry / wet, SC high pass, soft clip |
 | Limiter | look-ahead peak limiter, last in the chain (factory order): the output never passes the ceiling | on, gain, ceiling (-1 dB), release (100 ms), auto release (on), look-ahead (1.5 ms) |
 | Channels | off and solo on the kick, the mix and the parallel bus, off on the master (0.4.0). Off takes the channel's level and its send; solo leaves only the soloed channels in the main and keeps every send, so a soloed parallel bus is still fed; the multiband key stays (a kick that is off still ducks the mix). They are gains, so they fade in 10 ms like a fader, and they act in bypass too | off, solo; never saved |
@@ -448,6 +490,9 @@ clip are the Glue's additions. Circuit facts from the Gyraf SSL clone notes
 
 ### The panel: CV knobs, MODE button, LED
 
+On S4 the two knobs are plain pots (0..3.03 V on GPIO7 / GPIO6, no CV jacks), MODE is GPIO38 and the
+LED GPIO39; "knob x CV" below is the ES8388 boards.
+
 Since 0.4.0 (`main/src/ms_ctl.c`, `ms_io.c`). Set up on the page's **Panel** tab,
 saved with the settings (`map` lines after the `set` lines; a file of 0.3.x has
 none):
@@ -473,12 +518,13 @@ duty now moves in the level modes (if it is heard in the audio, pick Status or
 Off).
 
 Pins: CV1 GPIO1, CV2 GPIO2, MODE GPIO8, LED GPIO18 (S3 and ES1 boards). The S4
-board has them elsewhere and the master firmware has no CS4272 driver yet.
+board reads POT1 / POT2 (GPIO7 / GPIO6) as CV 1 / CV 2, MODE GPIO38, LED GPIO39
+(`docs/firmware-pins.md`).
 
 ### Web page
 
-`master/web/index.html`, for Chrome or Edge on a computer (Web Serial; not
-Firefox or Safari). Serve it and open `http://localhost:3000` (or open the file
+`master/web/index.html`, for Chrome, Edge or Firefox on a computer (Web Serial;
+Firefox 161 drives the module here; not Safari). Serve it and open `http://localhost:3000` (or open the file
 itself):
 
 ```sh
@@ -495,7 +541,7 @@ panel on the right. Strips, signal top to bottom:
 |---|---|
 | KICK (IN L) | OFF / S(olo), trim knob + input level / CLIP and the send into the parallel bus, effects (Filter, Limiter), level fader |
 | MIX (IN R) | OFF / S, trim and send, effects (Filter, Multiband), level fader |
-| PARALLEL | OFF / S, the two sends that feed it, Compressor, return fader |
+| PARALLEL | OFF / S, the two sends that feed it, Expander, Compressor, return fader |
 | MASTER | OFF, what feeds it, effects (Glue compressor, Filter, Limiter), output fader |
 
 Each effect is a slot with its on / off lamp, its main values and a small
@@ -508,6 +554,7 @@ knobs, switches and choice buttons:
 |---|---|
 | Filter | the response (10 Hz..20 kHz, the firmware's own filter math) with a point per cut: drag left / right = frequency, up / down or the wheel = resonance, double-click = that cut on / off; a card per cut (on, slope, frequency, resonance) |
 | Limiter | reduction and level over the last 10 s against the ceiling, and the release as a shape (auto: the two stages) |
+| Expander (parallel) | the static curve (-96..0 dB) with a dot where it works now, reduction and the bus return over 10 s |
 | Compressor (parallel) | the static curve with a dot where it works now, reduction and return over 10 s, attack / release shape |
 | Glue compressor | the static curve, a reduction needle (0..20 dB, VU-like ballistics), attack / release shape (release A: two stages) |
 | Multiband | the three bands over frequency with their live reduction drawn in; drag a split line left / right, a band up / down for its gain; a row of knobs per band with its reduction |
@@ -615,11 +662,11 @@ by 4 dB; a model of a set, not a recording.
 | Part | Delay |
 |---|---|
 | I2S buffers: 16-frame blocks, 3 DMA buffers (fxrack / polysynth: 64 frames) | 1.1 .. 1.45 ms (3 to 4 blocks, by the start phase) |
-| ES8388 converter filters (ADC + DAC) | ~1 ms assumed, not from a data sheet |
+| Converter filters (ADC + DAC) + analog stages | S4 (CS4272): 1.02 ms measured (`test latency`: 2.17..2.19 ms with the buffers); ES8388: ~1 ms assumed, not from a data sheet |
 | Kick limiter look-ahead (the mix is delayed by the same amount) | 1.0 ms as shipped, 0..5 ms |
 | Main limiter look-ahead | 1.5 ms as shipped, 0..5 ms |
 | Glue: the audio waits for its gain cell's control (0.4.2; only with the glue on) | 0.09 ms (4 samples) |
-| **Total as shipped** | **about 4.9 ms** (page: "Latency"), **not measured** |
+| **Total as shipped** | **about 4.8 ms** at 48 kHz on S4 (2.19 ms measured + the look-aheads; page: "Latency"); about 4.9 ms on the ES8388 boards, not measured |
 
 Look-ahead 0 is allowed: the limiter then acts at once (in effect a clipper with
 a release), and the total falls to about 2.4 ms.
@@ -628,7 +675,7 @@ a release), and the total falls to about 2.4 ms.
 
 - 24-bit samples (codec word length 24, 32-bit I2S slots; fxrack / polysynth use
   16): the chain adds gain, so 16-bit input steps would come up with it.
-- 44.1 kHz, single-precision float, state-variable filters (well conditioned at
+- 48 kHz on S4, 44.1 kHz on the ES8388 boards (the settings are in Hz / ms, the coefficients follow), single-precision float, state-variable filters (well conditioned at
   a 10 Hz cut), log2 / 2^x approximations within 0.006 dB.
 - **240 MHz** (the others run at 160): QEMU counts 1166 instructions per sample
   at the factory settings (0.4.0; 0.3.0: 1165; 0.2.0: 1148), 1736 with everything
@@ -653,7 +700,199 @@ a release), and the total falls to about 2.4 ms.
   export format): an unknown name is skipped, so a later firmware can read an
   older set.
 
+### Bench test over a loop cable (0.5.0)
+
+`test ...` lines on the USB port (bench, not used by the page; `main.c` `test_line`). The outputs play a
+test signal instead of the chain, the inputs are measured: for a cable OUT L -> IN L and OUT R -> IN R.
+After a measurement the outputs stay silent until `test off` (with the loop cable in, the chain would
+feed back on itself; at power-up the chain runs).
+
+| Command | Answer |
+|---|---|
+| `test` / `test codec` | `test\|codec\|cs4272\|ok=\|id=\|fs=\|mode=chain\|test` |
+| `test tone <hz> <dBFS> [l\|r\|lr] [ms]` | sine (200 ms raised-cosine fade in and out, measured after 500 ms, whole periods): per input `rms`, `fund` (lock-in), `gain` (in - out dB), `thdn` (a Q 3 notch takes the tone out), `dc`, `peak`, `res_peak=<dBFS>@<frame>` (largest residual sample: a click shows there), `fs_meas` (frames against the ESP32-S3 timer) |
+| `test quiet [ms]` | the same with silent outputs: the noise floor |
+| `test latency [dBFS] [l\|r\|lr]` | one impulse; frames from the output frame to the input peak = the module's in -> out delay without the chain |
+| `test capture <hz> <dBFS> [l\|r\|lr] [frames]` | raw 24-bit input frames as `cap\|<frame>\|<hex>` lines, `cap\|end` (up to 32768 frames, for an FFT on the computer) |
+
+On the ES8388 boards `test codec` answers `es8388`, `ok=1`, `id=0x00` and `fs=44100`: the firmware reads no
+chip ID there (a failed ES8388 setup stops the firmware at boot instead).
+
+The ADC's high-pass filter is why the tone fades: a tone that starts or stops at once moves the input
+off DC for a few hundred ms (it read as -47 dB THD+N at 20 Hz before the fades).
+
+### Noise check switches (0.5.1, measured and defaulted in 0.5.2)
+
+User 2026-12-07: noop (IN1 + IN2 to both outputs, nothing else) is "way way quieter" than master; "when the
+ESP is getting busy, it adds noise". `noise ...` lines on the USB port (bench, not used by the page;
+`main.c` `noise_line`) turn master's own suspected sources off one at a time. Not saved: every power-up is
+normal (LED PWM, knobs read, idle cores spinning since 0.5.2 (sleeping in 0.5.1), the chain).
+
+| Command | Effect |
+|---|---|
+| `noise` | `noise\|led=\|knobs=\|idle=\|dsp=` (the state) |
+| `noise led pwm\|on\|off` | the MODE LED as the settings say (5 kHz PWM, dim when running) or held steady on / off |
+| `noise knobs on\|off` | the CV knobs read every 10 ms (ADC1) or not (the settings keep the last reading) |
+| `noise idle sleep\|spin1\|spin` | idle cores wait for an interrupt (clock gated: the supply current steps with every audio block, 3 kHz on S4, 2756 Hz on the ES8388 boards), the audio core (1) keeps running, or both do (a steadier current; ESP-IDF idle hook returning false). **0.5.2 default: `spin`** (0.5.1: `sleep`, no `spin1`) |
+| `noise dsp chain\|sum\|mute` | the chain, noop's IN1 + IN2 to both outputs, or the chain run with the outputs at digital zero (same CPU load, no signal; the CS4272 auto-mute is off, so zeros are not muted) |
+
+Datasheet current steps (ESP32-S3 v2.2 table 5-9, 240 MHz): both cores idle 32.9 mA, one core busy 51.2 mA,
+both busy up to 91.7 mA, so the chain's 34 % duty on core 1 is a ~20 mA step at 3 kHz. The Daisy (STM32H750)
+forum reports the same mechanism: a tone at the audio callback rate from the current step lifting ground,
+cured by layout / supply isolation, smaller blocks or a steadier load, not by the MCU brand.
+
+**Measured 2026-12-07 (first S4 board, usb-audio 2x2 outputs -> 32bit inputs playing digital silence,
+32bit outputs -> usb-audio inputs, both modules on the computer's USB; the user's saved settings, not
+factory; `research/master/noise-2026-12-07/sweep.py`, `analyze.py`, `gain.py`).** dBFS at the usb-audio
+inputs, 20 Hz..20 kHz, L (R within 0.6 dB):
+
+| State | Total | A-wt | Floor between tones | 3 kHz family | 100 Hz family |
+|---|---|---|---|---|---|
+| chain, idle sleep (0.5.1 default) | -55.0 | -56.6 | -68.2 | -67.2 | -62.1 |
+| chain, idle spin1 | -55.9 | -57.4 | -67.6 | -80..-83 | -63..-66 |
+| chain, idle spin (0.5.2 default, after power-up) | -55.7 | -57.5 | -67.9 | -86.6 (0.5.1 run: -89.7) | -63.6 |
+| chain, knobs off | -55.8 | -57.0 | -68.5 | -67.4 | -66.2 |
+| chain, LED steady on / off | -55.1 / -55.3 | -56.7 | -68.4 | -67.6 | -62..-63 |
+| sum (noop's unity path), idle sleep / spin1 | -82.8 / -83.0 | -83.3 | -94.6 | -95.7 / -102.7 | -93 |
+| mute (chain load, digital-zero outputs), sleep / spin | -89.4 / -90.5 | -89.7 | -100.2 | -97.3 / -118.2 | -101 |
+
+- **The chain's gain, not the busy ESP32-S3, is what makes master louder than noop.** With the user's
+  settings (mix level +7, mid band +8.1, parallel make-up 20 dB, glue make-up 3.7, limiter gain 7.4) the
+  chain adds **+35 dB to anything below -40 dBFS** (1 kHz on IN2, `gain.py`: -90..-40 dBFS in -> +37..+35 dB,
+  -30 -> +29, -20 -> +19, -10 -> +9.5, the output held at the -1 dB ceiling above -30). The usb-audio
+  board's -91 dBFS of input noise (ground loop, 689 Hz family from a 44.1 kHz device; the 32bit's own
+  floor is -107) comes out at -55 dBFS. Every input component rises by the same ~29..31 dB against `sum`
+  (floor, 689 Hz, 100 Hz family). Meters with silence in: inputs -76 dBFS peak, parallel bus -55, output
+  -42, no gain reduction anywhere. Factory settings gave -78.6 (Bench test section).
+- **The busy CPU adds the 3 kHz block-rate tone only**, on the input side (~-96 dBFS at the ADC, lifted by
+  the chain to -67) and slightly on the output side (-97 in `mute`). `mute` with the full chain's load is
+  within ~1 dB of every other quiet state in broadband: the CPU's work does not raise the floor.
+  Idle cores that spin remove it: -19..-22 dB with both cores, -13..-16 dB with the audio core alone
+  (core 0 still wakes at the block rate, so both spin by default). LED PWM (5 kHz family at -87..-92,
+  below the floor) and knob reads (100 Hz family -4 dB with knobs off) are minor.
+- Cost of `spin`: the ESP32-S3 at full current all the time (datasheet both busy up to 91.7 mA vs 33 idle),
+  inside the +3V3 budget the S4 R1 / U2 were sized for (Code.md: 130 mA typical, 180 mA maximum). Not
+  measured: +3V3 current and U2 / R1 heat. `diag` 0 blocks over time, max 99..104 us of 333 us.
+- Open: the chain lifts any input noise by up to 35 dB at these settings; a downward expander on the
+  parallel bus (0.6.0, section Parallel bus expander; the user: "most is coming from Parallel") or less
+  make-up keeps silence silent. The ground loop
+  through the computer's USB was not separated (32bit USB-C unplugged, not done).
+
+**S4 board, first power-up (2026-12-07), loop cable OUT -> IN, 0.5.0:** CS4272 answers at 0x10, chip ID
+register 0x00, registers read back; 48 kHz (`fs_meas` 47999.7 against the ESP32-S3 timer); no I2S overflow
+or late block after start-up.
+
+| Measurement | IN L | IN R |
+|---|---|---|
+| Loop gain at 1 kHz, -6 dBFS (DAC -> jacks -> ADC) | -0.60 dB | -0.56 dB |
+| Response 20 Hz / 100 Hz / 10 kHz / 20 kHz / 22 kHz (re 1 kHz) | 0 / 0 / -0.08 / -0.18 / -0.27 dB | same |
+| THD+N 1 kHz at -6 / -1 / -0.1 dBFS | -97 / -96 / -95 dB | -96 / -93 / -93 dB |
+| THD+N -6 dBFS at 50 Hz / 100 Hz / 10 kHz / 20 kHz | -93 / -97 / -97 / -97 dB | same within 1 dB |
+| THD+N 20 Hz, -6 dBFS | -83 dB (the high-pass still settling; the capture fit gives -87) | same |
+| Harmonics at 1 kHz, -6 dBFS (capture, FFT) | H2 -111, H3 -116 dBc | H2 -101, H3 -114 dBc |
+| Noise, outputs silent (unweighted, 0..24 kHz) | -107 dBFS | -107 dBFS |
+| Crosstalk, 1 kHz on the other channel | -108 dB | -108 dB |
+| In -> out delay (buffers + converters + analog), `test latency` | 104..105 frames = 2.17..2.19 ms | same |
+
+Full scale passes the loop without clipping (-0.1 dBFS out: -93..-95 dB THD+N). A small spur at the
+3 kHz block rate sits at -115 dBFS with the outputs silent. The chain at the factory settings takes 34 %
+mean / 37 % worst of a 333 us block at 48 kHz, 240 MHz. The page's latency now uses the measured
+converter part on S4 (`hello` io_ms = 2.19; as shipped about 4.8 ms with the look-aheads). The pots, MODE
+and LED on S4 were not tried (knobs read 0.000 / 0.054 untouched). Not done: levels in volts at the
+jacks, listening.
+
+**Through the usb-audio module (2026-12-07, 0.5.0, factory settings):** a usb-audio board (USB name
+"Bread Modular 2X2") crossed to the module: its OUT 1 / 2 -> IN L / IN R (-0.59 / -0.13 dB), OUT L / R ->
+its IN 1 / 2 (-0.32 / -0.89 dB); played and recorded on the computer at 48 kHz (ALSA hw), the module at
+48 kHz on its own clock. Scripts and recordings in `../research/master/usb-audio-2026-12-07/` (ignored).
+
+- **The chain on the module equals the host render** (`tools/ms_render`, same input). A 1 kHz tone on IN R
+  in 2 dB steps (-43 .. -5 dBFS at the converter): output = render -0.34 .. -0.36 dB at every step (the
+  output path's gain). The `demo.py` loop (kick IN L, mix IN R, 8 bars): 20 ms envelopes within -0.17 ..
+  +0.23 dB of the render (5 .. 95 %), at most 0.36 dB; the page meters gave the render's reductions (bands
+  10.8 / 4.2 / 0, parallel 23.8, glue 4.0, limiter 3.6 dB; render 10.5 / 4.0 / 0, 23.8, 4.0, 3.3) and the
+  output peaked at the -1 dB ceiling. 997 Hz at -12 dBFS on IN R for 60 s: no click or dropout once the glue
+  had settled (2 s): what is left after the tone and its harmonics is -85 dBFS in every 2 s block; H2 -69,
+  H3 -72 dBc (the glue's colour). `diag`: no block over its period, no late block after start-up; CPU 34 %
+  mean, 39 % worst block.
+- **Noise, 20 Hz .. 20 kHz unweighted (A-weighted), no signal:**
+
+| Where | Total | Broadband part (tones taken out) |
+|---|---|---|
+| Module's own loop (cable OUT -> IN, above) | -107 dBFS | |
+| Module inputs, usb-audio outputs idle (`test capture`) | -91 (-91) dBFS | -99 dBFS |
+| usb-audio inputs, module outputs at digital zero (`test quiet`) | -91 (-92) dBFS | -99 dBFS |
+| Module out, bypass (kick + mix) | -84.5 (-84.6) dBFS | -92.5 dBFS |
+| Module out, factory chain | -78.6 (-79.9) dBFS | -85 dBFS |
+
+  The module's own converters are 16 dB under what arrives on its inputs, so here the noise comes in with
+  the source, and the chain lifts it by about 6 dB (A: 4.7 dB) in silence: the parallel bus (+20 dB make-up)
+  gives quiet input +9.4 dB (-43 dBFS in -> -33.7 out). The incoming noise is mostly the same waveform on
+  both cables (coherence IN L / IN R 0.7 .. 0.98 from 20 Hz to 5 kHz), so a common source (ground between
+  the two modules, both also on USB to one computer, or the usb-audio's shared reference), not the
+  converters' own noise. Tones in it: **3 kHz at -96 dBFS rms = the module's own 16-frame block rate**
+  (-115 dBFS on the loop cable alone, so it couples through the ground between the boards); 689 / 1378 /
+  2757 Hz to -102 dBFS (44.1 kHz / 64: another device at 44.1 kHz, not this module); 2350, 782, 806 Hz
+  around -106 .. -110; 50 Hz harmonics -107 or lower. The usb-audio's output added H3 -82 dBc (OUT 1) /
+  H2 -86 dBc (OUT 2) at -6 dBFS. Open: the same with the module's USB-C unplugged (no ground loop through
+  the computer) and with the live sources (4MIX, kick).
+
+### Parallel bus expander (0.6.0)
+
+User 2026-12-07, after the noise check: "I think the most [is] coming from Parallel. Can you add the
+expander FX before the compressor. We can turn it on if needed." A downward expander on the parallel bus,
+between the two sends and the compressor (`ms_dsp.c` `exp_run`, settings `par_exp_*`, meter `gr_exp` at the
+end of the `m` line). **Off in the factory settings**, so stored settings from earlier firmware come up
+with it off. On the page it is the Expander slot above the Compressor on the PARALLEL strip (its lamp
+turns it on; the panel shows its curve, the reduction over 10 s and six knobs).
+
+- With the bus's +20 dB make-up (factory) and a compressor that does not touch anything under its
+  threshold, the bus lifts quiet input by about +14 dB against the main path (make-up 20, return -6):
+  input noise between the notes comes up with it. The expander turns the bus down below its threshold
+  before the compressor and the make-up see it; the main path is not touched.
+- Factory values: threshold -60 dB, 1:4, range 40 dB, attack 0.5 ms, hold 30 ms, release 150 ms. At
+  1:4 a level 10 dB under the threshold is turned down 30 dB, 14 dB under takes the full 40.
+- Host tests (`tests/test_ms.c` `test_expander`): off = the bus untouched; on, -80 dBFS in -> the bus
+  returns 40 dB down, -20 dBFS -> 0.00 dB; -70 dBFS at 1:2 -> 10.0 dB down; a 40 Hz sine 10 dB over the
+  threshold: no reduction with the 30 ms hold, > 3 dB ripple without it; a -20 dBFS burst after silence
+  is open within 1 dB 2 ms in; 0.5 s after it the reduction is at 38.26 dB (hold, then the release).
+- On the module (2026-12-07, first S4 board, 0.6.0, the user's saved settings, the live sources patched
+  in and nothing playing; the 32bit's output recorded on the usb-audio 2x2's IN1, 10 s per state, settings
+  not saved; `research/master/expander-2026-12-07/exp_ab.py`):
+
+  | Expander | Output noise | A-weighted | Strongest tones | Meters |
+  |---|---|---|---|---|
+  | off | -54.2 dBFS rms (again -54.0) | -55.9 | 689 Hz -58, 200 Hz -66, 2756 Hz -68 | par -53.2, out peak -39.6 |
+  | on (factory values) | **-65.8 dBFS rms** | -67.3 | 689 Hz -70, 2756 Hz -79, 200 Hz -80 | par -93.3, gr_exp 40.0, out peak -51.5 |
+
+  The expander takes 11.6 dB off the output's noise floor: with it on the bus sits at its full 40 dB range
+  in silence, and what is left is the main path's gain on the input noise (inputs -68 / -74 dBFS peak).
+  The 689 Hz family (a 44.1 kHz device) and the 200 Hz family arrive on the inputs; no 3 kHz block-rate tone.
+
 ### State
+
+0.6.0 (2026-12-07, user: "add the expander FX before the compressor"): the parallel bus expander
+(section Parallel bus expander). Host tests 1016 checks pass; built with ESP-IDF v5.5.1 (S4 and ES1), no
+warnings. Flashed on the first S4 board (`hello|master|0.6.0`, `desc` lists `par_exp_*`) and measured there
+(expander on: output noise -54.2 -> -65.8 dBFS). Page (same day, user: "update the web UI"): the phone
+strip headers' padding 6 / 3 -> 5 / 4 px puts their labels on the middle of their capitals (the
+`web_check.mjs` failure HEAD had); Firefox is named next to Chrome / Edge (Firefox 161 drives the module
+over Web Serial here). `web_check.mjs` 110 checks pass.
+ES8388 boards (same day, user: "add master's changes to the ES8388 version of the boards too"): nothing
+to port, master is one source, so the S3 / ES1 builds of 0.6.0 have the `test` / `noise` commands, the
+idle cores running, the expander and the page (only the codec setup, pins and 44.1 kHz differ). Built S3,
+ES1 and S4 with ESP-IDF v5.5.1, no warnings; the host tests run at 44.1 kHz (the ES8388 rate), 1016 checks
+pass; `web_check.mjs` 110 pass. Flash with `./flash.sh s3 master`: stored settings are kept and the
+expander comes up off. **Flashed on the user's S3 board by the user (2026-12-07): "it's way way better"**
+(by ear, against the master 0.4.2 it ran before; not measured, idle-core current / +3V3 regulator heat not
+checked). No ES1 board has been built yet.
+
+0.5.0 (2026-12-07, user: "allow to select the audio codec when flashing", "the mastering firmware only"
+for the CS4272 board): the S4 board in master (`BOARD` / `s4`: CS4272 driver, S4 pins, 48 kHz, pots
+0..3.03 V, MODE GPIO38, LED GPIO39), the board menu in `flash.sh` / `compile.sh`, the `test` bench
+commands, the measured S4 latency. Host tests 964 checks pass; built with ESP-IDF v5.5.1 (S4, S3, ES1;
+polysynth S3, fxrack ES1), no warnings. **Flashed on the first S4 board and measured over a loop cable**
+(section Bench test). Not heard.
 
 0.4.2 (2026-11-28, user: "crackles and pops" on a 16bit cpx4 drone, gone with the
 multiband and the parallel bus off): the glue's control low pass (section Glue
@@ -710,3 +949,60 @@ headless Chromium (demo mode and a fake serial port).
 drop on Save, and whether opening or closing the port resets the chip on the
 user's computer (the USB-Serial/JTAG reset lines; the page waits for a restart).
 The sound has not been heard: the factory settings are starting points.
+
+## noop
+
+Bench firmware for the S4 board (CS4272), for telling the MCU's noise from the analog path's
+(user, 2026-12-07: the noise on the S4 board sounds the same as on the ES8388 board). `noop/main/main.c`,
+0.3.0; build / flash with `./compile.sh s4 noop` / `./flash.sh s4 noop`.
+
+**0.3.0: IN1 + IN2 to both outputs** (user, 2026-12-07, on 0.2.0: "It's a bit [noisy] now. Can you [mix] both
+input 1 and 2 together and send the result [to] both outs").
+
+- MCU pass only: per frame the task sums IN1 (I2S left) and IN2 (I2S right) in 64 bits, clips the sum at
+  full scale and writes it to OUT1 and OUT2. Unity gain per input: one input alone comes out at its own
+  level on both outputs; the same signal on both inputs comes out 6 dB louder (and can clip).
+  Nothing else changes from 0.2.0 (same I2S, task, clock; no pots, LED PWM, protocol or radio).
+- Codec loop (MODE, LED off) stays stereo (IN1 to OUT1, IN2 to OUT2): the CS4272's loopback does no mixing.
+- Built with ESP-IDF v5.5.1 (2026-12-07): 235 KB app, no compiler warnings. Flashed on the first S4
+  board: `Starting noop_0.3.0`, 240 MHz, `CS4272 up` (master 48 kHz), MCU pass, `2999 blocks passed so far
+  (3000 / s), I2S queue overflows: rx 0, tx 0`. Not heard or measured yet by me (no usb-audio board
+  connected), MODE not pressed.
+
+0.2.0 below is the same firmware without the mix (each input to its own output).
+
+**0.2.0: inputs to outputs, no processing** (user, 2026-12-07: "when running the noop firmware, it
+produce no noise at all. Now ... do a noise passover without doing any processing").
+
+- The codec starts exactly as under master (master's `bm_cs4272.c`: clock master on its oscillator,
+  48 kHz, 0 dB, ADC high-pass on).
+- The ESP32-S3 runs master's I2S unchanged: slave, 32-bit slots, 16-frame blocks (3 kHz block rate),
+  3 DMA buffers, the audio task on core 1 at the top priority, 240 MHz, 1000 Hz FreeRTOS tick. The task
+  only reads each input block and writes the same buffer out: no processing, no gain, no pot reads, no
+  LED PWM, no settings protocol, no radio. So the MCU pass differs from master only by master's work.
+- **MODE** switches between two ways through the module, both with the same input:
+  - **MCU pass** (boot, **LED on**): IN -> ADC -> I2S -> ESP32-S3 -> I2S -> DAC -> OUT.
+  - **codec loop** (**LED off**): IN -> ADC -> DAC -> OUT inside the CS4272 (Mode Control 2 LOOP bit,
+    datasheet 5.2.4, `CS4272_MODE2_LOOP` in `bm_cs4272.h`); the ESP32-S3 stops its I2S and idles at
+    240 MHz. To codec loop: LOOP set first, then the I2S stops; back: the I2S runs 20 ms first (TX ring
+    preloaded with zeros), then LOOP clears. The two paths differ by ~2 ms, so a switch can click once.
+- **LED** 1 Hz blink: the codec did not answer on I2C; MODE tries again.
+- Log: one line 1 s after boot with the blocks passed (about 3000 / s) and the I2S queue overflows, and
+  the same at each switch to codec loop. Nothing else is printed.
+- Settings saved by master stay in flash (noop does not touch NVS); flash master again to go back.
+
+How to read it (noop 0.1.0, codec on with its DAC fed zeros and the MCU idle at 80 MHz, was silent):
+
+- Noise in MCU pass and in codec loop: it comes in on the inputs (e.g. the ground loop seen from the
+  usb-audio module, master Bench test) or from the ADC side, not from the MCU.
+- Noise only in MCU pass: the ESP32-S3's I2S / DMA activity (block rate 3 kHz) gets into the audio.
+- Neither noisy, master noisy: master's work (CPU load at the block rate, LED PWM, pot ADC reads,
+  the USB protocol) or the gain master's settings add to quiet input.
+
+Built with ESP-IDF v5.5.1 (2026-12-07): 235 KB app, no compiler warnings. Flashed on the first S4 board:
+boots at 240 MHz, `CS4272 up` (chip ID 0x00, master 48 kHz), MCU pass, `2999 blocks passed so far (3000 /
+s), I2S queue overflows: rx 0, tx 0`. User (listening): "a bit" of noise in MCU pass (2026-12-07), then
+0.3.0 asked for. MODE / codec loop not pressed on the board yet.
+
+0.1.0 (2026-12-07, replaced): codec on, SDIN held low (DAC converts zeros), no I2S, the MCU idle at
+80 MHz with a 100 Hz tick; MODE = codec off (held in reset) / on. User: no noise at all.

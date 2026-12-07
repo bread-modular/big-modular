@@ -1,4 +1,4 @@
-"""Generate the HRO TYPE-C-31-D-15 vertical USB-C proxy model (hardware/32BIT.3dshapes/).
+"""Generate the HRO TYPE-C-31-D-15 vertical USB-C proxy model (hardware/s4/32BIT.3dshapes/).
 
 Run headless from modules/32bit (copied from modules/usb-audio):
   freecadcmd tools/make_usbc_model.py
@@ -31,7 +31,7 @@ def build():
     shell = stadium(8.94, 3.16, H - 2.1, 2.1).cut(stadium(8.34, 2.56, 6.2, H - 6.2))
     tongue = Part.makeBox(0.7, 6.69, 4.45, App.Vector(-0.35, -3.345, H - 6.2))
     shape = base.fuse([shell, tongue]).removeSplitter()
-    out = MODULE / 'hardware/32BIT.3dshapes/USB_C_HRO_TYPE-C-31-D-15_proxy.step'
+    out = MODULE / 'hardware/s4/32BIT.3dshapes/USB_C_HRO_TYPE-C-31-D-15_proxy.step'
     out.parent.mkdir(parents=True, exist_ok=True)
     shape.exportStep(str(out))
     print(out, round(shape.BoundBox.ZMax, 3))

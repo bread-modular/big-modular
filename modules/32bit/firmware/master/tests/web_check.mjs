@@ -61,8 +61,8 @@ try {
   await cdp("Page.navigate", { url: url + "?demo" });
   await sleep(1500);
   check(await evaluate(`[...document.querySelectorAll(".strip .sname")].map((e) => e.textContent).join(" ")`) === "KICK MIX PARALLEL MASTER", "four strips: kick, mix, parallel, master");
-  check(await evaluate(`[...document.querySelectorAll(".slot .slotname")].map((e) => e.textContent).join("|")`) === "Filter|Limiter|Filter|Multiband|Compressor|Glue compressor|Filter|Limiter", "effect slots per strip, no Other slot");
-  check(await evaluate(`state.params.size`) === 106, "106 parameters");
+  check(await evaluate(`[...document.querySelectorAll(".slot .slotname")].map((e) => e.textContent).join("|")`) === "Filter|Limiter|Filter|Multiband|Expander|Compressor|Glue compressor|Filter|Limiter", "effect slots per strip, no Other slot");
+  check(await evaluate(`state.params.size`) === 113, "113 parameters");
   // every parameter has a place: a strip control, a slot switch, a slot's settings or the side panel
   const placed = await evaluate(`(() => { const ids = new Set(TOOLBAR); for (const s of STRIPS) for (const i of [s.trim, s.send, s.fader, s.on, s.order, s.mute, s.solo, ...s.devices.map((d) => d.on)]) if (i) ids.add(i);
     for (const d of state.devices.values()) for (const sec of d.sections) for (const p of sec.params) ids.add(p.id); return [...state.params.keys()].filter((i) => !ids.has(i)); })()`);
@@ -218,6 +218,16 @@ try {
   check((await value("par_on"))[1] === 0 && await evaluate(`state.strips[2].strip.classList.contains("off") && ${knobOf("par_thr")}.classList.contains("off")`), "parallel off: strip dimmed, its settings greyed");
   await evaluate(`state.devices.get("par").node.querySelector(".pwr").click()`);
 
+  // ---- the parallel bus's expander: off at first, its own knobs, on from its slot
+  await evaluate(`state.devices.get("par_exp").node.click()`);
+  check(await evaluate(`state.detailCtls.map((c) => c.p.id).join(" ")`) === "par_exp_thr par_exp_ratio par_exp_range par_exp_att par_exp_hold par_exp_rel", "expander: its knobs");
+  check((await value("par_exp_on"))[1] === 0 && await evaluate(`state.devices.get("par_exp").node.querySelector(".slotsum").textContent`) === "−60.0 dB · 1:4.00", "expander off by default, summary: " + await evaluate(`state.devices.get("par_exp").node.querySelector(".slotsum").textContent`));
+  await evaluate(`state.devices.get("par_exp").node.querySelector(".pwr").click()`);
+  await sleep(300);
+  check((await value("par_exp_on"))[1] === 1 && !(await evaluate(`state.devices.get("par_exp").node.classList.contains("off")`)), "expander on from its slot");
+  await shot("web-expander");
+  await evaluate(`state.devices.get("par_exp").node.querySelector(".pwr").click()`);
+
   // ---- the panel keeps its height in a smaller window
   await cdp("Emulation.setDeviceMetricsOverride", { width: 1300, height: 800, deviceScaleFactor: 1, mobile: false });
   await sleep(300);
@@ -240,7 +250,7 @@ try {
   check(await evaluate(`$("lat").textContent`) === "≈ 2.3 ms", "bypass latency");
   await evaluate(`$("bypass").click()`);
   const text = await evaluate(`settingsText()`);
-  check(text.includes("set glue_ratio 2\n") && text.includes("set k_lvl -3\n") && !text.includes("bypass") && !text.includes("mb_solo") && !text.includes("k_off") && !text.includes("map ") && text.trim().split("\n").length === 97, "export: 97 saved settings, no setup aids, no mappings yet");
+  check(text.includes("set glue_ratio 2\n") && text.includes("set k_lvl -3\n") && !text.includes("bypass") && !text.includes("mb_solo") && !text.includes("k_off") && !text.includes("map ") && text.trim().split("\n").length === 104, "export: 104 saved settings, no setup aids, no mappings yet");
   await evaluate(`state.devices.get("glue").node.click()`);
   await evaluate(`state.detailCtls.find((c) => c.p.id === "glue_ratio").node.querySelectorAll("button")[0].click()`);
   await sleep(200);
@@ -377,7 +387,7 @@ try {
   await sleep(1500);
   check(await evaluate(`$("linkText").textContent`) === "Connected", "serial: connected");
   check(await evaluate(`JSON.stringify(fake.filters)`) === '{"filters":[{"usbVendorId":12346}]}', "serial: Espressif USB filter");
-  check(await evaluate(`state.params.size === 106 && document.querySelectorAll(".strip").length === 4 && document.querySelectorAll(".slot").length === 8`), "serial: mixer built from desc over the stream");
+  check(await evaluate(`state.params.size === 113 && document.querySelectorAll(".strip").length === 4 && document.querySelectorAll(".slot").length === 9`), "serial: mixer built from desc over the stream");
   check(await evaluate(`$("log").textContent.includes("Starting master_0.1.0")`), "serial: log line shown, not parsed");
   await evaluate(`state.devices.get("m_flt").node.click()`);
   await evaluate(`(() => { const p = state.params.get("m_flt_lc_f"); for (const v of [50, 60, 70, 80]) userSet(p, v); })()`);

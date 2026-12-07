@@ -153,7 +153,7 @@ def inspect(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--board', type=Path, default=MODULE/'hardware/32bit-mcu.kicad_pcb')
+    ap.add_argument('--board', type=Path, default=MODULE/'hardware/s4/32bit-mcu.kicad_pcb')
     args = ap.parse_args()
     report = inspect(args.board)
     print(json.dumps(report, indent=2))

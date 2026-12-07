@@ -49,7 +49,7 @@ BM_FOOTPRINTS = [
 
 # BM footprint -> 3D model (in 4MIX.3dshapes) and its recorded source.
 BM_MODEL = {
-    'Potentiometer_RV09': ('RV09_proxy.step', REPO / 'modules/32bit/hardware/32BIT.3dshapes/RV09_proxy.step',
+    'Potentiometer_RV09': ('RV09_proxy.step', REPO / 'modules/32bit/hardware/s4/32BIT.3dshapes/RV09_proxy.step',
                            'modules/32bit/hardware/32BIT.3dshapes/RV09_proxy.step (copy of the audio-out user-sample proxy)'),
 }
 

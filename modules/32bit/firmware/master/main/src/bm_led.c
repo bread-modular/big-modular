@@ -5,7 +5,11 @@
 #include "driver/ledc.h"
 #include "esp_err.h"
 
+#if CODEC_CS4272
+#define LED_PIN GPIO_NUM_39  // S4: MODE LED through 1k
+#else
 #define LED_PIN GPIO_NUM_18
+#endif
 // 13-bit PWM at 5 kHz (no flicker, no audible coil / supply noise).
 #define LED_MODE LEDC_LOW_SPEED_MODE
 #define LED_CHANNEL LEDC_CHANNEL_0
@@ -43,4 +47,8 @@ void bm_set_led_brightness(float level) {
 
 void bm_set_led_state(bool on) {
     bm_set_led_brightness(on ? 1.0f : 0.0f);
+}
+
+void bm_led_steady(bool on) {
+    ledc_stop(LED_MODE, LED_CHANNEL, on ? 1 : 0);
 }

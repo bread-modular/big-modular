@@ -98,6 +98,14 @@ typedef enum { MS_KIND_LIN, MS_KIND_LOG, MS_KIND_BOOL, MS_KIND_ENUM } ms_kind_t;
     X(PAR_ON, "par_on", "par", "Parallel bus", BOOL, 0, 1, 1, 1, "", "", 0)                                       \
     X(PAR_SEND_K, "par_send_k", "par", "Kick send", LIN, -60, 0, -6, 0.1f, "dB", "", 0)                           \
     X(PAR_SEND_M, "par_send_m", "par", "Mix send", LIN, -60, 0, -6, 0.1f, "dB", "", 0)                            \
+    /* The parallel bus's expander, before its compressor (ratio 1:n) */                                          \
+    X(PAR_EXP_ON, "par_exp_on", "par_exp", "Parallel expander", BOOL, 0, 1, 0, 1, "", "", 0)                      \
+    X(PAR_EXP_THR, "par_exp_thr", "par_exp", "Threshold", LIN, -90, -20, -60, 0.5f, "dB", "", 0)                  \
+    X(PAR_EXP_RATIO, "par_exp_ratio", "par_exp", "Ratio", LOG, 1.5f, 20, 4, 0, "1:", "", 0)                       \
+    X(PAR_EXP_RANGE, "par_exp_range", "par_exp", "Range (max reduction)", LIN, 1, 80, 40, 0.5f, "dB", "", 0)      \
+    X(PAR_EXP_ATT, "par_exp_att", "par_exp", "Attack", LOG, 0.05f, 50, 0.5f, 0, "ms", "", 0)                      \
+    X(PAR_EXP_HOLD, "par_exp_hold", "par_exp", "Hold", LIN, 0, 500, 30, 1, "ms", "", 0)                           \
+    X(PAR_EXP_REL, "par_exp_rel", "par_exp", "Release", LOG, 10, 2000, 150, 0, "ms", "", 0)                       \
     X(PAR_THR, "par_thr", "par", "Threshold", LIN, -60, 0, -35, 0.5f, "dB", "", 0)                                \
     X(PAR_RATIO, "par_ratio", "par", "Ratio", LOG, 1.5f, 20, 10, 0, ":1", "", 0)                                  \
     X(PAR_ATT, "par_att", "par", "Attack", LOG, 0.1f, 100, 2, 0, "ms", "", 0)                                     \

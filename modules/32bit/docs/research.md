@@ -1,5 +1,10 @@
 # 32bit research and circuit intent (S3 schematic, R3 routing)
 
+> Paths below are the ones of their day. Since 2026-12-07 each version has its own folders (`Code.md` top):
+> S3 (sections 1-8) is in `hardware/s3/`, `panels/s3/`, `jlcpcb/s3/`, `tools/s3/`, `docs/s3/`; S4 (section 9)
+> in `hardware/s4/`, `panels/s4/`, `jlcpcb/s4/` (tools and docs at the top level); ES1 (section 10) in
+> `hardware/es1/`, `panels/es1/`, `jlcpcb/es1/`, `tools/es1/`, `docs/es1/` (was `*/es/`).
+
 Bread Modular `32bit-5v` (the updated 32bit: ESP32-S3 + ES8388) as a 6HP Eurorack module on a
 4-layer carrier. Brief (user, 2026-10-21):
 
