@@ -1,10 +1,10 @@
 {
   "generator": "bread-modular/kicad-jlcpcb",
-  "kicad_version": "10.0.6",
+  "kicad_version": "10.0.8",
   "board": "modules/multi-mix/panels/front-pcb/multi-mix-panel.kicad_pcb",
   "schematic": null,
   "source_sha256": {
-    "modules/multi-mix/panels/front-pcb/multi-mix-panel.kicad_pcb": "d8de23254b1c1f104b0546e4bb4b4664b031a71c8ec17f01667be746692db55d"
+    "modules/multi-mix/panels/front-pcb/multi-mix-panel.kicad_pcb": "55a04357104a62f05610f5e9b8a8f4fe7c05aa7d93d95fee9e7810529a17269a"
   },
   "layers": [
     "F.Cu",

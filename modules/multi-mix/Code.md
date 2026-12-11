@@ -1,4 +1,4 @@
-# MULTI-MIX contract (carrier S5 / MCU S4 schematics; carrier R4, MCU board R3 routing; panel P6)
+# MULTI-MIX contract (carrier S5 / MCU S4 schematics; carrier R4, MCU board R3 routing; panel P7)
 
 | | |
 |---|---|
@@ -111,3 +111,7 @@
   board: B.Cu GND pour `B_GND_SPREAD` (SMD pads solid, THT on spokes; two B-only no-pour areas at RV303.1 / J6.3)
   to spread the PCM3168A heat behind the MCU board; USB-C slot 9.5 x 5.2 at X84.1 Y21.75 (1.5 mm longer downwards; **P6, 2026-11-23: 11.0 x 5.2**, the 9.5 mm slot's round ends cut 0.034 mm into the shell's upper corners),
   USB label Y27.1. No part, track or via moved; BOM/CPL identical. Shared `check` 0 / equal; `main/` re-exported.
+- **Panel P7 (2026-12-11):** signal-flow exposed `F.Cu` + `F.Mask` buses & `A`/`B`/`M` labels + white Michroma
+  `F.SilkS` artwork (`panels/front-pcb/art/build_panel_art.py`), `min_copper_edge_clearance` 1.0 mm; outline and all
+  35 NPTH holes unchanged from P6. Native panel DRC 0; shared `check` 0 / manifest equal; `jlcpcb/main/` panel set
+  re-exported (carrier and MCU sets untouched).
