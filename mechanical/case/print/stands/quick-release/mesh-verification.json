@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "output_hashes_verified": 23,
+  "meshes": {
+    "stand-left": {
+      "closed_oriented_connected": true,
+      "vertices": 7067,
+      "triangles": 14146,
+      "volume_mm3": 176582.995,
+      "mesh_bounds_mm": [
+        248.99879,
+        221.62665,
+        16.0
+      ],
+      "bed_z_min_mm": -0.0,
+      "STL_3MF_topology_identical": true,
+      "STL_3MF_max_vertex_difference_mm": 0.0007001
+    },
+    "stand-right": {
+      "closed_oriented_connected": true,
+      "vertices": 7067,
+      "triangles": 14146,
+      "volume_mm3": 176583.002,
+      "mesh_bounds_mm": [
+        221.62666,
+        248.99879,
+        16.0
+      ],
+      "bed_z_min_mm": 0.0,
+      "STL_3MF_topology_identical": true,
+      "STL_3MF_max_vertex_difference_mm": 0.0007071
+    },
+    "cleat": {
+      "closed_oriented_connected": true,
+      "vertices": 2563,
+      "triangles": 5138,
+      "volume_mm3": 19579.205,
+      "mesh_bounds_mm": [
+        37.0,
+        95.5,
+        6.5
+      ],
+      "bed_z_min_mm": 0.0,
+      "STL_3MF_topology_identical": true,
+      "STL_3MF_max_vertex_difference_mm": 6.4e-05
+    },
+    "thumbscrew": {
+      "closed_oriented_connected": true,
+      "vertices": 5245,
+      "triangles": 10486,
+      "volume_mm3": 4539.707,
+      "mesh_bounds_mm": [
+        23.21408,
+        24.0,
+        22.5
+      ],
+      "bed_z_min_mm": 0.0,
+      "STL_3MF_topology_identical": true,
+      "STL_3MF_max_vertex_difference_mm": 8.12e-05
+    },
+    "fit-cleat": {
+      "closed_oriented_connected": true,
+      "vertices": 503,
+      "triangles": 1002,
+      "volume_mm3": 6669.741,
+      "mesh_bounds_mm": [
+        37.0,
+        32.0,
+        6.5
+      ],
+      "bed_z_min_mm": 0.0,
+      "STL_3MF_topology_identical": true,
+      "STL_3MF_max_vertex_difference_mm": 7.07e-05
+    },
+    "fit-channel": {
+      "closed_oriented_connected": true,
+      "vertices": 2911,
+      "triangles": 5822,
+      "volume_mm3": 18910.867,
+      "mesh_bounds_mm": [
+        50.0,
+        36.0,
+        15.5
+      ],
+      "bed_z_min_mm": -0.0,
+      "STL_3MF_topology_identical": true,
+      "STL_3MF_max_vertex_difference_mm": 7.09e-05
+    }
+  }
+}
