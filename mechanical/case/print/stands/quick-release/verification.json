@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "source": "cad/assembly.FCStd + cad/middle-frame.FCStd",
+  "source_difference_mm3": {
+    "bottom_plate": 0.0,
+    "side_panel_left": 0.0,
+    "side_panel_right": 0.0,
+    "rail_front": 0.0,
+    "rail_back": 0.0
+  },
+  "geometry": {
+    "lower_angle_deg": 0,
+    "upper_angle_deg": 70.0,
+    "panel_included_angle_deg": 110.0,
+    "gap_y_mm": 24.0,
+    "gap_z_mm": 45.0,
+    "cleat_size_xyz_mm": [
+      6.5,
+      95.5,
+      37.0
+    ],
+    "plate_thickness_mm": 16.0,
+    "frame_thickness_mm": 10.5,
+    "dovetail_normal_clearance_mm": 0.2,
+    "thumbscrew_od_height_mm": [
+      24.0,
+      22.5
+    ],
+    "double_case_outer_width_mm": 524.0
+  },
+  "checks": {
+    "single_assembly_pairs_no_interference": 120,
+    "double_assembly_pairs_no_interference": 276,
+    "case_envelope_min_distance_mm": 51.0,
+    "above_face_10mm_envelopes_min_distance_mm": 43.851,
+    "existing_rail_head_and_driver_access": true,
+    "slide_paths": {
+      "lower_stand_backward_slide_samples_mm": [
+        0.2,
+        1,
+        3,
+        10,
+        25,
+        50,
+        75,
+        95,
+        115,
+        140
+      ],
+      "upper_case_70deg_slide_samples_mm": [
+        0.2,
+        1,
+        3,
+        10,
+        25,
+        50,
+        75,
+        95,
+        115,
+        140
+      ],
+      "dovetail_capture_interference_mm3": {
+        "lower_splay_out_X": 717.056,
+        "lower_push_in_X": 4251.351,
+        "lower_lift_Z": 678.597,
+        "lower_drop_Z": 678.597,
+        "lower_past_hard_stop": 281.48,
+        "upper_splay_out_X": 4251.349,
+        "upper_perp_up": 678.597,
+        "upper_perp_down": 678.597,
+        "upper_past_hard_stop": 281.48
+      }
+    },
+    "fasteners_and_lock": {
+      "new_metal_hardware_required": 0,
+      "cleat_M3x8_screws_reused": 16,
+      "cleat_M3x10_hex_spacers_reused": 16,
+      "cleat_thread_engagement_mm": 4.2,
+      "cleat_protrusion_past_base_lip_mm": 3.35,
+      "printed_thumbscrews": 4,
+      "thread_spec_mm": {
+        "r": 6.0,
+        "depth": 1.0,
+        "pitch": 3.0,
+        "crest": 0.5,
+        "radial_clearance": 0.35
+      },
+      "tapped_wall_thickness_mm": 9.3,
+      "lead_in_cone_depth_mm": 2.143,
+      "full_thread_engagement_mm": 7.157,
+      "full_thread_turns": 2.39,
+      "dovetail_normal_clearance_mm": 0.2,
+      "cleat_detent_depth_mm": 2.5,
+      "cleat_wall_behind_detent_mm": 4.0,
+      "clamped_knob_clearance_to_plate_mm": 2.217,
+      "unlock_turns": 1.5,
+      "unlocked_tip_retraction_inside_wall_mm": 1.85,
+      "unlocked_shaft_remaining_in_plate_mm": 7.45,
+      "thread_flank_gaps_mm": {
+        "lower_left": 0.247,
+        "upper_left": 0.2469,
+        "lower_right": 0.247,
+        "upper_right": 0.2469
+      },
+      "right_handed_thread_load_catch_all_4": true,
+      "detent_slide_block_interference_mm3": {
+        "lower_left": 53.37,
+        "upper_left": 53.2,
+        "lower_right": 53.37,
+        "upper_right": 53.2
+      },
+      "all_poses_clear_locked_unlocked_packed": true
+    },
+    "rubber_pad_lands": {
+      "pad_size_mm": [
+        12.0,
+        12.0
+      ],
+      "quantity": 4,
+      "rear_plinth_size_mm": [
+        16.0,
+        20.0,
+        8.0
+      ],
+      "coplanar_bonding_z_mm": 0,
+      "positions": {
+        "rear_left": {
+          "centre_xyz_mm": [
+            -20.0,
+            258.0,
+            0.0
+          ],
+          "full_square_bonding_area_mm2": 144.0,
+          "verified_solid_depth_mm": 3.0,
+          "placement_margin_verified_mm": 1.0
+        },
+        "rear_right": {
+          "centre_xyz_mm": [
+            238.7,
+            258.0,
+            0.0
+          ],
+          "full_square_bonding_area_mm2": 144.0,
+          "verified_solid_depth_mm": 3.0,
+          "placement_margin_verified_mm": 1.0
+        },
+        "front_left": {
+          "centre_xyz_mm": [
+            -8.15,
+            7.0,
+            0.0
+          ],
+          "full_square_bonding_area_mm2": 144.0,
+          "verified_solid_depth_mm": 1.0,
+          "placement_margin_verified_mm": 0.0
+        },
+        "front_right": {
+          "centre_xyz_mm": [
+            226.85,
+            7.0,
+            0.0
+          ],
+          "full_square_bonding_area_mm2": 144.0,
+          "verified_solid_depth_mm": 1.0,
+          "placement_margin_verified_mm": 0.0
+        }
+      }
+    },
+    "support_geometry": {
+      "front_rubber_pad_centre_y_mm": 7.0,
+      "rear_rubber_pad_centre_y_mm": 258.0,
+      "central_80pct_case_pointload_y_range_mm": [
+        11.25,
+        250.258
+      ],
+      "min_pointload_margin_to_pad_centres_mm": 4.25
+    },
+    "native_single_solids": true
+  },
+  "print": {
+    "stand-left": {
+      "folder": "parts/stand-plates",
+      "print_bounds_mm": [
+        249.0,
+        221.627,
+        16.0
+      ],
+      "in_plane_print_rotation_deg": 83,
+      "solid_volume_cm3": 176.582,
+      "overhang_gt50deg_mm2": 0.0,
+      "STEP_STL_3MF_readback": "PASS",
+      "stl_facets": 14146,
+      "mesh_closed_manifold": true,
+      "mesh_volume_cm3": 176.58
+    },
+    "stand-right": {
+      "folder": "parts/stand-plates",
+      "print_bounds_mm": [
+        221.627,
+        249.0,
+        16.0
+      ],
+      "in_plane_print_rotation_deg": 7,
+      "solid_volume_cm3": 176.582,
+      "overhang_gt50deg_mm2": 0.0,
+      "STEP_STL_3MF_readback": "PASS",
+      "stl_facets": 14146,
+      "mesh_closed_manifold": true,
+      "mesh_volume_cm3": 176.58
+    },
+    "cleat": {
+      "folder": "parts/cleats-and-locks",
+      "print_bounds_mm": [
+        37.0,
+        95.5,
+        6.5
+      ],
+      "in_plane_print_rotation_deg": 0,
+      "solid_volume_cm3": 19.579,
+      "overhang_gt50deg_mm2": 0.0,
+      "STEP_STL_3MF_readback": "PASS",
+      "stl_facets": 5138,
+      "mesh_closed_manifold": true,
+      "mesh_volume_cm3": 19.58
+    },
+    "thumbscrew": {
+      "folder": "parts/cleats-and-locks",
+      "print_bounds_mm": [
+        23.214,
+        24.0,
+        22.5
+      ],
+      "in_plane_print_rotation_deg": 0,
+      "solid_volume_cm3": 4.54,
+      "overhang_gt50deg_mm2": 0.0,
+      "STEP_STL_3MF_readback": "PASS",
+      "stl_facets": 10486,
+      "mesh_closed_manifold": true,
+      "mesh_volume_cm3": 4.54
+    },
+    "fit-cleat": {
+      "folder": "fit-check",
+      "print_bounds_mm": [
+        37.0,
+        32.0,
+        6.5
+      ],
+      "in_plane_print_rotation_deg": 0,
+      "solid_volume_cm3": 6.67,
+      "overhang_gt50deg_mm2": 0.0,
+      "STEP_STL_3MF_readback": "PASS",
+      "stl_facets": 1002,
+      "mesh_closed_manifold": true,
+      "mesh_volume_cm3": 6.67
+    },
+    "fit-channel": {
+      "folder": "fit-check",
+      "print_bounds_mm": [
+        50.0,
+        36.0,
+        15.5
+      ],
+      "in_plane_print_rotation_deg": 0,
+      "solid_volume_cm3": 18.911,
+      "overhang_gt50deg_mm2": 0.0,
+      "STEP_STL_3MF_readback": "PASS",
+      "stl_facets": 5822,
+      "mesh_closed_manifold": true,
+      "mesh_volume_cm3": 18.91
+    }
+  },
+  "prototype": "not printed, load-tested or rated; do not carry by plates",
+  "single_assembly_bounds_xyz_mm": [
+    274.7,
+    270.0,
+    234.509
+  ],
+  "double_assembly_bounds_xyz_mm": [
+    524.0,
+    273.4,
+    237.962
+  ],
+  "export_sha256": {
+    "cad/quick-release-assembly.FCStd": "af0304ba01611c114ee45faf43dce4653d2c7cbcf73433f1a992c0105df7462f",
+    "cad/quick-release-double-assembly.FCStd": "9c5a76749f00f6518823755409e5622568a24966a37fa9b6a79ca8495fa15709",
+    "cad/quick-release-parts.FCStd": "dfae9a88eae14a51da5e455e4ed3822612ac4501161d87673dec2cb2311022fd",
+    "print/stands/quick-release/fit-check/fit-channel.3mf": "d275901761f8b5154418b3c1a9c6fb00d8d8bc091306af4b841ea122a8d74660",
+    "print/stands/quick-release/fit-check/fit-channel.step": "8248580a33ce79b2884a8048c7036f7d61d6f640272c156b6102334ab0c08487",
+    "print/stands/quick-release/fit-check/fit-channel.stl": "6b9f4d88415b29c336eff2af467a508f76485c04dd4308d3247b559368b7cd04",
+    "print/stands/quick-release/fit-check/fit-cleat.3mf": "b993681bc861da51ac677219ae4aa2a16180930e07b1996c85688767bb9cfc3e",
+    "print/stands/quick-release/fit-check/fit-cleat.step": "bbf01c97c1df41a57f44b9e78842aadebfc5ae40e4184dfa1d8edcaec211850f",
+    "print/stands/quick-release/fit-check/fit-cleat.stl": "2baac748cecfc11667fe85f19c0999f884fe9d2f2ab3ff93c00760e2018ce372",
+    "print/stands/quick-release/parts/cleats-and-locks/cleat.3mf": "c6084323ff18f1400c855af05b880609266b3fe8996950dd5707d9c632331329",
+    "print/stands/quick-release/parts/cleats-and-locks/cleat.step": "646c09f4c6054f1a4264da541078cf6041fa2ee714c3cabe376dfcea53c10191",
+    "print/stands/quick-release/parts/cleats-and-locks/cleat.stl": "5b17f7dab4ecd758eb46697c30d182764ab79bffe48b775f3a884bfc6ea39e6b",
+    "print/stands/quick-release/parts/cleats-and-locks/thumbscrew.3mf": "f30e6abf71109466b2bc3ccc456777fc69c1cc99f8a309862c5bbac9284b1580",
+    "print/stands/quick-release/parts/cleats-and-locks/thumbscrew.step": "25475b4a74196820f1297fd8b3024e2122baa8b503ee518fc6db97fed27a1243",
+    "print/stands/quick-release/parts/cleats-and-locks/thumbscrew.stl": "bed5ea0727a5c0814c8c64106f19866a57b68c5d0c33a27dd8fbb529f04a0293",
+    "print/stands/quick-release/parts/stand-plates/stand-left.3mf": "b3012821d058b5227fe4c9efe69a5ba9b9f9c91dd07bfa1186e383eea9c6ad08",
+    "print/stands/quick-release/parts/stand-plates/stand-left.step": "f0b468b35f99a632718181a1510b5c404c67d25c867f94d7762cfd3d10e34118",
+    "print/stands/quick-release/parts/stand-plates/stand-left.stl": "b39c3a83e1413b6252c39d9d5b72f06ebb16642319d27623874088712b0e8d65",
+    "print/stands/quick-release/parts/stand-plates/stand-right.3mf": "58bfa1de2bf0b2d002049bafd5a966deaba581012229d6f7b82566ef4bbdfd66",
+    "print/stands/quick-release/parts/stand-plates/stand-right.step": "e915974d369e642782aa2aa7e3d10078b655573a64ce253a07fc0ba2a35f2e74",
+    "print/stands/quick-release/parts/stand-plates/stand-right.stl": "2c2e7d8fa6537d39c79df0db59fde3d4d0685c0e59cc6cc11913f0490bbe1b2c",
+    "print/stands/quick-release/reference/assembly-preview.step": "b381cf1d0916eb588b9083c80aa4b7af40b0855e97bb6fa4808394fc73e92da4",
+    "print/stands/quick-release/reference/double-assembly-preview.step": "64b1d34f8989e62301af159671cf23cc01d92ab6320c52f23548e7a009e13797"
+  }
+}
