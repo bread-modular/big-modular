@@ -15,10 +15,11 @@
     "gap_y_mm": 24.0,
     "gap_z_mm": 45.0,
     "cleat_size_xyz_mm": [
-      6.5,
+      10.5,
       95.5,
       37.0
     ],
+    "cleat_extra_standoff_mm": 4.0,
     "plate_thickness_mm": 16.0,
     "frame_thickness_mm": 10.5,
     "dovetail_normal_clearance_mm": 0.2,
@@ -26,7 +27,7 @@
       24.0,
       22.5
     ],
-    "double_case_outer_width_mm": 524.0
+    "double_case_outer_width_mm": 532.0
   },
   "checks": {
     "single_assembly_pairs_no_interference": 120,
@@ -34,6 +35,16 @@
     "case_envelope_min_distance_mm": 51.0,
     "above_face_10mm_envelopes_min_distance_mm": 43.851,
     "existing_rail_head_and_driver_access": true,
+    "insertion_clearance_mm": {
+      "continuous_sweep_length": 140.0,
+      "receiver_to_panel_nominal": 4.5,
+      "rail_head_projection": 3.0,
+      "bottom_lip_projection": 3.15,
+      "nominal_past_heads": 1.5,
+      "nominal_past_lip": 1.35,
+      "inward_float": 0.2,
+      "swept_margin_after_float_and_boolean_tolerance": 1.14
+    },
     "slide_paths": {
       "lower_stand_backward_slide_samples_mm": [
         0.2,
@@ -72,11 +83,13 @@
       }
     },
     "fasteners_and_lock": {
+      "cleat_counterbore_depth_mm": 8.5,
+      "cleat_grip_mm": 2.0,
       "new_metal_hardware_required": 0,
       "cleat_M3x8_screws_reused": 16,
       "cleat_M3x10_hex_spacers_reused": 16,
       "cleat_thread_engagement_mm": 4.2,
-      "cleat_protrusion_past_base_lip_mm": 3.35,
+      "cleat_protrusion_past_base_lip_mm": 7.35,
       "printed_thumbscrews": 4,
       "thread_spec_mm": {
         "r": 6.0,
@@ -91,7 +104,7 @@
       "full_thread_turns": 2.39,
       "dovetail_normal_clearance_mm": 0.2,
       "cleat_detent_depth_mm": 2.5,
-      "cleat_wall_behind_detent_mm": 4.0,
+      "cleat_wall_behind_detent_mm": 8.0,
       "clamped_knob_clearance_to_plate_mm": 2.217,
       "unlock_turns": 1.5,
       "unlocked_tip_retraction_inside_wall_mm": 1.85,
@@ -126,7 +139,7 @@
       "positions": {
         "rear_left": {
           "centre_xyz_mm": [
-            -20.0,
+            -24.0,
             258.0,
             0.0
           ],
@@ -136,7 +149,7 @@
         },
         "rear_right": {
           "centre_xyz_mm": [
-            238.7,
+            242.7,
             258.0,
             0.0
           ],
@@ -213,15 +226,15 @@
       "print_bounds_mm": [
         37.0,
         95.5,
-        6.5
+        10.5
       ],
       "in_plane_print_rotation_deg": 0,
-      "solid_volume_cm3": 19.579,
+      "solid_volume_cm3": 30.498,
       "overhang_gt50deg_mm2": 0.0,
       "STEP_STL_3MF_readback": "PASS",
       "stl_facets": 5138,
       "mesh_closed_manifold": true,
-      "mesh_volume_cm3": 19.58
+      "mesh_volume_cm3": 30.5
     },
     "thumbscrew": {
       "folder": "parts/cleats-and-locks",
@@ -243,15 +256,15 @@
       "print_bounds_mm": [
         37.0,
         32.0,
-        6.5
+        10.5
       ],
       "in_plane_print_rotation_deg": 0,
-      "solid_volume_cm3": 6.67,
+      "solid_volume_cm3": 10.51,
       "overhang_gt50deg_mm2": 0.0,
       "STEP_STL_3MF_readback": "PASS",
       "stl_facets": 1002,
       "mesh_closed_manifold": true,
-      "mesh_volume_cm3": 6.67
+      "mesh_volume_cm3": 10.51
     },
     "fit-channel": {
       "folder": "fit-check",
@@ -271,28 +284,28 @@
   },
   "prototype": "not printed, load-tested or rated; do not carry by plates",
   "single_assembly_bounds_xyz_mm": [
-    274.7,
+    282.7,
     270.0,
     234.509
   ],
   "double_assembly_bounds_xyz_mm": [
-    524.0,
+    532.0,
     273.4,
     237.962
   ],
   "export_sha256": {
-    "cad/quick-release-assembly.FCStd": "af0304ba01611c114ee45faf43dce4653d2c7cbcf73433f1a992c0105df7462f",
-    "cad/quick-release-double-assembly.FCStd": "9c5a76749f00f6518823755409e5622568a24966a37fa9b6a79ca8495fa15709",
-    "cad/quick-release-parts.FCStd": "dfae9a88eae14a51da5e455e4ed3822612ac4501161d87673dec2cb2311022fd",
+    "cad/quick-release-assembly.FCStd": "79e94d37a7c341d7538b23d863982913379d8d460aa7e87b5491f7b31141be76",
+    "cad/quick-release-double-assembly.FCStd": "fbb4075726582955e74bcb073aad70bb88481135e34f141d7277089604c1441a",
+    "cad/quick-release-parts.FCStd": "869ecacb7a40b00b68123037f48d781e64bb8549b9740f8d7839c45ffc4a9415",
     "print/stands/quick-release/fit-check/fit-channel.3mf": "d275901761f8b5154418b3c1a9c6fb00d8d8bc091306af4b841ea122a8d74660",
     "print/stands/quick-release/fit-check/fit-channel.step": "8248580a33ce79b2884a8048c7036f7d61d6f640272c156b6102334ab0c08487",
     "print/stands/quick-release/fit-check/fit-channel.stl": "6b9f4d88415b29c336eff2af467a508f76485c04dd4308d3247b559368b7cd04",
-    "print/stands/quick-release/fit-check/fit-cleat.3mf": "b993681bc861da51ac677219ae4aa2a16180930e07b1996c85688767bb9cfc3e",
-    "print/stands/quick-release/fit-check/fit-cleat.step": "bbf01c97c1df41a57f44b9e78842aadebfc5ae40e4184dfa1d8edcaec211850f",
-    "print/stands/quick-release/fit-check/fit-cleat.stl": "2baac748cecfc11667fe85f19c0999f884fe9d2f2ab3ff93c00760e2018ce372",
-    "print/stands/quick-release/parts/cleats-and-locks/cleat.3mf": "c6084323ff18f1400c855af05b880609266b3fe8996950dd5707d9c632331329",
-    "print/stands/quick-release/parts/cleats-and-locks/cleat.step": "646c09f4c6054f1a4264da541078cf6041fa2ee714c3cabe376dfcea53c10191",
-    "print/stands/quick-release/parts/cleats-and-locks/cleat.stl": "5b17f7dab4ecd758eb46697c30d182764ab79bffe48b775f3a884bfc6ea39e6b",
+    "print/stands/quick-release/fit-check/fit-cleat.3mf": "e8404b6b0efd2b1b2014dc70efe067f51aa53c142c59b86f19c58a59d3a9a84d",
+    "print/stands/quick-release/fit-check/fit-cleat.step": "97443c888ea9cfbd5486a4bea29af34cbd9655868ad74e131615da178f40c1ba",
+    "print/stands/quick-release/fit-check/fit-cleat.stl": "2343ee0d43cfc041ac13539c4ddd8389573cdd7064adc468ae2639f2be5b42d8",
+    "print/stands/quick-release/parts/cleats-and-locks/cleat.3mf": "92677686f2a68fc2f8ed41fb2df407b3b237b1c3db29812c810c92b34b29e38b",
+    "print/stands/quick-release/parts/cleats-and-locks/cleat.step": "6e7b2b9e31275449d10827d7afe5508a735aae5771126749d7adad5d59ac7d89",
+    "print/stands/quick-release/parts/cleats-and-locks/cleat.stl": "a977ca7ce6174a793ac2945bb21af177ddc6057373fa719d10bb65f2ab4b8cfe",
     "print/stands/quick-release/parts/cleats-and-locks/thumbscrew.3mf": "f30e6abf71109466b2bc3ccc456777fc69c1cc99f8a309862c5bbac9284b1580",
     "print/stands/quick-release/parts/cleats-and-locks/thumbscrew.step": "25475b4a74196820f1297fd8b3024e2122baa8b503ee518fc6db97fed27a1243",
     "print/stands/quick-release/parts/cleats-and-locks/thumbscrew.stl": "bed5ea0727a5c0814c8c64106f19866a57b68c5d0c33a27dd8fbb529f04a0293",
@@ -302,7 +315,7 @@
     "print/stands/quick-release/parts/stand-plates/stand-right.3mf": "58bfa1de2bf0b2d002049bafd5a966deaba581012229d6f7b82566ef4bbdfd66",
     "print/stands/quick-release/parts/stand-plates/stand-right.step": "e915974d369e642782aa2aa7e3d10078b655573a64ce253a07fc0ba2a35f2e74",
     "print/stands/quick-release/parts/stand-plates/stand-right.stl": "2c2e7d8fa6537d39c79df0db59fde3d4d0685c0e59cc6cc11913f0490bbe1b2c",
-    "print/stands/quick-release/reference/assembly-preview.step": "b381cf1d0916eb588b9083c80aa4b7af40b0855e97bb6fa4808394fc73e92da4",
-    "print/stands/quick-release/reference/double-assembly-preview.step": "64b1d34f8989e62301af159671cf23cc01d92ab6320c52f23548e7a009e13797"
+    "print/stands/quick-release/reference/assembly-preview.step": "d5ff04bba5023cd409a5b3f64571f271fec434ab09c346642033c800272ca067",
+    "print/stands/quick-release/reference/double-assembly-preview.step": "1d452692f3db771bffc1efe02c6301351ad7577013e5873b9de285804d00bde4"
   }
 }

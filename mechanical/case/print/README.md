@@ -29,7 +29,7 @@ generators in `mechanical/case/tools/`.
 
 | Folder | What it is | Print |
 | --- | --- | --- |
-| [stands/quick-release](stands/quick-release/README.md) | Tool-free quick-release 70-degree stand with 51 mm middle gap (single or double-width long cases): permanent low-profile cleats on the existing sockets + slide-on dovetail plates with 100% 3D-printed thumbscrews (no extra nuts/bolts) | 1 left, 1 right plate + 4 cleats, 4 thumbscrews |
+| [stands/quick-release](stands/quick-release/README.md) | Tool-free quick-release 70-degree stand with 51 mm middle gap (single or double-width long cases): permanent extended-neck cleats on the existing sockets + slide-on dovetail plates with 100% 3D-printed thumbscrews (no extra nuts/bolts) | 1 left, 1 right plate + 4 cleats, 4 thumbscrews |
 | [stands/angle-joiner](stands/angle-joiner/README.md) | Side stand plates: lower row flat, upper row at 60 degrees; bolt onto the side panel sockets (or the quad-case set as the upper element) | 1 left, 1 right plate |
 | [stands/tiered-stand](stands/tiered-stand/README.md) | Older slide-in stand, 2 or 3 tiers (0 / 40 / 70 degrees), single-width cases only | per tier, see its README |
 

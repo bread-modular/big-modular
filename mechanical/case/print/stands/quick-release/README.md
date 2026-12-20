@@ -6,10 +6,18 @@ A tool-free, travel-friendly quick-release stand for two **42 HP** (single) or t
 (**double-width / long**) skiff cases in a roomy **0° lower / 70° upper** stance (**`51.0 mm`**
 clear middle gap — `24 mm` back, `45 mm` vertical lift — vs. `19.0 mm` on the
 [bolt-on angle joiner](../angle-joiner/README.md)). Instead of undoing 16 Allen screws every
-time you pack up, four low-profile dovetail cleats stay permanently bolted to the cases'
+time you pack up, four extended-neck dovetail cleats stay permanently bolted to the cases'
 existing side-panel sockets, and the two stand plates slide on and lock dead-tight with
 **four 100% 3D-printed thumbscrews** (same proven 45° stub-thread family as the
 [solder arm](../../../../solder-arm/README.md) — **zero new metal hardware, zero nuts, zero glue**).
+
+**Upgrading from the 6.5 mm cleats?** Only reprint the four identical
+[cleats (3MF)](parts/cleats-and-locks/cleat.3mf) ([STL](parts/cleats-and-locks/cleat.stl)).
+The straight neck is 4 mm longer; both stand plates, thumbscrews, case panels, rail screws
+and cleat fasteners stay as-is. The assembled stand is 8 mm wider overall. Do not mix
+old and new cleats on a stand. Test one full-size cleat on an unloaded lower case first:
+back off the thumbscrew and slide the original plate past the rear rail screw and base lip,
+then check that it seats and locks. The small coupon alone cannot test that path.
 
 ![Double-width cases on quick-release stand](../../../renders/stands/quick-release/double-assembly.png)
 
@@ -26,14 +34,16 @@ construction stays visible.
 
 ![Exploded joint assembly](../../../renders/stands/quick-release/parts-exploded.png)
 
-1. **Permanent low-profile cleat (`cleat`, 4 identical parts):**
-   - `95.5 × 37.0 × 6.5 mm` smooth chamfered **45° dovetail shoe** bolted once onto each outer
+1. **Permanent extended-neck cleat (`cleat`, 4 identical parts):**
+   - `95.5 × 37.0 × 10.5 mm` smooth chamfered **45° dovetail shoe** bolted once onto each outer
      side panel using the existing `78.5 × 20 mm` M3 spacer sockets and existing `M3×8` screws
-     (heads recessed `1.5 mm` below flush).
-   - Protrudes only **`3.35 mm`** past the stock bottom plate's `3.15 mm` side lip — snag-free
-     in travel bags and keeps all rail screws and straight Allen driver access completely clear.
+     (heads recessed `5.5 mm` below flush). The `Ø6.5 × 8.5 mm` counterbores keep the
+     `2.0 mm` bearing wall and screw engagement unchanged. Use a straight Allen key.
+   - Protrudes `7.35 mm` past the bottom plate's `3.15 mm` side lip. The receiver now sits
+     `4.5 mm` from the panel, clearing `3.0 mm` rail screw heads by `1.5 mm` and the lip by
+     at least `1.35 mm` nominally, even without relying on the plate's existing relief.
    - Features a clean **`2.5 mm` deep 45° conical detent pocket** (`Ø12.0 mm` mouth → `Ø7.0 mm`
-     flat floor, `4.0 mm` solid wall behind it) at its centre — zero hex nuts, zero plugs, zero
+     flat floor, `8.0 mm` solid wall behind it) at its centre — zero hex nuts, zero plugs, zero
      glue.
 2. **Mirrored quick-release stand plates (`stand-left`, `stand-right`):**
    - Two `15.5 mm` tall captured **45° dovetail receiver channels** (`0.20 mm` normal clearance
@@ -44,7 +54,7 @@ construction stays visible.
      clean, support-free threads (`2.39` full engaged turns past the 35° lead-in cone).
    - **Reinforced for heavy double-width (long) cases:** the connecting chords (`11 mm` wide),
      tapered rear leg (`18 → 12 mm`), and diagonal strut (`11 mm`) are **`10.5 mm` thick**
-     with `2.35 mm` clearance past the bottom-plate lip (no base-relief thinning notch).
+     with `6.35 mm` clearance past the bottom-plate lip (no base-relief thinning notch).
    - **Integral rear rubber-pad feet:** same `16 × 20 × 8 mm` coplanar `Z = 0` platforms for
      four `12 × 12 mm` adhesive rubber pads (two under the lower case front corners, two under
      the stand rear feet).
@@ -87,9 +97,9 @@ are geometry only, not saved slicer profiles. Do not print the files in `referen
 | --- | --- | ---: | --- | --- | ---: |
 | `parts/stand-plates/` | `stand-left` | 1 | Left quick-release stand plate (2× integral threads) | 249.00 × 221.63 × 16.0 | 176.58 |
 | `parts/stand-plates/` | `stand-right` | 1 | Right quick-release stand plate (2× integral threads) | 221.63 × 249.00 × 16.0 | 176.58 |
-| `parts/cleats-and-locks/` | `cleat` | 4 | Permanent low-profile case cleat with 45° detent | 37.0 × 95.5 × 6.5 | 19.58 |
+| `parts/cleats-and-locks/` | `cleat` | 4 | Permanent extended-neck case cleat with 45° detent | 37.0 × 95.5 × 10.5 | 30.50 |
 | `parts/cleats-and-locks/` | `thumbscrew` | 4 | One-piece Ø24 mm 6-lobe printed thumbscrew | 23.21 × 24.00 × 22.5 | 4.54 |
-| `fit-check/` | `fit-cleat` | 1 first | 32 mm dovetail + 45° detent test coupon | 37.0 × 32.0 × 6.5 | 6.67 |
+| `fit-check/` | `fit-cleat` | 1 first | 32 mm dovetail + 45° detent test coupon | 37.0 × 32.0 × 10.5 | 10.51 |
 | `fit-check/` | `fit-channel` | 1 first | 36 mm dovetail channel + tapped thread test coupon | 50.0 × 36.0 × 15.5 | 18.91 |
 
 Both stand plates are pre-rotated (`83°` / `7°`) to fit comfortably inside the **256 × 256 mm**
@@ -174,7 +184,10 @@ of all 23 CAD/print outputs:
   zero volumetric clashes.
 - Stock covers, full module rows, and 10 mm above-face envelopes clear (`51.0 mm` min case
   envelope separation; `43.851 mm` min 10 mm above-face separation).
-- All original rail screw heads and straight 50 mm Allen driver access remain unobstructed.
+- Both sides and rows: full `140 mm` continuous swept envelopes for all eight rail screw
+  heads and the bottom-plate lips, with at least `1.14 mm` margin allowing `0.20 mm` inward
+  float and `0.01 mm` CAD tolerance. Straight 50 mm Allen driver access checked when seated.
+  The original check tested rail heads only when seated, missing interference mid-slide.
 - **Slide-in paths checked** at 10 offsets (`0.2..140 mm`) for both the lower stand slide and
   the upper 70° case slide, plus positive dovetail capture checks in all non-slide directions.
 - **Printed threads and detent lock checked on all 4 locks (`stand-left` and `stand-right`):**
@@ -197,12 +210,12 @@ printing the full stand plates.
 ## Rebuild
 
 ```sh
-TZ=UTC mechanical/case/tools/build_quick_release.sh
+LC_ALL=C.UTF-8 TZ=UTC mechanical/case/tools/build_quick_release.sh
 python3 -B mechanical/case/tools/check_quick_release.py
 python3 -B mechanical/case/tools/render_quick_release.py \
   mechanical/case/research/quick-release mechanical/case/renders/stands/quick-release
 
 # Optional clearance adjustments after coupon test:
 QUICK_DOVETAIL_CLEARANCE=0.25 QUICK_THREAD_CLEARANCE=0.40 \
-  TZ=UTC mechanical/case/tools/build_quick_release.sh
+  LC_ALL=C.UTF-8 TZ=UTC mechanical/case/tools/build_quick_release.sh
 ```
