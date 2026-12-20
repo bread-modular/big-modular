@@ -128,7 +128,10 @@ render_scad('plate-outside', [(src / 'part-stand-left.stl', ORANGE, (0, 0, 0))],
 cleat_items = [
     (src / 'part-side-panel-left.stl', BLUE, (0, 0, 0)),
     (src / 'part-cleat.stl', TEAL, (0, 0, 0)),
+    (src / 'single-lower_bottom_plate.stl', GREY, (0, 0, 0)),
 ]
+for i in range(2):
+    cleat_items.append((src / f'single-lower_left_rail_screw_head_{i}.stl', STEEL, (0, 0, 0)))
 for i in range(4):
     cleat_items.append((src / f'single-lower_left_screw_{i}.stl', STEEL, (0, 0, 0)))
 render_scad('cleat-detail', cleat_items, (-12, 64, 35),

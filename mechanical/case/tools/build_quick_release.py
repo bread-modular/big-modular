@@ -4,9 +4,9 @@ Build only this variant: mechanical/case/tools/build_quick_release.sh.
 Original case, middle-frame, and bolt-on angle-joiner exports are never overwritten.
 
 Design:
-- Four identical low-profile 45-degree dovetail cleats bolt ONCE onto the four outer
+- Four identical extended-neck 45-degree dovetail cleats bolt ONCE onto the four outer
   side panels using the existing 78.5 x 20 mm M3 spacer sockets and existing M3x8 screws
-  (recessed flush; cleats protrude 3.35 mm past the stock bottom plate lip). Each cleat
+  (same screw seats; 4 mm longer neck moves the original stands outboard). Each cleat
   has a clean 2.5 mm deep 45-degree conical detent pocket at its centre — zero nuts,
   zero glue, zero tiny inserts.
 - Two mirrored skeletal stand plates slide onto the lower case cleats from behind
@@ -60,18 +60,23 @@ CLEAT_Y0 = 16.5              # symmetric about Y_MID = 64.25 (length 95.5 mm)
 CLEAT_Y1 = 112.0
 CLEAT_LEAD = 1.2             # end lead-in taper length at both Y ends
 CLEAT_LEAD_INSET = 1.0       # Z narrowing at the very tip of each lead-in
-H_CLEAT = 6.5                # total height from side panel (3.35 mm past base lip)
-CLEAT_NECK_H = 2.0           # u = 0..2.0 straight neck (also M3x8 bearing wall)
-CLEAT_RAMP_H = 3.5           # u = 2.0..5.5 45-deg dovetail ramp
-CLEAT_RIM_CHAMFER = 0.4      # outer comfort chamfer u = 6.1..6.5
+# Keep the original receiver in its own coordinates. Extend only the straight
+# neck toward the case; neither the screw seats nor the mating profiles scale.
+STANDOFF = 4.0
+SHOE_H = 6.5                 # original dovetail face in receiver coordinates
+SHOE_NECK = 2.0              # start of 45-degree flank in receiver coordinates
+H_CLEAT = STANDOFF + SHOE_H
+CLEAT_NECK_H = STANDOFF + SHOE_NECK
+CLEAT_RAMP_H = 3.5
+CLEAT_RIM_CHAMFER = 0.4
 CLEAT_NECK_HALF_Z = 15.0     # Z = 20..50 at neck (30 mm)
 CLEAT_OUTER_HALF_Z = CLEAT_NECK_HALF_Z + CLEAT_RAMP_H   # 18.5 -> Z = 16.5..53.5 (37 mm)
 CLEAT_SCREW_L = 8.0          # existing M3x8 socket head screws
 CLEAT_GRIP = 2.0             # under-head bearing wall (4.2 mm engagement in spacer)
-CLEAT_CB_DEPTH = H_CLEAT - CLEAT_GRIP  # 4.5 mm (3.0 mm head sits 1.5 mm recessed)
+CLEAT_CB_DEPTH = H_CLEAT - CLEAT_GRIP  # 8.5 mm (3 mm head sits 5.5 mm recessed)
 
 # 45-deg conical detent pocket on cleat outer face at (Y_MID, Z_MID)
-DETENT_DEPTH = 2.5           # u = 4.0..6.5 (leaves 4.0 mm solid wall behind pocket)
+DETENT_DEPTH = 2.5           # 8 mm solid wall behind pocket
 DETENT_FLOOR_R = 3.5         # Ø7.0 mm flat floor (0.3 mm radial play over Ø6.4 mm screw tip)
 DETENT_MOUTH_R = DETENT_FLOOR_R + DETENT_DEPTH  # 6.0 mm (Ø12.0 mm 45-deg funnel mouth)
 
@@ -80,12 +85,12 @@ DOVETAIL_CLR = float(os.environ.get("QUICK_DOVETAIL_CLEARANCE", "0.20"))  # norm
 assert 0.15 <= DOVETAIL_CLR <= 0.45, "dovetail clearance must be 0.15..0.45 mm"
 DOVETAIL_Z_CLR = DOVETAIL_CLR * math.sqrt(2.0)  # horizontal Z offset for 45-deg faces
 
-STAND_INNER_U = 0.50         # nominal air gap to side panel (grows to ~0.78 mm when clamped!)
-CAVITY_BACK_U = H_CLEAT + DOVETAIL_CLR  # 6.70 mm (inner floor of dovetail channel)
+STAND_INNER_U = 0.50         # receiver lip; add STANDOFF for assembled panel gap
+CAVITY_BACK_U = SHOE_H + DOVETAIL_CLR  # 6.70 mm (inner floor of dovetail channel)
 PLATE_T = 16.0               # outer flat print bed face at u = 16.0 (= FOOT_WIDTH, 16 mm tall)
 BACK_WALL_T = PLATE_T - CAVITY_BACK_U   # 9.30 mm tapped thread land (>3 pitches!)
 FRAME_T = 10.5               # 10.5 mm thick structural frame (no base-relief thinning notch!)
-FRAME_INNER_U = PLATE_T - FRAME_T       # 5.50 mm (2.35 mm clear of 3.15 mm bottom-plate lip!)
+FRAME_INNER_U = PLATE_T - FRAME_T       # 5.50 mm before assembly offset
 
 RECV_Z0 = 10.0               # receiver Z_local span: 50 mm tall
 RECV_Z1 = 60.0
@@ -278,9 +283,9 @@ class Layout:
         return [self.point(y, z, upper) for y in MOUNT_Y for z in MOUNT_Z]
 
 
-def lock_frame(d, layout, left, upper):
+def lock_frame(d, layout, left, upper, offset=STANDOFF):
     """Right-handed local thread frame at stand plate outer face (s=0), +Z pointing inward into plate."""
-    x_outer = (-d.T - PLATE_T) if left else (d.L + d.T + PLATE_T)
+    x_outer = -d.T - PLATE_T - offset if left else d.L + d.T + PLATE_T + offset
     ly, lz = layout.point(Y_MID, Z_MID, upper)
     z_axis = (1, 0, 0) if left else (-1, 0, 0)
     x_axis = (0, layout.c, layout.s) if upper else (0, 1, 0)
@@ -326,7 +331,7 @@ def wire_at_y(d, pts_uz, y):
 
 
 def build_cleat(d):
-    """Low-profile permanent dovetail cleat on the LEFT lower side panel (X = -d.T..-d.T-H_CLEAT).
+    """Extended-neck permanent dovetail cleat on the LEFT lower side panel (X = -d.T..-d.T-H_CLEAT).
 
     Symmetric about Y_MID and Z_MID: the same printed part fits all four case sides.
     No hex nut pocket, no backing plug — just a clean 2.5 mm deep 45-deg conical detent pocket
@@ -367,15 +372,15 @@ def cavity_profile_uz(extra_z=0.0):
     """Dovetail cavity cross-section in (u, Z_local) for cutting into the stand plate."""
     n = CLEAT_NECK_HALF_Z + DOVETAIL_Z_CLR + extra_z
     o = CLEAT_OUTER_HALF_Z + DOVETAIL_Z_CLR + extra_z
-    u_ramp_end = CLEAT_NECK_H + CLEAT_RAMP_H
+    u_ramp_end = SHOE_NECK + CLEAT_RAMP_H
     return [
         (-1.0, Z_MID - n),
-        (CLEAT_NECK_H, Z_MID - n),
+        (SHOE_NECK, Z_MID - n),
         (u_ramp_end, Z_MID - o),
         (CAVITY_BACK_U, Z_MID - o),
         (CAVITY_BACK_U, Z_MID + o),
         (u_ramp_end, Z_MID + o),
-        (CLEAT_NECK_H, Z_MID + n),
+        (SHOE_NECK, Z_MID + n),
         (-1.0, Z_MID + n),
     ]
 
@@ -501,7 +506,7 @@ def build_stand_plate(d, layout, left=True, cutter=None):
     if cutter is None:
         cutter, _ = tap_cutter(THREAD, THREAD_CLR, 0.0, BACK_WALL_T)
     for upper in (False, True):
-        pl = lock_frame(d, layout, left, upper)
+        pl = lock_frame(d, layout, left, upper, offset=0)
         vol_before = shape.Volume
         shape = shape.cut(place(cutter, pl), FZ)
         assert shape.isValid() and len(shape.Solids) == 1, ('tapped stand', left, upper)
@@ -673,21 +678,55 @@ def verify(d, j, layout, source, middle_frame, parts, asm, double_asm, lead_cone
     clear(above[0], above[1], '10mm above-face envelopes')
     checks['above_face_10mm_envelopes_min_distance_mm'] = round(above[0].distToShape(above[1])[0], 3)
 
-    # 4. Existing rail screw heads and straight Allen driver access stay unobstructed
+    # 4. Seated tool access alone misses the rear/front rail heads crossing the
+    # receiver on insertion. Sweep conservative head and lip envelopes along the
+    # full relative stroke, including the inward float of the unlocked plate.
+    hardware = {}
+    stroke = 140.0
+    head_h, head_r = 3.0, 2.75
+    lip = -d.T - source['bottom_plate'].BoundBox.XMin
+    receiver_gap = STANDOFF + STAND_INNER_U
+    min_gap = receiver_gap - DOVETAIL_CLR
+    assert min_gap - max(head_h, lip) >= 0.8, 'insufficient sliding clearance'
     for left in (True, False):
+        side = 'left' if left else 'right'
         sg = 1 if left else -1
         xo = -d.T if left else d.L + d.T
         cheek = parts['stand-left' if left else 'stand-right']
         for upper, label in ((False, 'lower'), (True, 'upper')):
             cleat = asm[f'{label}_cleat_{"left" if left else "right"}']
-            for y, z in [layout.point(ry, d.top - d.rail_h / 2, upper) for ry in d.hole_y]:
-                head = base.cyl(2.75, 3, (xo - sg * 3, y, z), (sg, 0, 0))
+            # In the fixed plate frame the lower case travels toward -Y,
+            # the upper toward +Y_local. Check the entire path, not just samples.
+            start = 0 if upper else -stroke
+            def sweep(y0, y1, z0, z1, label):
+                reach = receiver_gap - 0.01  # leave OCC a small gap at the receiver face
+                box = base.box((min(xo, xo - sg * reach), y0 + start, z0),
+                               (reach, y1 - y0 + stroke, z1 - z0))
+                clear(layout.place(box, upper), cheek, label)
+
+            sweep(d.y0, d.y0 + d.ylen, 0, d.P + d.socket_h, 'bottom lip sweep')
+            rz = d.top - d.rail_h / 2
+            for i, ry in enumerate(d.hole_y):
+                sweep(ry - head_r, ry + head_r, rz - head_r, rz + head_r, 'rail head sweep')
+                y, z = layout.point(ry, rz, upper)
+                head = base.cyl(head_r, head_h, (xo - sg * head_h, y, z), (sg, 0, 0))
+                hardware[f'{label}_{side}_rail_screw_head_{i}'] = head
                 tool = base.cyl(2.5, 50, (xo - sg * 50, y, z), (sg, 0, 0))
                 clear(head, cheek, 'rail screw head vs stand')
                 clear(tool, cheek, 'rail screw driver vs stand')
                 clear(head, cleat, 'rail screw head vs cleat')
                 clear(tool, cleat, 'rail screw driver vs cleat')
     checks['existing_rail_head_and_driver_access'] = True
+    checks['insertion_clearance_mm'] = {
+        'continuous_sweep_length': stroke,
+        'receiver_to_panel_nominal': receiver_gap,
+        'rail_head_projection': head_h,
+        'bottom_lip_projection': round(lip, 3),
+        'nominal_past_heads': round(receiver_gap - head_h, 3),
+        'nominal_past_lip': round(receiver_gap - lip, 3),
+        'inward_float': DOVETAIL_CLR,
+        'swept_margin_after_float_and_boolean_tolerance': round(min_gap - max(head_h, lip) - 0.01, 3),
+    }
 
     # 5. Slide-in / quick-release paths
     lower_obstacles = [v for k, v in asm.items() if k.startswith('lower_')]
@@ -754,7 +793,6 @@ def verify(d, j, layout, source, middle_frame, parts, asm, double_asm, lead_cone
     assert s_tip_unlocked >= lead_cone_depth + THREAD['pitch'], ('unlocked screw falls out', s_tip_unlocked)
     assert s_tip_packed <= PLATE_T - 1.0, ('packed screw pokes past plate inner face', s_tip_packed)
 
-    hardware = {}
     flank_gaps = {}
     detent_slide_lock = {}
     for left in (True, False):
@@ -828,7 +866,10 @@ def verify(d, j, layout, source, middle_frame, parts, asm, double_asm, lead_cone
 
     shoulder = d.T - base.SPACER_SOCKET_DEPTH
     cleat_engagement = CLEAT_SCREW_L - CLEAT_GRIP - shoulder
+    assert abs(cleat_engagement - 4.2) < TOL, 'original M3x8 engagement changed'
     checks['fasteners_and_lock'] = {
+        'cleat_counterbore_depth_mm': CLEAT_CB_DEPTH,
+        'cleat_grip_mm': CLEAT_GRIP,
         'new_metal_hardware_required': 0,
         'cleat_M3x8_screws_reused': 16,
         'cleat_M3x10_hex_spacers_reused': 16,
@@ -854,7 +895,7 @@ def verify(d, j, layout, source, middle_frame, parts, asm, double_asm, lead_cone
     }
 
     # 7. Rubber pad lands (4 x 12x12 mm coplanar on Z=0) + static CoM screen
-    left_x = -d.T - PLATE_T + FOOT_WIDTH / 2
+    left_x = -d.T - STANDOFF - PLATE_T + FOOT_WIDTH / 2
     pads = {
         'rear_left': (left_x, FOOT[0]),
         'rear_right': (d.L - left_x, FOOT[0]),
@@ -1029,13 +1070,17 @@ def main():
     middle_frame = load_middle_frame()
 
     cutter, lead_cone_depth = tap_cutter(THREAD, THREAD_CLR, 0.0, BACK_WALL_T)
-    parts = {
+    print_parts = {
         'stand-left': build_stand_plate(d, layout, True, cutter=cutter),
         'stand-right': build_stand_plate(d, layout, False, cutter=cutter),
         'cleat': build_cleat(d),
         'thumbscrew': build_thumbscrew(),
     }
-    coupons = build_coupons(d, parts['cleat'], parts['stand-left'])
+    coupons = build_coupons(d, print_parts['cleat'], print_parts['stand-left'])
+    # Place the unmodified plates as rigid bodies for assemblies and checks.
+    parts = dict(print_parts)
+    for name, dx in (('stand-left', -STANDOFF), ('stand-right', STANDOFF)):
+        parts[name] = common.moved(print_parts[name], dx=dx)
 
     asm = single_assembly(d, layout, source, parts)
     d_asm = double_assembly(d, j, layout, source, middle_frame, parts)
@@ -1069,18 +1114,19 @@ def main():
             'gap_y_mm': GAP_Y,
             'gap_z_mm': GAP_Z,
             'cleat_size_xyz_mm': [H_CLEAT, round(CLEAT_Y1 - CLEAT_Y0, 3), round(2 * CLEAT_OUTER_HALF_Z, 3)],
+            'cleat_extra_standoff_mm': STANDOFF,
             'plate_thickness_mm': PLATE_T,
             'frame_thickness_mm': FRAME_T,
             'dovetail_normal_clearance_mm': DOVETAIL_CLR,
             'thumbscrew_od_height_mm': [round(2 * KNOB_R, 2), round(KNOB_H + SHAFT_L, 2)],
-            'double_case_outer_width_mm': round(j.offset + d.L + 2 * (d.T + PLATE_T), 3),
+            'double_case_outer_width_mm': round(j.offset + d.L + 2 * (d.T + STANDOFF + PLATE_T), 3),
         },
         'checks': checks,
         'print': {},
         'prototype': 'not printed, load-tested or rated; do not carry by plates',
     }
 
-    for name, shape in {**parts, **coupons}.items():
+    for name, shape in {**print_parts, **coupons}.items():
         folder = PART_FOLDERS[name]
         info = export_part(shape, out / folder / name, name)
         report['print'][name] = {'folder': folder, **info}
