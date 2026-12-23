@@ -60,7 +60,7 @@ carrier 88 parts bottom side + panel, MCU board 25 parts top side, Economic PCBA
 | `docs/geometry.json` | 6HP panel, placement and stack contract |
 | `docs/32bit-schematic.pdf`, `docs/32bit-mcu-schematic.pdf`, `docs/fit/` | Schematic PDFs; native ERC / DRC JSON; assembly renders |
 | `jlcpcb/s4/`, `jlcpcb/s3/`, `jlcpcb/es1/` | JLCPCB Gerbers, BOM, CPL, upload map and sourcing notes per version ([`jlcpcb/README.md`](jlcpcb/README.md)) |
-| `firmware/` | `master`, `noop` (S4), `fxrack`, `polysynth` (ESP-IDF); see `firmware/README.md` |
+| `firmware/` | `master`, `noop` (S4), `fxrack`, `tessera`, `polysynth` (ESP-IDF), plus `mcc/` (ATtiny1616 MCC sketch for tessera); see `firmware/README.md` |
 | `tools/` | S4 generators (`circuit_carrier.py`, `circuit_mcu.py` hold the circuit tables), checks and the shared-tool profiles; `tools/s3/`, `tools/es1/` for the other two |
 
 Checks (from `modules/32bit`):

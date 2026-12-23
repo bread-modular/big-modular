@@ -1,0 +1,6 @@
+build/
+sdkconfig
+sdkconfig.old
+tests/test_tessera
+tests/render
+tests/*.wav

@@ -1,12 +1,16 @@
 # 32bit firmware (ESP32-S3)
 
-Three firmwares, one ESP-IDF project each: `polysynth`, `fxrack`
-(the Bread Modular 32bit fxrack, see [fxrack](#fxrack)) and `master` (end-of-chain
-processor for a live set, set up from a web page over USB, see [master](#master)),
-plus `noop`, a bench firmware that mixes the two inputs to both outputs with no other processing (see [noop](#noop)).
-Pick the board (audio codec) first, then the firmware: `flash.sh` asks for both
-(section Board). The S4 board (CS4272) runs master and noop; polysynth and fxrack need MIDI (and fxrack
-the CV jacks), which only the ES8388 boards have, so they run on S3 / ES1.
+Four ESP-IDF firmwares: `polysynth`, `fxrack`
+(the Bread Modular 32bit fxrack, see [fxrack](#fxrack)), `tessera` (stereo
+granular in the manner of the Torso S-4, see [tessera](#tessera), with a matching
+MCC firmware in [`mcc/`](mcc/README.md)) and `master`
+(end-of-chain processor for a live set, set up from a web page over USB, see
+[master](#master)), plus `noop`, a bench firmware that mixes the two inputs to
+both outputs with no other processing (see [noop](#noop)). Pick the board
+(audio codec) first, then the firmware: `flash.sh` asks for both (section
+Board). The S4 board (CS4272) runs master and noop; polysynth, fxrack
+and tessera need MIDI (and the CV jacks), which only the ES8388 boards have, so
+they run on S3 / ES1.
 
 master is one source for every board: its changes since 0.5.0 (the `test` / `noise` bench commands, both
 idle cores running, the parallel bus expander, the page) are in the S3 / ES1 (ES8388) builds too; only the
@@ -134,14 +138,14 @@ JP1 if the firmware uses MIDI.
 | Board | Codec, clocks | Defines | Firmwares |
 |---|---|---|---|
 | `s4` (default) | S4 carrier (`hardware/s4/`, the latest): **CS4272**, I2S clock master on its 24.576 MHz oscillator (MCLK / 512 = **48 kHz**, SCLK 64 fs, I2S 24-bit); ESP32-S3 = slave. S4 pins (`../docs/firmware-pins.md`): I2C SDA 9 / SCL 8, RST 12, SCLK 18, LRCK 17, ADC 16, DAC 13, POT1 / POT2 GPIO7 / 6, MODE 38, LED 39 | `CODEC_CS4272=1 CODEC_CLOCK_MASTER=1` | master, noop (no MIDI, no CV jacks) |
-| `s3` | S3 carrier (`hardware/s3/`, the original; built and in use): ES8388; ESP32-S3 = I2S master, MCLK 256 fs on GPIO21 from its PLL, 44.1 kHz | `CODEC_CLOCK_MASTER=0` | polysynth, fxrack, master |
-| `es1` | ES1 carrier (`hardware/es1/`, docs/research.md section 10): ES8388 on Y2 11.2896 MHz, ES8388 = I2S master (register 8 = 0x84: BCLK = MCLK / 4 = 64 fs), ESP32-S3 = slave, GPIO21 unused, 44.1 kHz | `CODEC_CLOCK_MASTER=1` | polysynth, fxrack, master |
+| `s3` | S3 carrier (`hardware/s3/`, the original; built and in use): ES8388; ESP32-S3 = I2S master, MCLK 256 fs on GPIO21 from its PLL, 44.1 kHz | `CODEC_CLOCK_MASTER=0` | polysynth, fxrack, tessera, master |
+| `es1` | ES1 carrier (`hardware/es1/`, docs/research.md section 10): ES8388 on Y2 11.2896 MHz, ES8388 = I2S master (register 8 = 0x84: BCLK = MCLK / 4 = 64 fs), ESP32-S3 = slave, GPIO21 unused, 44.1 kHz | `CODEC_CLOCK_MASTER=1` | polysynth, fxrack, tessera, master |
 
 `CODEC_CS4272` is a master / noop define only (noop builds for S4 only). Use the matching build: the pins differ between S4 and the
 ES8388 boards (an S3 build on S4 drives the codec's I2C pins as the MODE button), an ES1 build on an S3
 board gets no MCLK (silence), an S3 build on an ES1 board runs the codec on Y2 against the ESP32-S3's
-own BCLK / LRCK (two unrelated clocks: clicks and drift). The ES1 builds compile; no ES1 board exists
-yet, so they are not bench-tested. The S4 build is bench-tested (section master, Bench test). master's S3 /
+own BCLK / LRCK (two unrelated clocks: clicks and drift). Of the ES1 builds only
+tessera is bench-tested; the others still need its codec start sequence (`../AGENTS.md`). The S4 build is bench-tested (section master, Bench test). master's S3 /
 ES1 builds have every master change (one source, section master State); the user flashed master 0.6.0 on
 their S3 board on 2026-12-07 and hears it "way way better" than 0.4.2 (not measured).
 
@@ -160,6 +164,7 @@ audio (no clocks).
 ./flash.sh s4 master /dev/ttyACM0   # no menus (macOS: /dev/cu.usbmodemXXXX)
 ./flash.sh s4 noop            # S4: the noop bench firmware (noise check)
 ./flash.sh s3 p fxrack        # ES8388 S3 board, fxrack, JP1 = p
+./flash.sh es1 p tessera      # ES8388 ES1 board, tessera, JP1 = p
 ./flash.sh s3                 # S3: pick the firmware (Enter = polysynth), then JP1
 ./flash.sh s3 master          # master on the ES8388 S3 board (no MIDI: no JP1)
 ./compile.sh s4               # build only (s4: master)
@@ -189,6 +194,7 @@ worst audio block time against the 1451 us budget, and the CV1 / CV2 voltages.
 ```sh
 cd polysynth/tests && make
 cd fxrack/tests && make
+cd tessera/tests && make
 cd master/tests && make
 ```
 
@@ -359,6 +365,49 @@ CPU: ~1530 instructions per sample (ESP-IDF QEMU esp32s3, `-icount`; BM classic
 reverb not measured), so roughly 0.55 of the 1451 us block budget at 160 MHz if
 the LX7 needs ~1.3 cycles per instruction. Check the `worst block` log line on
 the module; 240 MHz is the margin if it is short (more U8 current).
+
+## tessera
+
+Clocked **stereo** granular processor with the signal path of the Torso S-4 (granular -> filter -> colour ->
+delay + reverb), for S3 / ES1 and one MCC with its own sketch (`mcc/tessera_mcc/`). Ideas only from the S-4 documentation (MOSAIC, DEFORM, VAST), no code; not compared
+with a real S-4.
+
+| Control | Function |
+|---|---|
+| 32bit CV1 | **PITCH** -24..+24 st in octaves and fifths (0 in the middle); MIDI notes transpose (C4 = 0) |
+| 32bit CV2 | **SPACE** dotted-1/8 ping-pong delay, then reverb (1.2..12 s), then mostly wash |
+| 32bit MODE + LED | 4-bar motion recorder (CV1, CV2, MCC knobs), as fxrack |
+| MCC knob 1, CC 20 | **RATE** one grain (pair) every 1/2, 1/4, 1/4T, 1/8, 1/8T, 1/16, 1/16T, 1/32, 1/32T, 1/64 |
+| MCC knob 2, CC 21 | **SIZE** 0.5..10 grain periods: separate plucks .. dense cloud (from ~CC 60 there are no gaps) |
+| MCC knob 3, CC 22 | **TEXTURE** 0 = in time and clean; up: stereo twins, stretched playhead (rejoins every bar), scatter, detune, octave / fifth grains, reversed grains |
+| MCC knob 4, CC 23 | **CUTOFF** the CPX4 ladder: 0 = open, 127 = 55 Hz |
+| MCC button tap, CC 24 | **RESONANCE** Off / Peak / Sing, as CPX4 (0 / 64 / 127) |
+| MCC button hold, CC 25 | **LOCK** the grains loop the last 4 bars, recording stops (32bit LED dim). 2 bars under 81 BPM (the buffer is 11.9 s), less right after power-up |
+
+- Input: IN L / IN R stereo; with nothing on IN R, IN L feeds both sides. Without a MIDI clock it runs at the last
+  tempo (120 BPM after power-up).
+- LOCK needs the tessera MCC sketch (or CC 25 from elsewhere). Until a CC 25 arrives, a change of CC 24 counts as
+  one press and steps RESONANCE (a controller with a plain toggle button).
+- 11.9 s 16-bit stereo ring plus 1/2- and 1/4-rate copies in PSRAM (grains pitched up read those, so no
+  aliasing), 24 stereo grains, 4-point interpolation. If a block takes more than 1250 of its 1451 us, fewer new
+  grains are allowed (`grains=n/limit` in the status line) instead of the audio breaking up.
+- Build / flash: `./flash.sh es1 p tessera`, MCC: `mcc/flash.sh p tessera` (UPDI programmer).
+- Host tests: `make -C tessera/tests` (whole app, ASan + UBSan). Offline listening: `make -C tessera/tests render`,
+  then `render in.raw out.raw <bpm> 0:cc22=80 ...` (see `render.c`).
+- USB console: `status`, `cc`, `cv`, `note`, `hold`, `bypass` (`main/main.c`).
+
+State (0.2.0, 2026-12-23): LOCK is 4 bars instead of 2, and its short loops at slow tempos keep the original
+speed (0.1.0 played them at half speed). Host tests 1318 pass, S3 and ES1 build with no warnings. Flashed on
+the ES1 bench board (`es1 p`): codec starts on attempt 1, locks to the MIDI clock (122 BPM), 694..783 us average and
+933 us worst of 1451 us at a light setting (1..3 grains), 0 I2S overflows. Dense settings were not measured again.
+**Open: the 4-bar LOCK by ear.**
+
+0.1.0 (2026-12-23): flashed on the ES1
+bench board (`es1 p`): the codec starts on attempt 1, PSRAM ring in use. Block time of 1451 us, over the USB console, no
+MIDI clock and no input signal: 760 us average at a light setting (2 grains), 1.03..1.16 ms average and 1.33 ms worst
+at the densest settings, 0 I2S overflows. The four knobs of the MCC arrive over MIDI. At the densest settings the load limit holds the cloud at about 15..20 grains instead of 24
+(new grains are dropped). The user flashed the MCC sketch
+and likes the sound.
 
 ## master
 

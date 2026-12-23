@@ -5,6 +5,21 @@ Module paths are module-relative.
 
 ## Current state
 
+- **tessera 0.2.0 (2026-12-23, uncommitted, flashed on the ES1 bench board; MCC sketch flashed by the user)**: `firmware/tessera/`, `firmware/mcc/tessera_mcc/`;
+  `firmware/README.md` section tessera. User wants something like the Torso S-4 with one MCC and the 32bit, MODE kept as the
+  motion recorder, and a filter as on CPX4. It replaces an earlier granular firmware whose sound the user disliked
+  (removed 2026-12-23 at the user's request). User: 0.1.0 "works really well"; 0.2.0 makes LOCK 4 bars (was 2;
+  2 under 81 BPM), user: "keep this for now".
+  Host tests 1318 pass, S3 / ES1 build with 0 warnings. Block time on ES1 (0.1.0):
+  max 1.33 of 1.45 ms at the densest settings, 0 overflows, load limit holds ~15..20 grains there. 0.2.0 boots cleanly
+  and follows the MIDI clock (0 overflows at a light setting; dense settings not re-measured). Open: 4-bar LOCK by ear.
+- **The bench board is ES1, and its codec needs a start sequence (measured 2026-12-22)**: Y2 11.2896 MHz drives the
+  ES8388 MCLK, GPIO21 is open; an `s3` build on it gives 0.3 Hz clock-slip glitches. Master mode needs the I2S0
+  slave GPIOs configured first, `MASTERMODE 0x84` before pulsing `CHIPPOWER 0xF3 -> 0x00` (resets STM + DEM + DLL),
+  then waiting for SCLK on GPIO14 (27..125 ms); otherwise SCLK stays stuck high on ~50 % of boots. Done in
+  `firmware/tessera/main/src/bm_audio.c`; the ES1 builds of `master`, `fxrack` and `polysynth` still need the same.
+  Also use 24-bit words in 32-bit I2S slots (64 fs BCLK): 16-bit slots gave DAC glitches. 8 MB octal PSRAM works
+  at 80 MHz. Open: U8 / +3V3 heat check.
 - **The original S3 has the best noise handling, despite being the simplest (user, 2026-12-07)**: the CS4272
   of S4 did not fix the noise, which comes mostly from `master`; the software fixes (master 0.6.0: idle `spin`,
   parallel-bus expander) cure most of it on the original S3. By ear on the user's S3 board, not measured on S3

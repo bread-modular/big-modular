@@ -1,0 +1,10 @@
+# Generated ESP-IDF build output, for every app in this folder (also new ones without their own
+# .gitignore). Settings belong in each app's sdkconfig.defaults, not in the generated sdkconfig.
+build/
+build-*/
+sdkconfig
+sdkconfig.old
+
+# Compiled host tests (the test sources keep their extension)
+**/tests/test_*
+!**/tests/test_*.*

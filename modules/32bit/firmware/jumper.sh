@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # jumper.sh — sourced by compile.sh / flash.sh. Resolves the board (= the audio
-# codec), the firmware (polysynth|fxrack|master|noop) and the JP1 MIDI input setting,
+# codec), the firmware (polysynth|fxrack|tessera|master|noop) and the JP1 MIDI input setting,
 # and exports them for opt/esp32-tools.
 #
 # Board, firmware and JP1 setting may come in any order as the first arguments
@@ -29,7 +29,7 @@ FW_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TOOLS_DIR="$FW_DIR/../../../opt/esp32-tools"
 BOARDS=(s4 s3 es1)
 DEFAULT_BOARD=s4
-FIRMWARES=(polysynth fxrack master noop)
+FIRMWARES=(polysynth fxrack tessera master noop)
 NO_MIDI_FIRMWARES=(master noop)
 SETTINGS=(p d)
 
@@ -43,7 +43,7 @@ board_info() {
 board_firmwares() {
   case "$1" in
     s4) echo "master noop" ;;
-    *) echo "polysynth fxrack master" ;;  # noop: S4 only
+    *) echo "polysynth fxrack tessera master" ;;  # noop: S4 only
   esac
 }
 board_default_firmware() { case "$1" in s4) echo master ;; *) echo polysynth ;; esac; }

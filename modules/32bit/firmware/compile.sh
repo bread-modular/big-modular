@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# compile.sh — build a 32bit firmware (polysynth, fxrack, master or noop) for one board and JP1 setting.
+# compile.sh — build a 32bit firmware (polysynth, fxrack, tessera, master or noop) for one board and JP1 setting.
 #
 # Usage (board, firmware and JP1 in any order; menus ask for the board and JP1 if missing):
 #   ./compile.sh                  # pick the board; master on s4, polysynth on s3 / es1

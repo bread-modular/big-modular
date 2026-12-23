@@ -1,0 +1,17 @@
+# Keep the audio DSP and I2S transfer routines in internal RAM so Core 0
+# logging, USB serial, MIDI and ADC polling never evict the audio path from
+# the shared flash instruction cache.
+[mapping:tessera_audio]
+archive: libmain.a
+entries:
+    bm_mosaic (noflash)
+    bm_ladder (noflash)
+    bm_space (noflash)
+    bm_glue (noflash)
+    bm_app_tessera (noflash)
+
+[mapping:tessera_audio_i2s]
+archive: libesp_driver_i2s.a
+entries:
+    i2s_common:i2s_channel_read (noflash)
+    i2s_common:i2s_channel_write (noflash)
