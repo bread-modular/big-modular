@@ -265,7 +265,7 @@ static void test_lock(void) {
     cc(25, 127);
     src = SILENCE;
     run(6, NULL);
-    CHECK(fabsf(led - 0.35f) < 0.01f, "lock LED %.2f", led);
+    CHECK(led == 0.0f, "lock leaves 32bit LED off: %.2f", led);
     run(SEC, buf);
     CHECK(rms(0) > 0.15, "locked buffer plays %.3f", rms(0));
     cc(25, 0);
@@ -365,23 +365,89 @@ static void test_motion(void) {
     bm_tessera_diag_t d;
     bm_app_tessera_diag(&d);
     CHECK(d.recorder == 1, "recording");
-    run(3.8, NULL);
-    cc(22, 100);                          // texture moves half way through
-    run(5, NULL);
+    // Blinking LED during recording: check both high and low phases.
+    bool saw_hi = false, saw_lo = false;
+    for (int i = 0; i < 6; i++) {
+        run(0.08, NULL);
+        if (led > 0.5f) saw_hi = true;
+        else saw_lo = true;
+    }
+    CHECK(saw_hi && saw_lo, "LED blinks while recording");
+    // Tiny flicker on untouched controls (1 CC step on SIZE, <0.012 on CV2) must not record them.
+    cc(21, 91);
+    app.on_cv_change(1, 0.008f);
+    run(3.32, NULL);
+    cc(21, 90);
+    app.on_cv_change(1, 0.0f);
+    cc(22, 100);                          // texture moves half way through (0 -> 100)
+    run(4.5, NULL);                       // finishes at 8 s, now 0.3 s into playback (inside 1-beat guard)
     bm_app_tessera_diag(&d);
     CHECK(d.recorder == 2, "playing");
     CHECK(d.texture < 0.01f, "first half replays 0: %.2f", d.texture);
-    run(4, NULL);
+    CHECK(led == 1.0f, "LED solid while playing");
+
+    // Untouched controls (CUTOFF, SIZE, SPACE CV2) stay live IMMEDIATELY with actual values.
+    cc(23, 64);
+    app.on_cv_change(1, 0.5f);
+    run(0.05, NULL);                      // still inside the 1-beat guard; lets ladder smoother settle
     bm_app_tessera_diag(&d);
-    CHECK(fabsf(d.texture - 100 / 127.0f) < 0.01f, "second half replays the move: %.2f", d.texture);
-    CHECK(led == 1.0f, "LED on while playing");
+    CHECK(d.cutoff_hz < 2000.0f && d.cutoff_hz > 500.0f, "unrecorded CC stays live immediately: %.0f", d.cutoff_hz);
+    CHECK(fabsf(d.space - 0.5f) < 0.05f, "unrecorded CV stays live immediately: %.2f", d.space);
+
+    // Wait past the 1-beat settle guard (0.5 s at 120 BPM): recorded TEXTURE replays 0, then 100/127.
+    run(0.55, NULL);
+    cc(22, 101);                          // 1-step MCC flicker ignored by deadband
+    run(0.1, NULL);
+    bm_app_tessera_diag(&d);
+    CHECK(d.texture < 0.01f, "1-step flicker does not shift recorded curve: %.2f", d.texture);
+    cc(22, 100);
+
+    // Shifting a recorded knob moves the whole curve by (live - ref): ref=100, move to 120 (+20).
+    cc(22, 120);
+    run(0.1, NULL);
+    bm_app_tessera_diag(&d);
+    CHECK(fabsf(d.texture - 20 / 127.0f) < 0.02f, "first half shifted +20: %.2f", d.texture);
+    run(4.0, NULL);                       // now in second half (stored 100 -> shifted to 120)
+    bm_app_tessera_diag(&d);
+    CHECK(fabsf(d.texture - 120 / 127.0f) < 0.02f, "second half shifted +20: %.2f", d.texture);
+
+    // Overdub: hold MODE and move CV2 (previously unrecorded) -> blinks, joins loop, stays in playback on release.
+    press(true);
+    app.on_cv_change(1, 0.8f);            // moved from 0.5 -> 0.8 (> 0.012)
+    saw_hi = saw_lo = false;
+    for (int i = 0; i < 6; i++) {
+        run(0.08, NULL);
+        if (led > 0.5f) saw_hi = true;
+        else saw_lo = true;
+    }
+    CHECK(saw_hi && saw_lo, "LED blinks while overdubbing");
+    press(false);
+    bm_app_tessera_diag(&d);
+    CHECK(d.recorder == 2, "release after overdub stays in playback");
+    CHECK(led == 1.0f, "LED solid again after overdub");
+    // Outside the overdubbed span CV2 replays its pre-hold value (0.5) with 0 offset at release pos (0.8).
+    run(0.5, NULL);
+    bm_app_tessera_diag(&d);
+    CHECK(fabsf(d.space - 0.5f) < 0.05f, "overdubbed CV replays pre-hold value outside span: %.2f", d.space);
+    // Moving CV2 from release pos (0.8) down to 0.6 (-0.2) shifts that curve down to 0.3.
+    app.on_cv_change(1, 0.6f);
+    run(0.1, NULL);
+    bm_app_tessera_diag(&d);
+    CHECK(fabsf(d.space - 0.3f) < 0.05f, "overdubbed CV shifts relative to release position: %.2f", d.space);
+
+    // LOCK stays live during playback, and LED stays off once playback stops.
     cc(25, 127);
     run(0.1, NULL);
     bm_app_tessera_diag(&d);
     CHECK(d.locked, "LOCK stays live during playback");
-    press(true); press(false);
+
+    // Clicking MODE even with a 1-step MCC flicker still exits playback cleanly.
+    press(true);
+    cc(22, 121);
+    press(false);
     bm_app_tessera_diag(&d);
-    CHECK(d.recorder == 0, "click leaves playback");
+    CHECK(d.recorder == 0, "click with 1-step CC flicker leaves playback");
+    CHECK(led == 0.0f, "LED off in live even when LOCK is on: %.2f", led);
 }
 
 // Random controls, tempo changes, clock loss: nothing breaks, nothing clips.

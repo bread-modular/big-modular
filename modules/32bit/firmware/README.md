@@ -376,13 +376,13 @@ with a real S-4.
 |---|---|
 | 32bit CV1 | **PITCH** -24..+24 st in octaves and fifths (0 in the middle); MIDI notes transpose (C4 = 0) |
 | 32bit CV2 | **SPACE** dotted-1/8 ping-pong delay, then reverb (1.2..12 s), then mostly wash |
-| 32bit MODE + LED | 4-bar motion recorder (CV1, CV2, MCC knobs), as fxrack |
+| 32bit MODE + LED | 4-bar motion recorder (CV1, CV2, MCC knobs CC 20..23): blink = rec/overdub, solid = play, off = live; untouched controls stay live, recorded controls shift around current position after a 1-beat settle; hold MODE + move to overdub |
 | MCC knob 1, CC 20 | **RATE** one grain (pair) every 1/2, 1/4, 1/4T, 1/8, 1/8T, 1/16, 1/16T, 1/32, 1/32T, 1/64 |
 | MCC knob 2, CC 21 | **SIZE** 0.5..10 grain periods: separate plucks .. dense cloud (from ~CC 60 there are no gaps) |
 | MCC knob 3, CC 22 | **TEXTURE** 0 = in time and clean; up: stereo twins, stretched playhead (rejoins every bar), scatter, detune, octave / fifth grains, reversed grains |
 | MCC knob 4, CC 23 | **CUTOFF** the CPX4 ladder: 0 = open, 127 = 55 Hz |
 | MCC button tap, CC 24 | **RESONANCE** Off / Peak / Sing, as CPX4 (0 / 64 / 127) |
-| MCC button hold, CC 25 | **LOCK** the grains loop the last 4 bars, recording stops (32bit LED dim). 2 bars under 81 BPM (the buffer is 11.9 s), less right after power-up |
+| MCC button hold, CC 25 | **LOCK** the grains loop the last 4 bars, recording stops (shown on MCC LEDs). 2 bars under 81 BPM (the buffer is 11.9 s), less right after power-up |
 
 - Input: IN L / IN R stereo; with nothing on IN R, IN L feeds both sides. Without a MIDI clock it runs at the last
   tempo (120 BPM after power-up).
@@ -395,6 +395,13 @@ with a real S-4.
 - Host tests: `make -C tessera/tests` (whole app, ASan + UBSan). Offline listening: `make -C tessera/tests render`,
   then `render in.raw out.raw <bpm> 0:cc22=80 ...` (see `render.c`).
 - USB console: `status`, `cc`, `cv`, `note`, `hold`, `bypass` (`main/main.c`).
+
+State (0.3.0, 2026-12-24): motion recorder keeps controls that didn't move for real during the take live
+(actual values, ignoring 1-step MCC flicker and CV noise), shortens the post-take settle guard to 1 beat
+(0.5 s at 120 BPM) before recorded controls shift their curve relative to the current knob position (with
+a 1-step CC / 1.2 % CV deadband), adds a 1-step CC deadband to overdub detection, and removes the dim 32bit
+LED state for LOCK (MCC LEDs show LOCK). Host tests 1329 pass, S3 and ES1 build with no warnings. Not
+bench-tested yet.
 
 State (0.2.0, 2026-12-23): LOCK is 4 bars instead of 2, and its short loops at slow tempos keep the original
 speed (0.1.0 played them at half speed). Host tests 1318 pass, S3 and ES1 build with no warnings. Flashed on

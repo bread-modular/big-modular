@@ -42,7 +42,6 @@ static portMUX_TYPE ctrl_mux = portMUX_INITIALIZER_UNLOCKED;
 
 #define DEBOUNCE_US 30000
 #define REC_BLINK_MS 150
-#define LOCK_LED 0.35f
 #define MAX_NOTES 8
 #define DEFAULT_BPM 120.0f
 #define CLOCK_TIMEOUT_US 1000000
@@ -189,7 +188,7 @@ static void on_midi_cc(uint8_t channel, uint8_t cc, uint8_t value) {
 static void on_cv_change(uint8_t index, float value) {
     CTRL_LOCK();
     bm_rec_set_live_cv(&recorder, index, value);
-    const bool owned = bm_rec_owns_cv(&recorder);
+    const bool owned = bm_rec_owns_cv(&recorder, index);
     CTRL_UNLOCK();
     if (!owned) apply_cv(index, value);
 }
@@ -220,7 +219,9 @@ static void settle_button(int64_t now) {
 }
 
 static void on_button_event(bool pressed) {
+    CTRL_LOCK();
     button_raw = pressed;
+    CTRL_UNLOCK();
     settle_button(esp_timer_get_time());
 }
 
@@ -272,7 +273,9 @@ void bm_app_tessera_on_midi_realtime(uint8_t message) {
     CTRL_UNLOCK();
 
     if (!play) return;
-    for (int i = 0; i < BM_REC_CV_COUNT; i++) apply_cv(i, frame.cv[i]);
+    for (int i = 0; i < BM_REC_CV_COUNT; i++) {
+        if (frame.cv[i] >= 0.0f) apply_cv(i, frame.cv[i]);
+    }
     for (int i = 0; i < BM_REC_CC_COUNT; i++) {
         if (frame.cc[i] != BM_REC_CC_UNSET) apply_cc((uint8_t)(BM_REC_FIRST_CC + i), frame.cc[i]);
     }
@@ -280,17 +283,22 @@ void bm_app_tessera_on_midi_realtime(uint8_t message) {
 
 void bm_app_tessera_update(uint32_t now_ms) {
     settle_button(esp_timer_get_time());
-    if (blink_restart) {
-        blink_restart = false;
+    CTRL_LOCK();
+    const bool restart = blink_restart;
+    blink_restart = false;
+    const bm_rec_state_t state = recorder.state;
+    const bool overdubbing = bm_rec_overdubbing(&recorder);
+    CTRL_UNLOCK();
+    if (restart) {
         blink_start_ms = now_ms;
     }
     float level;
-    if (recorder.state == BM_REC_RECORDING || bm_rec_overdubbing(&recorder)) {
+    if (state == BM_REC_RECORDING || overdubbing) {
         level = ((now_ms - blink_start_ms) / REC_BLINK_MS) % 2 == 0 ? 1.0f : 0.0f;
-    } else if (recorder.state == BM_REC_PLAYBACK) {
+    } else if (state == BM_REC_PLAYBACK) {
         level = 1.0f;
     } else {
-        level = mosaic.lock ? LOCK_LED : 0.0f;
+        level = 0.0f;
     }
     if (level != led_level) {
         led_level = level;
