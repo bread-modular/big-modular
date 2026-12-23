@@ -5,14 +5,17 @@ Module paths are module-relative.
 
 ## Current state
 
-- **tessera 0.2.0 (2026-12-23, uncommitted, flashed on the ES1 bench board; MCC sketch flashed by the user)**: `firmware/tessera/`, `firmware/mcc/tessera_mcc/`;
+- **tessera 0.3.0 (2026-12-24, uncommitted, built for S3 and ES1; not bench-tested yet)**: `firmware/tessera/`, `firmware/mcc/tessera_mcc/`;
   `firmware/README.md` section tessera. User wants something like the Torso S-4 with one MCC and the 32bit, MODE kept as the
   motion recorder, and a filter as on CPX4. It replaces an earlier granular firmware whose sound the user disliked
   (removed 2026-12-23 at the user's request). User: 0.1.0 "works really well"; 0.2.0 makes LOCK 4 bars (was 2;
-  2 under 81 BPM), user: "keep this for now".
-  Host tests 1318 pass, S3 / ES1 build with 0 warnings. Block time on ES1 (0.1.0):
+  2 under 81 BPM), user: "keep this for now"; 0.3.0 removes the dim 32bit LED for LOCK (MCC LEDs handle it),
+  keeps unmoved controls live during playback (actual values, ignoring 1-step MCC flicker and CV noise),
+  shortens the post-take settle guard to 1 beat before recorded curves shift with the current knob position,
+  and adds a 1-step CC deadband on overdub/offset.
+  Host tests 1329 pass, S3 / ES1 build with 0 warnings. Block time on ES1 (0.1.0):
   max 1.33 of 1.45 ms at the densest settings, 0 overflows, load limit holds ~15..20 grains there. 0.2.0 boots cleanly
-  and follows the MIDI clock (0 overflows at a light setting; dense settings not re-measured). Open: 4-bar LOCK by ear.
+  and follows the MIDI clock (0 overflows at a light setting; dense settings not re-measured). Open: 4-bar LOCK and 0.3.0 motion recorder by ear.
 - **The bench board is ES1, and its codec needs a start sequence (measured 2026-12-22)**: Y2 11.2896 MHz drives the
   ES8388 MCLK, GPIO21 is open; an `s3` build on it gives 0.3 Hz clock-slip glitches. Master mode needs the I2S0
   slave GPIOs configured first, `MASTERMODE 0x84` before pulsing `CHIPPOWER 0xF3 -> 0x00` (resets STM + DEM + DLL),
