@@ -8,9 +8,10 @@ case "$fc" in *.AppImage) set -- "$fc" freecadcmd ;; *) set -- "$fc" ;; esac
 log=$(dirname "$here")/research/build.log
 mkdir -p "$(dirname "$log")"
 KNOB_DIR=$(dirname "$here") "$@" "$here/build_knobs.py" >"$log" 2>&1 || true
-# freecadcmd exits 0 even when the script raises, so check for its exception banner
-if grep -q "^Exception while processing" "$log"; then
-  grep -A3 "^Exception while processing" "$log" >&2
+# freecadcmd may exit 0 on exceptions, and mesh progress can prefix either message
+# with tabs and carriage returns instead of a newline.
+if grep -q 'Exception while processing' "$log"; then
+  grep -A3 'Exception while processing' "$log" >&2
   exit 1
 fi
-grep "^knob report" "$log"
+grep -o 'knob report {.*}' "$log"
