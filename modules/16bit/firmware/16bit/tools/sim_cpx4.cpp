@@ -797,7 +797,8 @@ static void testDrive() {
     for (int i = 1; i <= 4; i++) CHECK(thd[i] > thd[i - 1], "DRIVE step %d THD not rising", i);
     CHECK(thd[4] > 30.0, "DRIVE full THD %.1f %%", thd[4]);
     CHECK(h2[2] > -40.0, "DRIVE adds even harmonics (H2 %.1f dB)", h2[2]);
-    for (int i = 0; i <= 4; i++) CHECK(lvl[i] > -3.0 && lvl[i] < 9.0, "DRIVE %d level %.1f dB", i, lvl[i]);
+    const double trimDb = 20.0 * log10(Cpx4Dsp::OUTPUT_LEVEL);
+    for (int i = 0; i <= 4; i++) CHECK(lvl[i] > -3.0 + trimDb && lvl[i] < 9.0 + trimDb, "DRIVE %d level %.1f dB", i, lvl[i]);
     printf("  DRIVE: THD %.1f / %.1f / %.1f / %.1f / %.1f %%, level %+.1f / %+.1f / %+.1f / %+.1f / %+.1f dB\n",
            thd[0], thd[1], thd[2], thd[3], thd[4], lvl[0], lvl[1], lvl[2], lvl[3], lvl[4]);
 }
@@ -861,7 +862,7 @@ static void testFeedback() {
     float peak;
     tailDb(127, &last, &peak);
     CHECK(last > -20.0, "FEEDBACK full sustains (last second %.1f dB)", last);
-    CHECK(peak < 0.96f, "FEEDBACK full bounded (peak %.3f)", peak);
+    CHECK(peak < 0.96f * Cpx4Dsp::OUTPUT_LEVEL, "FEEDBACK full bounded (peak %.3f)", peak);
     double lastHalf;
     tailDb(64, &lastHalf);
     CHECK(lastHalf < -30.0, "FEEDBACK half dies away (last second %.1f dB)", lastHalf);
@@ -969,7 +970,7 @@ static void testResonance() {
         auto p = spectrum(o);
         double f = peakHz(p, 20.0, 20000.0);
         double level = rms(o, n - NFFT);
-        CHECK(fabs(1200.0 * log2(f / fc)) < 100.0 && level > 0.05 && peakAbs(o) < 0.96f,
+        CHECK(fabs(1200.0 * log2(f / fc)) < 100.0 && level > 0.05 * Cpx4Dsp::OUTPUT_LEVEL && peakAbs(o) < 0.96f * Cpx4Dsp::OUTPUT_LEVEL,
               "Sing at CUTOFF CC %d: %.1f Hz (fc %.1f), rms %.3f", c, f, fc, level);
         printf("  RESONANCE Sing, CUTOFF CC %3d: sings %.1f Hz (cutoff %.1f, %+.0f cents), %.1f dBFS rms\n",
                c, f, fc, 1200.0 * log2(f / fc), 20.0 * log10(level));
@@ -1034,7 +1035,7 @@ static void testStability() {
         peak = std::max(peak, std::max(fabsf(a), fabsf(b)));
         sum += (double)a * a;
     }
-    CHECK(finite && peak <= 1.0f, "all-max stability: finite %d, peak %.3f", finite, peak);
+    CHECK(finite && peak <= Cpx4Dsp::OUTPUT_LEVEL, "all-max stability: finite %d, peak %.3f", finite, peak);
     CHECK(sum > 0.0, "all-max makes sound");
     printf("  all controls up, TOTAL FB, Sing, 60 s: finite, peak %.3f, rms %.1f dBFS\n", peak,
            10.0 * log10(sum / (60 * SR)));
