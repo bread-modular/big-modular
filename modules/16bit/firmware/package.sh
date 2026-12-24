@@ -26,6 +26,7 @@ fi
 for app in "$@"; do
   "$FW_DIR/compile.sh" "$SETTING" "$app"
   "$FW_DIR/webapi-check.sh" "$app"
+  "$FW_DIR/audio-ram-check.sh" "$app"
   out="$FW_DIR/16bit/dist/${app}_${VERSION}_${SETTING}"
   mkdir -p "$out"
   cp "$FW_DIR/16bit/.build/16bit.uf2" "$out/16bit.uf2"

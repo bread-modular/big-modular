@@ -48,7 +48,7 @@ Module paths are module-relative.
   regulator at bring-up), U3 = Adafruit 4677 C17430771 (user-stocked ESP-PSRAM64H, same
   APS6404L pinout). Not supplier-accepted.
 - **Firmware (2026-11-02)** in `firmware/` (`firmware/README.md`): BM 16bit 1.6.0 base (now
-  `VERSION` 1.7.0), six apps + `cpx4`, JP1 `p`/`d` builds over the shared `opt/rp2350-tools`;
+  `VERSION` 1.7.1), six apps + `cpx4`, JP1 `p`/`d` builds over the shared `opt/rp2350-tools`;
   compiled, not bench-tested.
   Polysynth (2026-11-06): P1 selects one of 16 wavetables or Noise (Kimura Taro CC0 tables
   via the open-vital-resources Vital conversion + generated Classic / PWM; classic synths, FM,
@@ -61,7 +61,7 @@ Module paths are module-relative.
   FilterFX: exact cutoff, passband held at 0 dB at every resonance (BM lost 3-7 dB at the
   power-on resonance from open down to ~430 Hz), exponential cutoff / env depth, full
   resonance range; MCC Banks B / C fold onto Bank A.
-  Sampler (2026-11-08, updated 2026-12-24, `VERSION` 1.7.0): **split outputs** (`sampler/sampler_routing.h`):
+  Sampler (2026-11-08, updated 2026-12-24, `VERSION` 1.7.1): **split outputs** (`sampler/sampler_routing.h`):
   first six keys (group A, notes 0-5 = C..F) route ONLY to OUT 1 (`OUT L` / `output->left`) with
   P1 kick drive (techno soft clip + low FDN rumble tail), P3 lowpass, FX1 (MCC Bank A CC20..23),
   FX2 (MCC Bank B CC27..30), P4/P2 DJ highpass (Pioneer DJM style: 24 dB/oct, +11.5 / +17.5 /
@@ -87,8 +87,12 @@ Module paths are module-relative.
   structured `OK upload` / `ERR upload` reporting, plus additive `get-sampler-info`, `get-samples`,
   `delete-sample`, `set-fx-param`, `reset-fx` (backward-compatible with `/ui/16bit`, `webapi-check.sh`
   pass). Host tests: 11/11 drivers pass (`sim_freqshift` 467, `sim_sampler` 938, `sim_sampler_routing`
-  454 incl. ASan/UBSan). Built 2026-12-24 (`p` 374784 B / `d` 374272 B sampler v1.7.0 UF2,
-  `webapi-check.sh sampler` OK); not flashed / not bench-tested.
+  502 incl. ASan/UBSan).
+  **1.7.1 (2026-12-24)** targets the pops heard while turning P4 with the shifter on: the sampler now
+  runs from RAM (`copy_to_ram`, as polysynth / cpx4), since the knob maths on core 0 stalled the
+  audio core on the shared XIP cache / QSPI bus. Found and checked in a simulation of the built
+  binaries, not on a board (`firmware/README.md`); `firmware/audio-ram-check.sh` guards it. Built
+  `p` / `d` (374272 B sampler UF2 each, `webapi-check.sh sampler` OK); not flashed / not bench-tested.
 - Open: firmware app mapping of P1/P2, 3D fit, bench (`docs/research.md` §5, §7.6).
 
 ## Boundaries

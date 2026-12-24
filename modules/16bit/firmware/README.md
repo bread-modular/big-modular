@@ -2,7 +2,7 @@
 
 Port of the Bread Modular 16bit firmware
 (`bread-modular/modules/16bit/code/16bit`, based on VERSION 1.6.0,
-commit `5ba0067`; now `16bit/VERSION` `1.7.0`) in `16bit/`. The carrier keeps the BM GPIO map
+commit `5ba0067`; now `16bit/VERSION` `1.7.1`) in `16bit/`. The carrier keeps the BM GPIO map
 (`../docs/research.md` §1, `../Code.md`), so the sources are BM's apart from
 the JP1 change below. `16bit/README.md` is the BM README (apps, motion
 recorder, serial API, ELab scope protocol).
@@ -99,6 +99,36 @@ zero libm trig calls in `process()`, `< 512 B` state). MCC parameters (`0..127` 
 Tested on host in `16bit/tools/sim_freqshift.cpp` (467 checks) and
 `16bit/tools/sim_sampler_routing.cpp` (454 checks, incl. simultaneous opposite-direction
 shifts on FX1/Out 1 and FX3/Out 2 with zero crossfeed).
+
+**Sampler runs from RAM (v1.7.1, 2026-12-24):** user report on v1.7.0: pops on A# / B with the
+frequency shifter on while turning P4 (group A highpass), not with the shifter off. The shifter
+and the routing are not the cause: on the host, Out 2 through FX3 is bit-identical with P1..P4
+moving or still (`16bit/tools/sim_sampler_routing.cpp`, section 7). The sampler ran from flash, so
+both cores shared the 16 KB XIP cache and the QSPI bus with the samples in PSRAM; each P4 step runs
+`powf` / `tanf` / `logf` / `sinf` on core 0, and those cache misses held the audio core up for longer
+than the 8-word DAC FIFO (~181 us), so the DAC ran dry on both outputs. It now builds as
+`copy_to_ram`, like the polysynth and cpx4 (the kick is in RAM too; only PSRAM uses the bus while
+playing). No DSP, routing, setting or sample-format change.
+**Simulated, not measured on a board** (a co-simulation of the built p / d binaries, both cores with
+the datasheet's XIP cache and QMI timing; it gives cpx4 71.7 % and the polysynth 26.4 % average load
+against ~68 % and 25.6 % on the board, but both run from RAM, so its flash stalls have no board
+check), kick + A# + B, FX2 metalverb, P2 off, 10 s each:
+
+| | v1.7.0 avg / longest callback / underruns | v1.7.1 |
+|---|---|---|
+| shifter on FX3, P4 still | 50 % / 424 % / 0 | 46 % / 90 % / 0 |
+| shifter on FX3, P4 turning | 52 % / 1170 % / 109 | 46 % / 90 % / 0 |
+| FX3 off, P4 turning | 35 % / 916 % / 14 | 30 % / 74 % / 0 |
+
+Heaviest case tried (delay + metalverb + shifter, P1 / P2 on, all 12 keys): 85 % average, no
+underruns. RAM: 333 KB left for the heap, ~34 KB used at the high-water mark with two 1.5 MB
+uploads and every FX type loaded in turn; core 0 stack 1.9 KB of 4 KB (USB interrupt frames not included). A
+filesystem written by v1.7.0 loads unchanged, and v1.7.0 loads one written by v1.7.1 (same
+simulation, LittleFS on an emulated flash). `./audio-ram-check.sh <app>` (run by `package.sh`) fails
+if the code of the sampler, polysynth or cpx4 lands in flash again. On a board, `audio-load` before
+and after turning P4 shows it: the underrun count must not rise.
+Known and unchanged: the shifter's allpass network raises the peaks of near-full-scale, clipped
+samples (1.6..2.1x for a clipped sine / square), which then clip at the DAC on Out 2.
 
 **Sampler WAV upload & storage (2026-12-24):** `16bit/includes/audio/apps/sampler/sampler_wav.h`
 and `16bit/includes/audio/tools/sample_player.h` keep the 2 MB firmware + 14 MB
@@ -397,7 +427,7 @@ against a built board yet.
 ./flash.sh d elab             # no menu
 ./flash.sh 16bit/dist/polysynth_1.6.0_p/16bit.uf2   # load a packaged UF2
 ./flash.sh info               # which firmware is on the board
-./package.sh p                # every app -> 16bit/dist/<app>_1.6.0_p/16bit.uf2 (+ web API check)
+./package.sh p                # every app -> 16bit/dist/<app>_<version>_p/16bit.uf2 (+ web API and RAM checks)
 cd 16bit && ./test.sh         # host tests (g++, no SDK)
 ```
 
@@ -476,9 +506,8 @@ flashed as is (no rebuild needed).
 - Everything else (apps, DSP, drivers, assets, host tools) is the BM file,
   unchanged.
 
-Built 2026-12-24 (Pico SDK 2.1.1, ARM GCC 16.2.0, Linux, `VERSION` 1.7.0): `sampler`
-(`p`: 374784 B UF2, binary end `0x1002db1c`; `d`: 374272 B UF2, binary end `0x1002daf4`,
-well inside the 2 MB firmware region, `webapi-check.sh sampler` OK), no warnings. Host tests:
-11/11 drivers pass (`16bit/test.sh`, incl. `sim_freqshift` 467 checks, `sim_sampler` 938
-checks, and `sim_sampler_routing` 454 checks plain + ASan/UBSan). Not flashed or
-bench-tested on hardware yet.
+Built 2026-12-24 (Pico SDK 2.1.1, ARM GCC 16.2.0, Linux, `VERSION` 1.7.1): `sampler`
+(`p` and `d`: 374272 B UF2, binary end `0x1002da60` / `0x1002da38`, inside the 2 MB firmware
+region; `webapi-check.sh` and `audio-ram-check.sh` OK), no warnings. Host tests: 11/11 drivers
+pass (`16bit/test.sh`; `sim_sampler_routing` 502, `sim_freqshift` 467 and `sim_sampler` 938 checks
+also with ASan/UBSan). Not flashed or bench-tested on hardware yet.

@@ -739,6 +739,58 @@ static void testMotionRecorderIntegration() {
           "recorded Bank B CC29 not applied to FX2 (wet=%.3f)", r.fx2->getParameter(2));
 }
 
+// 7. Turning the kick highpass (P4), its resonance (P2) or P1 / P3 while FX3
+//    shifts group B must leave Out 2 bit-identical to the run with the knobs
+//    still: the pops heard on the board while turning P4 (v1.7.0) were a late
+//    audio core, not DSP (see ../../audio-ram-check.sh for that half).
+static void testKnobSweepLeavesShiftedGroupBUntouched() {
+    printf("  [7] P1..P4 sweeps vs static with FreqShift on FX3: Out 2 bit-identical\n");
+    const int N = (int)SR * 2;
+    AudioManager am(SR);
+    const uint8_t shiftCcs[4] = {20, 60, 68, 110};  // down / slightly down / up / far up
+
+    for (int which = 0; which < 4; ++which) {
+        for (uint8_t shift : shiftCcs) {
+            PSRAM::getInstance()->freeall();
+            SamplerRouting still, swept;
+            for (SamplerRouting* r : {&still, &swept}) {
+                r->init(&am, 120, CONFIG_FX_NOOP, CONFIG_FX_METALVERB, CONFIG_FX_FREQSHIFT);
+                r->applyP1(which == 0 ? KNOB_P12_ADC_FULL : KNOB_P12_ADC_ZERO);
+                r->applyP2(which == 1 ? KNOB_P12_ADC_FULL : KNOB_P12_ADC_ZERO);
+                r->applyP3(0);
+                r->applyP4(600);
+                r->applyFxCc(85, shift);
+                r->applyFxCc(88, which == 3 ? 100 : 0);  // feedback in one pass
+            }
+            bool same = true;
+            float peakB = 0.0f, diffA = 0.0f;
+            for (int i = 0; i < N; ++i) {
+                if (i % 220 == 0) {  // a knob update every 5 ms, 0..4095..0
+                    int k = (i / 220) * 53 % 8190;
+                    uint16_t adc = (uint16_t)(k < 4095 ? k : 8190 - k);
+                    uint16_t p12 = (uint16_t)(KNOB_P12_ADC_ZERO + adc * (KNOB_P12_ADC_FULL - KNOB_P12_ADC_ZERO) / 4095);
+                    swept.applyP4(adc);
+                    if (which == 1) swept.applyP2(p12);
+                    if (which == 2) swept.applyP3((uint16_t)(adc / 2));
+                    if (which == 0) swept.applyP1(p12);
+                }
+                float a = 0.7f * sinf(2.0f * (float)M_PI * 55.0f * i / SR);
+                float b = 0.4f * sinf(2.0f * (float)M_PI * 233.08f * i / SR) +
+                          0.4f * sinf(2.0f * (float)M_PI * 246.94f * i / SR);
+                float l0, r0, l1, r1;
+                still.process(a, i == 0, b, i == 0, l0, r0);
+                swept.process(a, i == 0, b, i == 0, l1, r1);
+                same = same && memcmp(&r0, &r1, sizeof r0) == 0;
+                peakB = std::max(peakB, fabsf(r1));
+                diffA = std::max(diffA, fabsf(l1 - l0));
+            }
+            CHECK(same, "knob sweep %d changed shifted Out 2 (shift CC %d)", which, shift);
+            CHECK(peakB > 0.4f, "shifted Out 2 silent (sweep %d, CC %d)", which, shift);
+            CHECK(diffA > 0.1f, "knob sweep %d did not reach Out 1", which);
+        }
+    }
+}
+
 int main() {
     printf("sim_sampler_routing:\n");
     testKeyMappingAndSplitOutputs();
@@ -747,6 +799,7 @@ int main() {
     testMccFxControlAndIsolation();
     testWavParsingLegacyAndBudget();
     testMotionRecorderIntegration();
+    testKnobSweepLeavesShiftedGroupBUntouched();
 
     printf("=== %d checks, %d failures ===\n", checks, failures);
     return failures == 0 ? 0 : 1;
