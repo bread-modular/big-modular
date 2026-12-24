@@ -9,7 +9,7 @@
 //   4 voices -> SHARP -> cross-FM -> mix (2x oversampled, half-band down)
 //     -> delay (2 lines, cross-fed, loop: damping + DC block + knee clip)
 //     -> DRIVE -> DC block -> ladder LPF (poly_filter.h) -> limiter
-//     -> OUT 1 (dry + line 1) / OUT 2 (dry + line 2)
+//     -> -20 dB trim -> OUT 1 (dry + line 1) / OUT 2 (dry + line 2)
 //   TOTAL FB (routing 2): the post-drive mix back into the FM.
 //
 // Every setter takes 0..1 (CC / 127, knob position) and is called from the
@@ -100,11 +100,13 @@ class Cpx4Dsp {
         static constexpr float RESONANCE_K[RESONANCE_STEPS] = {0.0f, 3.0f, PolyFilter::RESONANCE_MAX};
         // Level into the ladder: 0.25 keeps its input tanh nearly linear
         // (Off / Peak). Sing is trimmed 6 dB, so its tone sits ~-6.5 dBFS
-        // rms at every cutoff (the oscillation level is set inside the loop).
+        // rms before OUTPUT_LEVEL (~-26.5 dBFS rms at the output; the
+        // oscillation level is set inside the loop).
         static constexpr float FILTER_DRIVE = 0.25f;
         static constexpr float RESONANCE_TRIM[RESONANCE_STEPS] = {1.0f, 1.0f, 0.5f};
 
         static constexpr float OUTPUT_GAIN = 0.8f;
+        static constexpr float OUTPUT_LEVEL = 0.1f;      // -20 dB (1/10) post-limiter output trim
         static constexpr float SMOOTH_MS = 10.0f;        // CC parameter glide
         static constexpr int CONTROL_BLOCK = 16;
 
@@ -516,7 +518,7 @@ class Cpx4Dsp {
                 out[c] = outGain * filter[c].process(out[c] * FILTER_DRIVE);
             }
             level.limit(out[0], out[1]);
-            outL = out[0];
-            outR = out[1];
+            outL = out[0] * OUTPUT_LEVEL;
+            outR = out[1] * OUTPUT_LEVEL;
         }
 };

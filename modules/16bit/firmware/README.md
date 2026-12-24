@@ -189,7 +189,7 @@ app `cpx4_app.{h,cpp}`:
 
 ```
 4 voices -> SHARP -> cross-FM (2x oversampled) -> delay (2 lines, cross-fed)
-  -> DRIVE -> ladder LPF -> limiter -> OUT 1 (dry + line 1) / OUT 2 (dry + line 2)
+  -> DRIVE -> ladder LPF -> limiter -> -20 dB -> OUT 1 (dry + line 1) / OUT 2 (dry + line 2)
 TOTAL FB: the post-drive mix back into the FM
 ```
 
@@ -241,10 +241,12 @@ TOTAL FB: the post-drive mix back into the FM
   off), inverted as the polysynth's: knob at 0 = open (17.6 kHz, no
   filtering), full = 55 Hz, exponential. **RESONANCE** (MCC-2 button): Off (k 0),
   Peak (k 3, +12 dB at the cutoff), Sing (k 4.1: self-oscillates at the
-  cutoff, -6.5 dBFS rms, the output trimmed 6 dB in this step).
+  cutoff, -26.5 dBFS rms, the output trimmed 6 dB in this step before the
+  final -20 dB output trim).
 - **MIDI notes** (any channel) transpose all four voices (PITCH, C4 = none,
   +-3 octaves, latched); **CC120** All Sound Off empties the delay lines
-  (over one line length). Then a look-ahead limiter (`poly_level.h`) under 0.9.
+  (over one line length). Then a look-ahead limiter (`poly_level.h`) under 0.9
+  followed by a 0.1 (-20 dB) output trim (`OUTPUT_LEVEL = 0.1`, peak <= 0.09).
 - **MODE** = the free-running motion recorder (`free_motion_recorder.h`, no
   MIDI timing, one track per control): hold MODE and move a knob or MCC knob
   to record it until MODE is released (LED blinks); it then loops on its own
@@ -277,7 +279,7 @@ off-harmonic power -46 -> -1 dB, the routing couplings, DRIVE THD 0.2 -> 31 %
 (level within +5 dB), echo times 1 ms..1 s on both outputs, FEEDBACK tails
 and a bounded sustain at full, MIX levels, CUTOFF -12 dB at the cutoff (four
 poles), Peak +12 dB, Sing at the cutoff within 1 cent at 136 Hz..10 kHz,
-transpose, All Sound Off, a minute with every control up (finite, peak 0.90);
+transpose, All Sound Off, a minute with every control up (finite, peak 0.09);
 and that `mcc/cpx4_mcc/cpx4_mcc.ino` sends the CCs and step values the map
 reads. `./.build/host/sim_cpx4 --wav <dir>` writes listening WAVs (control
 sweeps). Built 2026-11-14, `p`: UF2 206336 B, no warnings. On the board
