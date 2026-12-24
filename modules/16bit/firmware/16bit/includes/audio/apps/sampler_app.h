@@ -397,7 +397,7 @@ class SamplerApp : public AudioApp {
         bool onCommandCallback(const char* cmd) override {
             // Query full sampler capability, memory usage, and FX state snapshot.
             if (strcmp(cmd, "get-sampler-info") == 0) {
-                char buf[448];
+                char buf[512];
                 snprintf(
                     buf, sizeof(buf),
                     "{\"app\":\"sampler\",\"version\":\"%s\",\"routing\":\"split\","
@@ -405,7 +405,8 @@ class SamplerApp : public AudioApp {
                     "\"group_a\":[0,1,2,3,4,5],\"group_b\":[6,7,8,9,10,11],\"locked_slots\":[0],"
                     "\"max_upload_wav_bytes\":%u,\"max_slot_pcm_bytes\":%u,"
                     "\"max_total_pcm_bytes\":%u,\"used_pcm_bytes\":%u,"
-                    "\"fx1\":\"%s\",\"fx2\":\"%s\",\"fx3\":\"%s\"}",
+                    "\"fx1\":\"%s\",\"fx2\":\"%s\",\"fx3\":\"%s\","
+                    "\"supported_fx\":[\"noop\",\"delay\",\"metalverb\",\"rumble\",\"freqshift\"]}",
                     PICO_PROGRAM_VERSION_STRING,
                     (unsigned)SamplerWav::SAMPLE_RATE,
                     (unsigned)SamplerWav::BITS_PER_SAMPLE,
@@ -514,12 +515,12 @@ class SamplerApp : public AudioApp {
                 } else if (fxId == '3') {
                     fxIndex = CONFIG_FX3_INDEX;
                 } else {
-                    printf("ERR set-fx code=invalid_slot msg=Usage: set-fx<1-3> <noop|delay|metalverb|rumble>\n");
+                    printf("ERR set-fx code=invalid_slot msg=Usage: set-fx<1-3> <noop|delay|metalverb|rumble|freqshift>\n");
                     return true;
                 }
 
                 if (cmd[7] != ' ') {
-                    printf("ERR set-fx code=invalid_args msg=Usage: set-fx<1-3> <noop|delay|metalverb|rumble>\n");
+                    printf("ERR set-fx code=invalid_args msg=Usage: set-fx<1-3> <noop|delay|metalverb|rumble|freqshift>\n");
                     return true;
                 }
 

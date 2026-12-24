@@ -25,6 +25,7 @@
 #include "audio/apps/fx/rumble_fx.h"
 #include "audio/apps/fx/noop_fx.h"
 #include "audio/apps/fx/metalverb_fx.h"
+#include "audio/apps/fx/freqshift_fx.h"
 
 #define CONFIG_FX1_INDEX 0
 #define CONFIG_FX2_INDEX 1
@@ -35,6 +36,7 @@
 #define CONFIG_FX_DELAY 1
 #define CONFIG_FX_METALVERB 2
 #define CONFIG_FX_RUMBLE 3
+#define CONFIG_FX_FREQSHIFT 4
 
 // P1 / P2 (this module, not BM): P1 = group A drive, P2 = resonance of the
 // group A highpass (P4); see audio/apps/sampler/sampler_dsp.h. They arrive on
@@ -81,6 +83,7 @@ public:
             case CONFIG_FX_DELAY: return "delay";
             case CONFIG_FX_METALVERB: return "metalverb";
             case CONFIG_FX_RUMBLE: return "rumble";
+            case CONFIG_FX_FREQSHIFT: return "freqshift";
             default: return nullptr;
         }
     }
@@ -98,6 +101,7 @@ public:
         if (len == 5 && memcmp(name, "delay", 5) == 0) return CONFIG_FX_DELAY;
         if (len == 9 && memcmp(name, "metalverb", 9) == 0) return CONFIG_FX_METALVERB;
         if (len == 6 && memcmp(name, "rumble", 6) == 0) return CONFIG_FX_RUMBLE;
+        if (len == 9 && memcmp(name, "freqshift", 9) == 0) return CONFIG_FX_FREQSHIFT;
         return -1;
     }
 
@@ -118,6 +122,7 @@ public:
             case CONFIG_FX_DELAY: return new DelayFX;
             case CONFIG_FX_METALVERB: return new MetalVerbFX;
             case CONFIG_FX_RUMBLE: return new RumbleFX;
+            case CONFIG_FX_FREQSHIFT: return new FreqShiftFX;
             default: return new NoopFX;
         }
     }

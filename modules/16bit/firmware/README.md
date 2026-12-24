@@ -1,8 +1,8 @@
 # 16bit firmware (RP2350)
 
 Port of the Bread Modular 16bit firmware
-(`bread-modular/modules/16bit/code/16bit`, VERSION 1.6.0,
-commit `5ba0067`) in `16bit/`. The carrier keeps the BM GPIO map
+(`bread-modular/modules/16bit/code/16bit`, based on VERSION 1.6.0,
+commit `5ba0067`; now `16bit/VERSION` `1.7.0`) in `16bit/`. The carrier keeps the BM GPIO map
 (`../docs/research.md` §1, `../Code.md`), so the sources are BM's apart from
 the JP1 change below. `16bit/README.md` is the BM README (apps, motion
 recorder, serial API, ELab scope protocol).
@@ -77,6 +77,28 @@ unpatched knob range (ADC ~2020..3735 = 0..+5 V) to 0..1. Fully down (bottom
 2 %) = off: the group A output is bit-exact with the earlier one (host test
 `16bit/tools/sim_sampler.cpp`). Patched, P1 / P2 scale the CV, and negative CV
 clamps to off. The other apps don't read P1 / P2 as knobs (`../docs/research.md` §5).
+
+**Sampler MCC Frequency Shifter (`freqshift`, v1.7.0, 2026-12-24):**
+`16bit/includes/audio/apps/fx/freqshift_fx.h` adds a true single-sideband (SSB)
+frequency shifter selectable in all three existing MCC FX slots (`FX1` Bank A
+`CC20..23`, `FX2` Bank B `CC27..30`, `FX3` Bank C `CC85..88`) via
+`set-fx<1-3> freqshift` (`CONFIG_FX_FREQSHIFT = 4`; existing config IDs `0..3`
+and defaults `FX1=noop`, `FX2=metalverb`, `FX3=noop` unchanged; `get-sampler-info`
+adds `"supported_fx":["noop","delay","metalverb","rumble","freqshift"]`).
+DSP: 6+6 equiripple elliptic Hilbert allpass network (`(z^-2 - a_k)/(1 - a_k z^-2)`,
+`z^-1` on branch A, `+/- 0.046 deg` across 20 Hz..20 kHz at 44.1 kHz, worst-case
+image rejection `-60.94 dB` in host float32 tests) paired with a 32-bit phase
+accumulator and folded degree-9 polynomial quadrature oscillator (zero PSRAM,
+zero libm trig calls in `process()`, `< 512 B` state). MCC parameters (`0..127` ->
+`0..1`, center deadzone `|v - 0.5| <= 0.015` covering `CC 62..65` = exact `0.0 Hz`):
+- `0` **Shift** (default `CC 64` / `0.0 Hz`): bipolar `-2000..+2000 Hz` signed quadratic (`sign(u) * 2000 * u^2`)
+- `1` **Fine** (default `CC 64` / `0.0 Hz`): bipolar `-20..+20 Hz` linear (`20 * u`); total shift `Shift + Fine` (`-2020..+2020 Hz`)
+- `2` **Wet/Dry** (default `CC 127` / `100%`): linear dry/wet mix (`0%` = exact dry bypass; at neutral center `0 Hz + 0% Feedback`, smoothly settles to exact dry pass-through at any mix)
+- `3` **Feedback** (default `CC 0` / `0%`): `0..0.85` internal DC-blocked (`~10 Hz`) + `fastTanh`-bounded regeneration with soft peak limiting (`0.90 -> 1.25` knee when feedback > 0)
+
+Tested on host in `16bit/tools/sim_freqshift.cpp` (467 checks) and
+`16bit/tools/sim_sampler_routing.cpp` (454 checks, incl. simultaneous opposite-direction
+shifts on FX1/Out 1 and FX3/Out 2 with zero crossfeed).
 
 **Sampler WAV upload & storage (2026-12-24):** `16bit/includes/audio/apps/sampler/sampler_wav.h`
 and `16bit/includes/audio/tools/sample_player.h` keep the 2 MB firmware + 14 MB
@@ -418,17 +440,19 @@ flashed as is (no rebuild needed).
   the folder name.
 - `lib/lfs`: BM's littlefs submodule (v2.10.2, `8ed63b27`) vendored with only
   `lfs.c`, `lfs.h`, `lfs_util.c`, `lfs_util.h`, `LICENSE.md`, `README.md`.
-- `includes/audio/apps/sampler_app.h` + `includes/audio/apps/sampler/{sampler_dsp,sampler_routing,sampler_wav}.h` + `includes/audio/tools/sample_player.h`:
+- `includes/audio/apps/sampler_app.h` + `includes/audio/apps/sampler/{sampler_dsp,sampler_routing,sampler_wav}.h` + `includes/audio/apps/fx/freqshift_fx.h` + `includes/audio/tools/sample_player.h`:
   split Out 1 (Group A keys 0-5, P1 drive / P3 LP / FX1 Bank A / FX2 Bank B / P4+P2 DJ HP)
   and Out 2 (Group B keys 6-11, FX3 Bank C only, unfiltered, zero crossfeed, isolated
-  RumbleFX onset gates); FX1 defaults to `noop` (`get-fx2` fixed to default `metalverb`
+  RumbleFX onset gates); true SSB `freqshift` MCC FX (`CONFIG_FX_FREQSHIFT = 4`, v1.7.0,
+  `supported_fx` in `get-sampler-info`, preserving existing IDs `0..3` and defaults);
+  FX1 defaults to `noop` (`get-fx2` fixed to default `metalverb`
   matching `init()`); MODE runs the 4-bar motion recorder; exact WAV PCM16 extraction
   (no transient skip, no 100-sample tail cut, legacy `.raw` auto-detection, 1.5 MB slot /
   6 MiB total budget, atomic save, structured `OK`/`ERR` reporting, additive sampler query/manage
   commands). Shared `psram.h` (4-byte aligned, 8 MiB bounds), `audio/manager.h` (synchronous
   Core 1 stop before flash/PSRAM work), `fs/pico_lfs.h` (`write_file_atomic`), `api/web_serial.h`
   (CRLF-safe fast upload drain + guaranteed audio restart on error). Host tests in
-  `tools/sim_sampler.cpp` and `tools/sim_sampler_routing.cpp`.
+  `tools/sim_sampler.cpp`, `tools/sim_freqshift.cpp`, and `tools/sim_sampler_routing.cpp`.
 - `includes/audio/apps/motion_recorder.h`: frames carry P1..P4 and the twelve
   MCC CCs (BM: CV1 / CV2 and Bank A); 8bit-style loop offset after one guard
   pass; unrecorded CCs stay live; hold MODE in playback to overdub moved
@@ -452,9 +476,9 @@ flashed as is (no rebuild needed).
 - Everything else (apps, DSP, drivers, assets, host tools) is the BM file,
   unchanged.
 
-Built 2026-12-24 (Pico SDK 2.1.1, ARM GCC 16.2.0, Linux): `sampler` (`p` and `d`:
-371200 B UF2 each, binary end `0x1002d47c` / `0x1002d454` inside the 2 MB firmware
-region, `webapi-check.sh sampler` OK) and `fxrack` (`p`, `webapi-check.sh fxrack` OK),
-no warnings. Host tests: 10/10 drivers pass (`16bit/test.sh`, incl. `sim_sampler` 938
-checks and `sim_sampler_routing` 346 checks plain + ASan/UBSan). Not flashed or
+Built 2026-12-24 (Pico SDK 2.1.1, ARM GCC 16.2.0, Linux, `VERSION` 1.7.0): `sampler`
+(`p`: 374784 B UF2, binary end `0x1002db1c`; `d`: 374272 B UF2, binary end `0x1002daf4`,
+well inside the 2 MB firmware region, `webapi-check.sh sampler` OK), no warnings. Host tests:
+11/11 drivers pass (`16bit/test.sh`, incl. `sim_freqshift` 467 checks, `sim_sampler` 938
+checks, and `sim_sampler_routing` 454 checks plain + ASan/UBSan). Not flashed or
 bench-tested on hardware yet.
