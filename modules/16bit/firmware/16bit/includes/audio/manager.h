@@ -49,7 +49,8 @@ private:
     
     DAC dac;
     bool initialized;
-    bool running = false;
+    volatile bool running = false;
+    volatile bool core1Running = false;
     bool adcEnabled = false;
 
     // Load meter, written by core 1: cycles per audioCallback (sum / max over
@@ -149,6 +150,7 @@ private:
             // Wait until it's time for the next sample
             // sleep_until(next_sample_time);
         }
+        audio_mgr->core1Running = false;
     }
 
 public:
@@ -231,6 +233,14 @@ public:
     void stop(AudioStopCallbackFn callback = nullptr) {
         running = false;
         audioStopCallback = callback;
+        if (!callback) {
+            absolute_time_t deadline = make_timeout_time_ms(50);
+            while (core1Running && !time_reached(deadline)) {
+                tight_loop_contents();
+            }
+            multicore_reset_core1();
+            core1Running = false;
+        }
     }
 
     void start() {
@@ -238,6 +248,7 @@ public:
             onAudioStartCallback();
         }
         running = true;
+        core1Running = true;
         // Launch Core1 with our static helper function
         multicore_reset_core1();
         multicore_launch_core1(core1_main);
@@ -249,6 +260,7 @@ public:
     // must be preserved.
     void restart() {
         running = true;
+        core1Running = true;
         multicore_reset_core1();
         multicore_launch_core1(core1_main);
     }

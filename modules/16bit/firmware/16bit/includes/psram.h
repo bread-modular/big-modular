@@ -10,6 +10,8 @@ PSRAM* psram_instance = nullptr;
 
 class PSRAM {
     public:
+        static constexpr uint32_t PSRAM_SIZE_BYTES = 8 * 1024 * 1024;
+
         PSRAM() {
 
         }
@@ -20,10 +22,15 @@ class PSRAM {
             xip_ctrl_hw->ctrl |= XIP_CTRL_WRITABLE_M1_BITS;
         }
 
-        // We have a very simple allocator, so we need to free all the memory when we're done
+        // Bump allocator with 4-byte alignment and strict 8 MiB bounds check.
+        // Returns nullptr instead of wrapping/corrupting memory on overflow.
         volatile uint8_t* alloc(uint32_t size) {
-            volatile uint8_t* ptr = PSRAM_BASE + current_position;
-            current_position += size;
+            uint32_t aligned = (current_position + 3u) & ~3u;
+            if (size > PSRAM_SIZE_BYTES || aligned > PSRAM_SIZE_BYTES - size) {
+                return nullptr;
+            }
+            volatile uint8_t* ptr = PSRAM_BASE + aligned;
+            current_position = aligned + size;
             return ptr;
         }
 
@@ -39,8 +46,16 @@ class PSRAM {
             return psram_instance;
         }
 
-        uint32_t getUsageInBytes() {
+        uint32_t getUsageInBytes() const {
             return current_position;
+        }
+
+        uint32_t getCapacityInBytes() const {
+            return PSRAM_SIZE_BYTES;
+        }
+
+        uint32_t getFreeInBytes() const {
+            return PSRAM_SIZE_BYTES - current_position;
         }
 
     private:

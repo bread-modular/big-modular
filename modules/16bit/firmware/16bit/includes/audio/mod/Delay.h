@@ -1,9 +1,13 @@
 #pragma once
+#include <algorithm>
+#include <math.h>
 #include <stdint.h>
 #include <stddef.h>
+#ifndef BM_HOST_BUILD
 #include "audio/manager.h"
-#include "audio/mod/Biquad.h"
 #include "psram.h"
+#endif
+#include "audio/mod/Biquad.h"
 
 // Feedback Delay Effect
 // Efficient for MCUs, uses int16_t buffer for audio data
@@ -37,7 +41,7 @@ public:
         delayBeats = beats;
         if (bpm > 0 && delayBeats > 0.0f) {
             float seconds = (60.0f * delayBeats) / bpm;
-            size_t samples = MIN((size_t)(seconds * sampleRate), maxDelay);
+            size_t samples = std::min((size_t)(seconds * sampleRate), maxDelay);
             if (samples < 1) samples = 1;
             // Update target immediately - smoothing happens in process()
             targetDelaySamples = (float)samples;
@@ -67,7 +71,9 @@ public:
 
     // Reset buffer
     void reset() {
-        for (size_t i = 0; i < maxDelay; ++i) buffer[i] = 0;
+        if (buffer != nullptr) {
+            for (size_t i = 0; i < maxDelay; ++i) buffer[i] = 0;
+        }
         writeIndex = 0;
         currentDelaySamples = targetDelaySamples;
     }
@@ -101,7 +107,7 @@ public:
         }
 
         // Wet/dry mix
-        float out = input * MAX(0.9f, 1.0f - currentWet) + filteredDelayed * currentWet;
+        float out = input * std::max(0.9f, 1.0f - currentWet) + filteredDelayed * currentWet;
         return out;
     }
 

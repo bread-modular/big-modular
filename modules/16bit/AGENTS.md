@@ -60,12 +60,24 @@ Module paths are module-relative.
   FilterFX: exact cutoff, passband held at 0 dB at every resonance (BM lost 3-7 dB at the
   power-on resonance from open down to ~430 Hz), exponential cutoff / env depth, full
   resonance range; MCC Banks B / C fold onto Bank A.
-  Sampler (2026-11-08): P1 = group A kick drive (techno soft clip, before P3; level held at the dry kick's, a low FDN rumble tail rising with the knob), P2 = resonance
-  of the group A P4 highpass as a DJ filter (2026-11-08, Pioneer DJM style: 24 dB/oct,
-  +11.5 / +17.5 / +26 dB at the cutoff at 1/4 / 1/2 / full, no peak up to 500 Hz (no mud), fading
-  in steeply to full at 1.2 kHz and up; P4 20 Hz..20 kHz on a two-part exponential curve that
-  reaches 1.2 kHz (full resonance) at the 25 % mark (rev 6), squelching, peak guard); group B unfiltered again; P1 / P2
-  fully down = the earlier output bit for bit (`sampler/sampler_dsp.h`, `tools/sim_sampler.cpp`).
+  Sampler (2026-11-08, updated 2026-12-24): **split outputs** (`sampler/sampler_routing.h`):
+  first six keys (group A, notes 0-5 = C..F) route ONLY to OUT 1 (`OUT L` / `output->left`) with
+  P1 kick drive (techno soft clip + low FDN rumble tail), P3 lowpass, FX1 (MCC Bank A CC20..23),
+  FX2 (MCC Bank B CC27..30), P4/P2 DJ highpass (Pioneer DJM style: 24 dB/oct, +11.5 / +17.5 /
+  +26 dB, flat <= 500 Hz, full >= 1.2 kHz at P4 25 %, squelch, peak guard); upper six keys
+  (group B, notes 6-11 = F#..B) route ONLY to OUT 2 (`OUT R` / `output->right`) through FX3
+  (MCC Bank C CC85..88) with no filtering/drive and zero crossfeed (including isolated per-group
+  RumbleFX onset gating). P1 / P2 fully down = the earlier group A chain bit for bit.
+  Uploaded WAVs (`sampler/sampler_wav.h`, `sample_player.h`): strict 44.1 kHz 16-bit mono PCM
+  RIFF/WAVE parsing (extra chunks skipped), exact sample 0..N-1 playback (no initial transient
+  skip, no 100-sample tail trim, short samples safe), legacy shifted-WAV `.raw` files auto-detected
+  and preserved (2 MB firmware + 14 MB LittleFS unchanged), 1.5 MB per-slot / 6 MiB total PCM
+  budget, atomic `/samples/.tmp` -> `lfs_rename` save, bounded 4-byte-aligned 8 MiB PSRAM
+  allocator, safe Core 1 stop-wait before flash/PSRAM ops, `get-fx2` default fixed (`metalverb`),
+  structured `OK upload` / `ERR upload` reporting, plus additive `get-sampler-info`, `get-samples`,
+  `delete-sample`, `set-fx-param`, `reset-fx` (backward-compatible with `/ui/16bit`, `webapi-check.sh`
+  pass). Host tests: 10/10 drivers pass (`sim_sampler` 938, `sim_sampler_routing` 346 incl. ASan/UBSan).
+  Built 2026-12-24 (`p` and `d` sampler UF2 371200 B each, `fxrack` `p` OK); not flashed / not bench-tested.
 - Open: firmware app mapping of P1/P2, 3D fit, bench (`docs/research.md` §5, §7.6).
 
 ## Boundaries

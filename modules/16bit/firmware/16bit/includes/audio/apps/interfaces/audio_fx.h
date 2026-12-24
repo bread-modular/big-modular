@@ -1,6 +1,8 @@
 #pragma once    
 
+#ifndef BM_HOST_BUILD
 #include "audio/manager.h"
+#endif
 
 class AudioFX {
 public:

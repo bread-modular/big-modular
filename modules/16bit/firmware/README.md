@@ -26,10 +26,15 @@ the BM CV1 / CV2 knobs do (native netlist: RV3 wiper `POT3` -> U1 GPIO28 =
 `CV1_PIN 2`, RV4 wiper `POT4` -> GPIO29 = `CV2_PIN 3`). The
 CV jacks reach apps that read the audio inputs (fxrack, elab) and the sampler.
 
-**Sampler (change from BM):** BM filters only group A (notes 0-5: P3
-lowpass, P4 highpass); group B (notes 6-11) is unfiltered, as in BM (2026-11-08:
-the earlier group B P1 lowpass / P2 highpass is removed). P1 / P2 now shape
-group A, mainly the kick (`16bit/includes/audio/apps/sampler/sampler_dsp.h`):
+**Sampler (change from BM):** strict split outputs (`16bit/includes/audio/apps/sampler/sampler_routing.h`,
+2026-12-24): **group A (first six keys, notes 0-5 = C..F)** routes ONLY to
+**OUT 1 (`OUT L` / `output->left`)** with P1 drive, P3 lowpass, FX1 (MCC Bank A
+`CC20..23`), FX2 (MCC Bank B `CC27..30`), and P4/P2 DJ highpass; **group B
+(upper six keys, notes 6-11 = F#..B)** routes ONLY to **OUT 2 (`OUT R` /
+`output->right`)** through FX3 (MCC Bank C `CC85..88`) with no filtering or
+drive and zero crossfeed (including per-group RumbleFX onset gating: FX1/FX2
+gated only by group A onsets, FX3 only by group B onsets). P1 / P2 shape group A,
+mainly the kick (`16bit/includes/audio/apps/sampler/sampler_dsp.h`):
 
 - **P1 = drive**, ahead of the P3 lowpass (so P3 tames the fizz): 0..+36 dB
   into a soft clip with makeup, so the kick's body squares up and its tail
@@ -72,6 +77,23 @@ unpatched knob range (ADC ~2020..3735 = 0..+5 V) to 0..1. Fully down (bottom
 2 %) = off: the group A output is bit-exact with the earlier one (host test
 `16bit/tools/sim_sampler.cpp`). Patched, P1 / P2 scale the CV, and negative CV
 clamps to off. The other apps don't read P1 / P2 as knobs (`../docs/research.md` §5).
+
+**Sampler WAV upload & storage (2026-12-24):** `16bit/includes/audio/apps/sampler/sampler_wav.h`
+and `16bit/includes/audio/tools/sample_player.h` keep the 2 MB firmware + 14 MB
+LittleFS layout and `/samples/%02d.raw` paths untouched so existing samples on
+flash stay intact. New uploads (`write-sample-base64 <1-11> <wav-bytes> <b64-len>`)
+must be 44.1 kHz, 16-bit signed LE, mono PCM RIFF/WAVE (extra RIFF chunks are
+skipped cleanly); the firmware extracts and atomically writes (`/samples/.tmp` ->
+`lfs_rename`) the exact PCM16 payload and plays samples `0..N-1` with no initial
+transient skip and no tail cut (short samples down to 1 sample safe). Legacy
+shifted-WAV `.raw` files from older firmware are auto-detected on boot and played
+from sample `0..N-1`. Slot 0 (`C`, built-in flash kick `s01_wav`) is locked.
+Limits: 1,500,000 B max WAV upload / per-slot PCM16 (~17.0 s), 6 MiB (`6,291,456` B,
+~71.3 s) total across uploadable slots 1..11 (replacing a slot subtracts its old
+size first). Uploads stop Core 1 cleanly before reclaiming PSRAM, always restart
+audio on error, and emit structured `OK upload ...` / `ERR upload slot=... code=... msg=...`
+status lines alongside the legacy `Sample XX saved` line. Tested on host in
+`16bit/tools/sim_sampler_routing.cpp`.
 
 **Polysynth wavetables (new, not BM):** the top knobs, with their CV jacks,
 drive a wavetable oscillator. **P1 selects the table** in 17 zones: fully
@@ -331,7 +353,7 @@ polysynth waveform menu (removed here, see below):
 | App | UI commands |
 |---|---|
 | all | `get-app` |
-| sampler | `get-fx1..3`, `set-fx1..3 <fx>`, `play-sample <n>`, `write-sample-base64 <n> <bytes> <len>` |
+| sampler | `get-fx1..3`, `set-fx1..3 <fx>`, `play-sample <n>`, `write-sample-base64 <n> <bytes> <len>` (plus additive `get-sampler-info`, `get-samples`, `delete-sample <1-11>`, `set-fx-param <1-3> <0-3> <0-127>`, `reset-fx`) |
 | polysynth | none: `get-waveform` / `set-waveform` removed (P2 picks the BM waveform); the website's waveform menu does nothing and `get-waveform` times out after 5 s on connect |
 | fxrack | `get-fx1..3`, `set-fx1..3 <fx>` |
 | elab | `get-scope-channels`, `start-send`, `start-send-2`, `stop-send` |
@@ -396,11 +418,17 @@ flashed as is (no rebuild needed).
   the folder name.
 - `lib/lfs`: BM's littlefs submodule (v2.10.2, `8ed63b27`) vendored with only
   `lfs.c`, `lfs.h`, `lfs_util.c`, `lfs_util.h`, `LICENSE.md`, `README.md`.
-- `includes/audio/apps/sampler_app.h`: P1 drive / P2 DJ highpass on group A,
-  group B unfiltered (above);
-  FX1 defaults to `noop` instead of Rumble (BM started Rumble while `get-fx1`
-  reported `noop`); `set-fx1 rumble` still selects it and is saved; MODE runs
-  the motion recorder (BM: stop audio while held, kick on release).
+- `includes/audio/apps/sampler_app.h` + `includes/audio/apps/sampler/{sampler_dsp,sampler_routing,sampler_wav}.h` + `includes/audio/tools/sample_player.h`:
+  split Out 1 (Group A keys 0-5, P1 drive / P3 LP / FX1 Bank A / FX2 Bank B / P4+P2 DJ HP)
+  and Out 2 (Group B keys 6-11, FX3 Bank C only, unfiltered, zero crossfeed, isolated
+  RumbleFX onset gates); FX1 defaults to `noop` (`get-fx2` fixed to default `metalverb`
+  matching `init()`); MODE runs the 4-bar motion recorder; exact WAV PCM16 extraction
+  (no transient skip, no 100-sample tail cut, legacy `.raw` auto-detection, 1.5 MB slot /
+  6 MiB total budget, atomic save, structured `OK`/`ERR` reporting, additive sampler query/manage
+  commands). Shared `psram.h` (4-byte aligned, 8 MiB bounds), `audio/manager.h` (synchronous
+  Core 1 stop before flash/PSRAM work), `fs/pico_lfs.h` (`write_file_atomic`), `api/web_serial.h`
+  (CRLF-safe fast upload drain + guaranteed audio restart on error). Host tests in
+  `tools/sim_sampler.cpp` and `tools/sim_sampler_routing.cpp`.
 - `includes/audio/apps/motion_recorder.h`: frames carry P1..P4 and the twelve
   MCC CCs (BM: CV1 / CV2 and Bank A); 8bit-style loop offset after one guard
   pass; unrecorded CCs stay live; hold MODE in playback to overdub moved
@@ -424,12 +452,9 @@ flashed as is (no rebuild needed).
 - Everything else (apps, DSP, drivers, assets, host tools) is the BM file,
   unchanged.
 
-Built 2026-11-02 (Pico SDK 2.1.1, ARM GCC 14.2.1, Linux): all six apps for
-`p` and `d`, no warnings. UF2 sizes (rebuilt 2026-11-06 with the polysynth
-wavetables): noop 155648, sampler 408576, polysynth 2425344 (1.21 MB binary,
-of the 2 MB firmware flash), fxrack 187904, elab 169472, monosynth 191488 B
-for both `p` and `d`
-(BM's packaged 1.6.0 UF2s: noop, fxrack, elab the same; polysynth 184320,
-sampler 393216, monosynth 189440 B; the differences are the group B filters,
-the motion recorder changes, the `picotool info` description and the `p` RX
-inversion). Host tests: 5 drivers pass (`16bit/test.sh`). Not bench-tested on the 16bit carrier yet.
+Built 2026-12-24 (Pico SDK 2.1.1, ARM GCC 16.2.0, Linux): `sampler` (`p` and `d`:
+371200 B UF2 each, binary end `0x1002d47c` / `0x1002d454` inside the 2 MB firmware
+region, `webapi-check.sh sampler` OK) and `fxrack` (`p`, `webapi-check.sh fxrack` OK),
+no warnings. Host tests: 10/10 drivers pass (`16bit/test.sh`, incl. `sim_sampler` 938
+checks and `sim_sampler_routing` 346 checks plain + ASan/UBSan). Not flashed or
+bench-tested on hardware yet.
