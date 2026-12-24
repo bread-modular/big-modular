@@ -17,11 +17,12 @@ public:
     }
 
     virtual const char* getParameterName(uint8_t parameter) override {
+        (void)parameter;
         return "";
     }
 
     virtual void init(AudioManager* audioManager) override {
-        // noop
+        (void)audioManager;
     }
 
     virtual float process(float input) override {
@@ -29,18 +30,20 @@ public:
     }
 
     virtual void setBPM(uint16_t bpm) override {
-        // noop
+        (void)bpm;
     }
 
     virtual void setParameter(uint8_t parameter, float value) override {
-        // noop
+        (void)parameter;
+        (void)value;
     }
 
     virtual float getParameter(uint8_t parameter) override {
+        (void)parameter;
         return 0.0f;
     }
 
     virtual void setGate(bool gate) override {
-        // noop
+        (void)gate;
     }
 };

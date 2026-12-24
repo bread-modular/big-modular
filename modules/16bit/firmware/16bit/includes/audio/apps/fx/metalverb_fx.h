@@ -6,7 +6,7 @@
 class MetalVerbFX : public AudioFX {
 private:
     Delay delay{1000};
-    float parameterValues[4];
+    float parameterValues[4] = {};
 public:
     MetalVerbFX() {
         
@@ -43,6 +43,7 @@ public:
     virtual void setBPM(uint16_t bpm) override {
         // for metalverb, we don't need to change the sound based on the bpm
         // so, we set it to 120 initially, and keep it that way
+        (void)bpm;
     }
     
     virtual void setParameter(uint8_t parameter, float value) override {
@@ -83,6 +84,6 @@ public:
     }
 
     virtual void setGate(bool gate) override {
-        // noop
+        (void)gate;
     }
 };

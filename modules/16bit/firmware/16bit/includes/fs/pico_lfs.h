@@ -9,6 +9,9 @@
 bool mount_lfs();
 void unmount_lfs();
 bool write_file(const char* filename, const void* data, size_t data_size);
+bool write_file_atomic(const char* filename, const char* tmp_filename, const void* data, size_t data_size);
+bool rename_file(const char* oldpath, const char* newpath);
+bool file_exists(const char* filename);
 bool append_file(const char* filename, const void* data, size_t data_size);
 bool read_file(const char* filename, void* buffer, size_t buffer_size, size_t* bytes_read);
 bool read_file_chunk(lfs_file_t* file, void* buffer, size_t buffer_size, size_t* bytes_read);
@@ -174,8 +177,8 @@ bool write_file(const char* filename, const void* data, size_t data_size) {
     
     // Write the data
     lfs_ssize_t written = lfs_file_write(&lfs, &file, data, data_size);
-    if (written < 0) {
-        printf("Failed to write file: error %d\n", written);
+    if (written < 0 || (size_t)written != data_size) {
+        printf("Failed to write file: error %d\n", (int)written);
         lfs_file_close(&lfs, &file);
         return false;
     }
@@ -188,6 +191,34 @@ bool write_file(const char* filename, const void* data, size_t data_size) {
     }
     
     return true;
+}
+
+bool rename_file(const char* oldpath, const char* newpath) {
+    int err = lfs_rename(&lfs, oldpath, newpath);
+    if (err) {
+        printf("Failed to rename file: error %d\n", err);
+        return false;
+    }
+    return true;
+}
+
+// Atomically write via temporary file and lfs_rename so a failed write never
+// corrupts or truncates the existing file.
+bool write_file_atomic(const char* filename, const char* tmp_filename, const void* data, size_t data_size) {
+    if (!write_file(tmp_filename, data, data_size)) {
+        lfs_remove(&lfs, tmp_filename);
+        return false;
+    }
+    if (!rename_file(tmp_filename, filename)) {
+        lfs_remove(&lfs, tmp_filename);
+        return false;
+    }
+    return true;
+}
+
+inline bool file_exists(const char* filename) {
+    struct lfs_info info;
+    return lfs_stat(&lfs, filename, &info) == 0;
 }
 
 // Append data to a file in the filesystem

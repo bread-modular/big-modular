@@ -1,45 +1,24 @@
 #pragma once
 
 #include <algorithm>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "io.h"
 #include "midi.h"
 #include "fs/FS.h"
 #include "psram.h"
 #include "audio/manager.h"
 #include "audio/samples/s01.h"
-#include "audio/mod/Biquad.h"
 #include "audio/apps/sampler/sampler_dsp.h"
+#include "audio/apps/sampler/sampler_wav.h"
+#include "audio/apps/sampler/sampler_routing.h"
 #include "audio/tools/sample_player.h"
 #include "api/web_serial.h"
 #include "audio/apps/interfaces/audio_app.h"
 #include "audio/apps/motion_recorder.h"
 
-#include "audio/apps/fx/delay_fx.h"
-#include "audio/apps/fx/rumble_fx.h"
-#include "audio/apps/fx/noop_fx.h"
-#include "audio/apps/fx/metalverb_fx.h"
-
 #define TOTAL_SAMPLE_PLAYERS 12
-
-#define CONFIG_FX1_INDEX 0
-#define CONFIG_FX2_INDEX 1
-#define CONFIG_FX3_INDEX 2
-#define CONFIG_SPLIT_AUDIO_INDEX 3
-
-#define CONFIG_FX_NOOP 0
-#define CONFIG_FX_DELAY 1
-#define CONFIG_FX_METALVERB 2
-#define CONFIG_FX_RUMBLE 3
-
-// P1 / P2 (this module, not BM): P1 = group A drive, P2 = resonance of the
-// group A highpass (P4); see audio/apps/sampler/sampler_dsp.h. They arrive on
-// ADC0 / ADC1 through the CV1 / CV2 jacks. Unpatched, a knob gives 0..+5 V,
-// which the level shift puts at 1.63..3.01 V = ADC ~2020..3735 (patched, the
-// knob scales the CV; negative CV clamps to off).
-#define KNOB_P12_ADC_ZERO 2020
-#define KNOB_P12_ADC_FULL 3735
-#define KNOB_P12_ADC_DIFF_THRESHOLD 20
-#define KNOB_P12_READ_INTERVAL_MS 2
 
 // MODE = 4-bar motion recorder (this module, not BM: BM's MODE stopped the
 // audio while held and replayed the kick on release). It records P1..P4 and
@@ -55,13 +34,7 @@ class SamplerApp : public AudioApp {
         AudioManager *audioManager = AudioManager::getInstance();
         MIDI *midi = MIDI::getInstance();
         WebSerial* webSerial = WebSerial::getInstance();
-        Biquad lowpassFilter{Biquad::FilterType::LOWPASS};
-        Biquad highpassFilter{Biquad::FilterType::HIGHPASS};
-        DjHighpass djHighpass;
-        KickDrive drive;
-        OutputGuard outputGuard;
-        volatile bool driveOn = false;
-        volatile bool resonanceOn = false;
+        SamplerRouting routing;
         uint16_t p1Value = 0;
         uint16_t p2Value = 0;
         MotionRecorder recorder;
@@ -71,15 +44,10 @@ class SamplerApp : public AudioApp {
         bool frameApplied = false;
         bool knobsFirstRead = true;
         uint32_t lastKnobsReadMs = 0;
-        // FX1 starts empty (BM 1.6.0 started Rumble, while get-fx1 reported
-        // noop); Rumble runs only when picked with set-fx1 rumble.
-        AudioFX* fx1 = new NoopFX;
-        AudioFX* fx2 = new MetalVerbFX;
-        AudioFX* fx3 = new NoopFX;
 
         uint16_t currentBPM = 120;
 
-        // Default sample
+        // Default baked-in sample on slot 0 (C)
         int16_t* defaultSample = (int16_t*)s01_wav;
         uint32_t defaultSampleLen = s01_wav_len / 2;
         uint32_t defaultSamplePlayhead = defaultSampleLen;
@@ -88,12 +56,41 @@ class SamplerApp : public AudioApp {
 
         Config config{4, "/sampler_config.dat"};
 
-        // Uploadable samples
+        // Uploadable samples (slots 1..11; slot 0 always plays defaultSample)
         SamplePlayer players[TOTAL_SAMPLE_PLAYERS] = {
             SamplePlayer(0), SamplePlayer(1), SamplePlayer(2), SamplePlayer(3), SamplePlayer(4), SamplePlayer(5),
             SamplePlayer(6), SamplePlayer(7), SamplePlayer(8), SamplePlayer(9), SamplePlayer(10),
             SamplePlayer(11)
         };
+
+        // Pending upload outcome (populated while audio stopped, reported after reload)
+        struct UploadResult {
+            int slot = -1;
+            bool saved = false;
+            bool flashFailed = false;
+            SamplerWav::Error wavError = SamplerWav::Error::OK;
+            size_t samples = 0;
+            size_t bytes = 0;
+            size_t slotSizes[SamplerWav::TOTAL_SLOTS] = {};
+        };
+        UploadResult pendingUpload;
+
+        size_t totalUsedPcmBytes() const {
+            size_t total = 0;
+            for (int i = 1; i < TOTAL_SAMPLE_PLAYERS; ++i) {
+                total += players[i].getLoadedBytes();
+            }
+            return total;
+        }
+
+        uint8_t getConfiguredFx(uint8_t fxIndex) {
+            return (uint8_t)config.get(fxIndex, SamplerRouting::defaultFxForSlot(fxIndex));
+        }
+
+        const char* getConfiguredFxName(uint8_t fxIndex) {
+            const char* name = SamplerRouting::fxName(getConfiguredFx(fxIndex));
+            return name ? name : "noop";
+        }
 
     public:
         SamplerApp() {
@@ -110,28 +107,24 @@ class SamplerApp : public AudioApp {
         void init() override {
             audioManager->setAdcEnabled(false);
             psram->freeall();
-            lowpassFilter.init(audioManager);
-            highpassFilter.init(audioManager);
-            djHighpass.init((float)audioManager->getDac()->getSampleRate());
-            drive.init((float)audioManager->getDac()->getSampleRate());
-            outputGuard.init((float)audioManager->getDac()->getSampleRate());
             knobsFirstRead = true;
-            fx1->init(audioManager);
-            fx2->init(audioManager);
-            fx3->init(audioManager);
 
-            for (int i=0; i<TOTAL_SAMPLE_PLAYERS; i++) {
+            config.load();
+            uint8_t fx1Value = getConfiguredFx(CONFIG_FX1_INDEX);
+            uint8_t fx2Value = getConfiguredFx(CONFIG_FX2_INDEX);
+            uint8_t fx3Value = getConfiguredFx(CONFIG_FX3_INDEX);
+
+            // Allocate FX buffers once from PSRAM (before samples), then load
+            // uploadable slots 1..11 (slot 0 always plays the flash kick s01_wav).
+            routing.init(audioManager, currentBPM, fx1Value, fx2Value, fx3Value);
+
+            for (int i = 1; i < TOTAL_SAMPLE_PLAYERS; i++) {
                 players[i].init();
             }
 
-            config.load();
-            uint8_t fx1Value = config.get(CONFIG_FX1_INDEX, CONFIG_FX_NOOP);
-            uint8_t fx2Value = config.get(CONFIG_FX2_INDEX, CONFIG_FX_METALVERB);
-            uint8_t fx3Value = config.get(CONFIG_FX3_INDEX, CONFIG_FX_NOOP);
-
-            setFX(CONFIG_FX1_INDEX, fx1Value);
-            setFX(CONFIG_FX2_INDEX, fx2Value);
-            setFX(CONFIG_FX3_INDEX, fx3Value);
+            // Re-apply current physical knob positions after audio restart.
+            applyP3(io->getCV1());
+            applyP4(io->getCV2());
 
             // Every audio start (boot, set-fx, sample upload) re-creates the
             // FX at their defaults, so earlier CC values no longer apply. The
@@ -142,9 +135,10 @@ class SamplerApp : public AudioApp {
         }
 
         __attribute__((hot)) void audioCallback(AudioInput *input, AudioOutput *output) override {
+            (void)input;
             audioManager->startAudioLock();
 
-            // first 6 samples has FX support & others are just playing (no fx)
+            // Group A (first 6 keys: 0..5 -> C..F) -> Out 1 (OUT L) ONLY
             float sumGroupA = 0.0f;
 
             // Detect a fresh kick onset (the default sample was just retriggered).
@@ -158,60 +152,35 @@ class SamplerApp : public AudioApp {
                 sumGroupA += (defaultSample[defaultSamplePlayhead++] / 32768.0f) * velocityOfDefaultSample;
             }
 
-            // Uploaded samples also retrigger the rumble: consume their onset
-            // flags (set by SamplePlayer::play) alongside the default sample's.
-            bool uploadedOnset = false;
-            for (int i = 0; i < 6; ++i) {
+            bool groupAUploadedOnset = false;
+            for (int i = 1; i < SamplerWav::GROUP_A_COUNT; ++i) {
                 sumGroupA += players[i].process() / 32768.0f;
                 if (players[i].consumeOnset()) {
-                    uploadedOnset = true;
+                    groupAUploadedOnset = true;
                 }
             }
-            
-            // Kick-onset pulse for FX1 (Rumble).
-            // This is a one-sample trigger (not a level): the FX retriggers its
-            // one-beat noise burst on every fresh kick hit — from the flash
-            // default sample OR any uploaded sample in group A.
-            fx1->setGate(kickOnset || uploadedOnset);
+            bool groupAOnset = kickOnset || groupAUploadedOnset;
 
+            // Group B (upper 6 keys: 6..11 -> F#..B) -> Out 2 (OUT R) ONLY
             float sumGroupB = 0.0f;
-            for (int i = 6; i < TOTAL_SAMPLE_PLAYERS; ++i) {
+            bool groupBOnset = false;
+            for (int i = SamplerWav::GROUP_A_COUNT; i < TOTAL_SAMPLE_PLAYERS; ++i) {
                 sumGroupB += players[i].process() / 32768.0f;
+                if (players[i].consumeOnset()) {
+                    groupBOnset = true;
+                }
             }
 
             audioManager->endAudioLock();
 
-            // P1 drive first, so the P3 lowpass after it shapes its tone.
-            sumGroupA = drive.process(sumGroupA);
-            sumGroupA = lowpassFilter.process(sumGroupA);
-
-            // Apply FX to group A
-            sumGroupA = fx1->process(sumGroupA);
-            sumGroupA = fx2->process(sumGroupA);
-
-            // End-of-chain highpass (CV2). Runs AFTER the FX so it also shapes
-            // the rumble noise burst generated inside FX1 — previously the
-            // highpass ran pre-FX and the rumble bypassed it completely.
-            // P2 turns it into the resonant 24 dB/oct DJ highpass (fully
-            // down: this Biquad alone); the guard holds the ring under full
-            // scale, then (P1 up) the clip catches the driven kick's
-            // overshoot. Both are out of the path with P1 / P2 fully down.
-            sumGroupA = djHighpass.process(sumGroupA, highpassFilter.process(sumGroupA));
-            sumGroupA = outputGuard.process(sumGroupA, resonanceOn);
-            if (driveOn) {
-                sumGroupA = SamplerDsp::outputClip(sumGroupA);
-            }
-
-            // Apply FX to group B (no filters, as in BM)
-            sumGroupB = fx3->process(sumGroupB);
-
-            float sampleSum = sumGroupB + sumGroupA;
-
-            output->left = sampleSum;
-            output->right = sampleSum;
+            // Strict split outputs: Group A -> output->left (Out 1 / OUT L),
+            // Group B -> output->right (Out 2 / OUT R), zero crossfeed.
+            routing.process(sumGroupA, groupAOnset, sumGroupB, groupBOnset,
+                            output->left, output->right);
         }
 
         __attribute__((cold, noinline)) void noteOnCallback(uint8_t channel, uint8_t note, uint8_t velocity) override {
+            (void)channel;
             uint8_t sampleToPlay = note % 12;
             // Keep current playback method for sampleId 0
             float velocityNorm = velocity / 127.0f;
@@ -221,7 +190,7 @@ class SamplerApp : public AudioApp {
                 defaultSamplePlayhead = 0;
                 velocityOfDefaultSample = realVelocity;
                 audioManager->endAudioLock();
-            } else if (sampleToPlay <= 11) {
+            } else if (sampleToPlay < TOTAL_SAMPLE_PLAYERS) {
                 // Use SamplePlayer for sampleId 1 to 11
                 audioManager->startAudioLock();
                 players[sampleToPlay].play(realVelocity);
@@ -229,11 +198,14 @@ class SamplerApp : public AudioApp {
             }
         }
 
-        __attribute__((cold, noinline)) void noteOffCallback(uint8_t channel, uint8_t note, uint8_t velocity) override {   
-    
+        __attribute__((cold, noinline)) void noteOffCallback(uint8_t channel, uint8_t note, uint8_t velocity) override {
+            (void)channel;
+            (void)note;
+            (void)velocity;
         }
 
         __attribute__((cold, noinline)) void ccChangeCallback(uint8_t channel, uint8_t cc, uint8_t value) override {
+            (void)channel;
             // During playback a recorded MCC CC is owned by the loop: keep its
             // latest value (the recorder turns moves into an offset) but don't
             // apply it. MCC CCs missing from the take stay live.
@@ -242,7 +214,7 @@ class SamplerApp : public AudioApp {
                 return;
             }
 
-            // Filter Controls (the loop owns P3 / P4 during playback)
+            // Filter Controls for Group A (the loop owns P3 / P4 during playback)
             if (cc == 71) {
                 cv1UpdateCallback(value * 32);
             } else if (cc == 74) {
@@ -257,14 +229,7 @@ class SamplerApp : public AudioApp {
         // MCC CC -> FX parameter: Bank A CC20..23 -> FX1, Bank B CC27..30 ->
         // FX2, Bank C CC85..88 -> FX3. Returns false for any other CC.
         bool applyFxCc(uint8_t cc, uint8_t value) {
-            int index = MotionRecorder::ccIndex(cc);
-            if (index < 0) {
-                return false;
-            }
-            AudioFX* bankFx[3] = {fx1, fx2, fx3};
-            bankFx[index / MotionRecorder::MCC_CCS_PER_BANK]->setParameter(
-                index % MotionRecorder::MCC_CCS_PER_BANK, value / 127.0f);
-            return true;
+            return routing.applyFxCc(cc, value);
         }
 
         __attribute__((cold, noinline)) void cv1UpdateCallback(uint16_t cv1) override {
@@ -280,30 +245,23 @@ class SamplerApp : public AudioApp {
         }
 
         void applyP3(uint16_t cv1) {
-            float cv1Norm = 1.0 - IO::normalizeCV(cv1);
-            float cutoff = 50.0f * powf(20000.0f / 50.0f, cv1Norm * cv1Norm);
-            lowpassFilter.setCutoff(cutoff);
+            routing.applyP3(cv1);
         }
 
         void applyP4(uint16_t cv2) {
-            float cv2Norm = IO::normalizeCV(cv2);
-            float cutoff = SamplerDsp::p4Cutoff(cv2Norm);
-            highpassFilter.setCutoff(cutoff);
-            djHighpass.setCutoff(cutoff);
+            routing.applyP4(cv2);
         }
 
-        // P1 / P2 knob range rescaled to 0..1 (fully down = 0 = off).
         static float knobNormalize(uint16_t value) {
-            float norm = (value - (float)KNOB_P12_ADC_ZERO) / (float)(KNOB_P12_ADC_FULL - KNOB_P12_ADC_ZERO);
-            return std::clamp(norm, 0.0f, 1.0f);
+            return SamplerRouting::knobNormalizeP12(value);
         }
 
         void applyP1(uint16_t p1) {
-            driveOn = drive.setDrive(knobNormalize(p1));
+            routing.applyP1(p1);
         }
 
         void applyP2(uint16_t p2) {
-            resonanceOn = djHighpass.setResonance(knobNormalize(p2));
+            routing.applyP2(p2);
         }
 
         // The audio core leaves ADC0 / ADC1 alone here (setAdcEnabled(false)),
@@ -324,13 +282,13 @@ class SamplerApp : public AudioApp {
 
             // The loop owns P1 / P2 during playback; keep tracking them for
             // the knob offset.
-            if (knobsFirstRead || abs(p1Value - newP1) > KNOB_P12_ADC_DIFF_THRESHOLD) {
+            if (knobsFirstRead || abs((int)p1Value - (int)newP1) > KNOB_P12_ADC_DIFF_THRESHOLD) {
                 p1Value = newP1;
                 if (!recorder.isPlayingBack()) {
                     applyP1(p1Value);
                 }
             }
-            if (knobsFirstRead || abs(p2Value - newP2) > KNOB_P12_ADC_DIFF_THRESHOLD) {
+            if (knobsFirstRead || abs((int)p2Value - (int)newP2) > KNOB_P12_ADC_DIFF_THRESHOLD) {
                 p2Value = newP2;
                 if (!recorder.isPlayingBack()) {
                     applyP2(p2Value);
@@ -427,65 +385,109 @@ class SamplerApp : public AudioApp {
         }
 
         __attribute__((cold, noinline)) void bpmChangeCallback(int bpm) override {
-            currentBPM = bpm;
-            fx1->setBPM(bpm);
-            fx2->setBPM(bpm);
-            fx3->setBPM(bpm);
+            currentBPM = (uint16_t)bpm;
+            routing.setBPM(currentBPM);
         }
 
         void setFX(int8_t index, int8_t value) {
-            AudioFX** targetFx = nullptr;
-            switch (index) {
-                case CONFIG_FX1_INDEX:
-                    targetFx = &fx1;
-                    break;
-                case CONFIG_FX2_INDEX:
-                    targetFx = &fx2;
-                    break;
-                case CONFIG_FX3_INDEX:
-                    targetFx = &fx3;
-                    break;
-                default:
-                    return;
-            }
-
-            AudioFX* newFx = nullptr;
-            switch (value) {
-                case CONFIG_FX_NOOP:
-                    newFx = new NoopFX;
-                    break;
-                case CONFIG_FX_DELAY:
-                    newFx = new DelayFX;
-                    break;
-                case CONFIG_FX_METALVERB:
-                    newFx = new MetalVerbFX;
-                    break;
-                case CONFIG_FX_RUMBLE:
-                    newFx = new RumbleFX;
-                    break;
-                default:
-                    return;
-            }
-
-            newFx->init(audioManager);
-            newFx->setBPM(currentBPM);
-            AudioFX* fxToDelete = *targetFx;
-            *targetFx = newFx;
-            delete fxToDelete;
+            if (index < 0 || value < 0) return;
+            routing.setFX((uint8_t)index, (uint8_t)value, audioManager, currentBPM);
         }
 
         bool onCommandCallback(const char* cmd) override {
+            // Query full sampler capability, memory usage, and FX state snapshot.
+            if (strcmp(cmd, "get-sampler-info") == 0) {
+                char buf[448];
+                snprintf(
+                    buf, sizeof(buf),
+                    "{\"app\":\"sampler\",\"version\":\"%s\",\"routing\":\"split\","
+                    "\"sample_rate\":%u,\"bits\":%u,\"channels\":%u,\"slots\":%u,"
+                    "\"group_a\":[0,1,2,3,4,5],\"group_b\":[6,7,8,9,10,11],\"locked_slots\":[0],"
+                    "\"max_upload_wav_bytes\":%u,\"max_slot_pcm_bytes\":%u,"
+                    "\"max_total_pcm_bytes\":%u,\"used_pcm_bytes\":%u,"
+                    "\"fx1\":\"%s\",\"fx2\":\"%s\",\"fx3\":\"%s\"}",
+                    PICO_PROGRAM_VERSION_STRING,
+                    (unsigned)SamplerWav::SAMPLE_RATE,
+                    (unsigned)SamplerWav::BITS_PER_SAMPLE,
+                    (unsigned)SamplerWav::CHANNELS,
+                    (unsigned)SamplerWav::TOTAL_SLOTS,
+                    (unsigned)SamplerWav::MAX_UPLOAD_WAV_BYTES,
+                    (unsigned)SamplerWav::MAX_SLOT_PCM_BYTES,
+                    (unsigned)SamplerWav::MAX_TOTAL_PCM_BYTES,
+                    (unsigned)totalUsedPcmBytes(),
+                    getConfiguredFxName(CONFIG_FX1_INDEX),
+                    getConfiguredFxName(CONFIG_FX2_INDEX),
+                    getConfiguredFxName(CONFIG_FX3_INDEX));
+                webSerial->sendValue(buf);
+                return true;
+            }
+
+            // Query loaded PCM16 sample counts for slots 0..11.
+            if (strcmp(cmd, "get-samples") == 0) {
+                char buf[192];
+                int pos = snprintf(buf, sizeof(buf), "%u", (unsigned)defaultSampleLen);
+                for (int i = 1; i < TOTAL_SAMPLE_PLAYERS && pos > 0 && (size_t)pos < sizeof(buf); ++i) {
+                    pos += snprintf(buf + pos, sizeof(buf) - (size_t)pos, ",%u",
+                                    (unsigned)players[i].getLength());
+                }
+                webSerial->sendValue(buf);
+                return true;
+            }
+
+            // Parse: delete-sample <slot 1-11>
+            if (strncmp(cmd, "delete-sample ", 14) == 0) {
+                int sampleId = -1;
+                if (sscanf(cmd + 14, "%d", &sampleId) != 1) {
+                    webSerial->sendValue("err:invalid_slot");
+                    return true;
+                }
+                if (sampleId == SamplerWav::LOCKED_SLOT) {
+                    webSerial->sendValue("err:slot_locked");
+                    return true;
+                }
+                if (sampleId < 1 || sampleId >= TOTAL_SAMPLE_PLAYERS) {
+                    webSerial->sendValue("err:invalid_slot");
+                    return true;
+                }
+                audioManager->stop();
+                bool ok = SamplePlayer::removeSample((uint8_t)sampleId);
+                audioManager->start();
+                webSerial->sendValue(ok ? "ok" : "err:flash_delete_failed");
+                return true;
+            }
+
+            // Parse: set-fx-param <slot 1-3> <param 0-3> <value 0-127>
+            if (strncmp(cmd, "set-fx-param ", 13) == 0) {
+                int slot = -1, param = -1, val = -1;
+                if (sscanf(cmd + 13, "%d %d %d", &slot, &param, &val) != 3 ||
+                    slot < 1 || slot > 3 || param < 0 || param > 3 || val < 0 || val > 127) {
+                    webSerial->sendValue("err:invalid_args");
+                    return true;
+                }
+                uint8_t cc = MotionRecorder::ccNumber((uint8_t)((slot - 1) * MotionRecorder::MCC_CCS_PER_BANK + param));
+                ccChangeCallback(0, cc, (uint8_t)val);
+                webSerial->sendValue("ok");
+                return true;
+            }
+
+            // Parse: reset-fx
+            if (strcmp(cmd, "reset-fx") == 0) {
+                audioManager->stop();
+                config.set(CONFIG_FX1_INDEX, SamplerRouting::defaultFxForSlot(CONFIG_FX1_INDEX));
+                config.set(CONFIG_FX2_INDEX, SamplerRouting::defaultFxForSlot(CONFIG_FX2_INDEX));
+                config.set(CONFIG_FX3_INDEX, SamplerRouting::defaultFxForSlot(CONFIG_FX3_INDEX));
+                config.save();
+                audioManager->start();
+                webSerial->sendValue("ok");
+                return true;
+            }
 
             // Parse: play-sample <sample-id>
             if (strncmp(cmd, "play-sample", 11) == 0) {
                 int sampleId = -1;
-                if (!sscanf(cmd + 11, "%d", &sampleId)) {
-                    printf("Usage: play-sample <sample-id 0-11>\n");
-                    return true;
-                }   
-
-                if (sampleId < 0 || sampleId > 11) {
-                    printf("Usage: play-sample <sample-id 0-11>\n");
+                if (cmd[11] != ' ' || sscanf(cmd + 12, "%d", &sampleId) != 1 ||
+                    sampleId < 0 || sampleId >= TOTAL_SAMPLE_PLAYERS) {
+                    printf("ERR play-sample code=invalid_slot msg=Usage: play-sample <sample-id 0-11>\n");
                     return true;
                 }
 
@@ -501,10 +503,9 @@ class SamplerApp : public AudioApp {
                 return true;
             }
 
-
-            // Parse: set-fx<fx-id> <fx-name>  
+            // Parse: set-fx<fx-id> <fx-name>
             if (strncmp(cmd, "set-fx", 6) == 0) {
-                uint8_t fxIndex = -1;
+                int8_t fxIndex = -1;
                 char fxId = cmd[6];
                 if (fxId == '1') {
                     fxIndex = CONFIG_FX1_INDEX;
@@ -513,89 +514,145 @@ class SamplerApp : public AudioApp {
                 } else if (fxId == '3') {
                     fxIndex = CONFIG_FX3_INDEX;
                 } else {
-                    printf("Usage: set-fx<fx-id> <fx-name>\n");
+                    printf("ERR set-fx code=invalid_slot msg=Usage: set-fx<1-3> <noop|delay|metalverb|rumble>\n");
+                    return true;
+                }
+
+                if (cmd[7] != ' ') {
+                    printf("ERR set-fx code=invalid_args msg=Usage: set-fx<1-3> <noop|delay|metalverb|rumble>\n");
                     return true;
                 }
 
                 const char* fxName = cmd + 8;
-                uint8_t newFx = -1;
-                if (strncmp(fxName, "noop", 4) == 0) {
-                    newFx = CONFIG_FX_NOOP;
-                } else if (strncmp(fxName, "delay", 5) == 0) {
-                    newFx = CONFIG_FX_DELAY;
-                } else if (strncmp(fxName, "metalverb", 9) == 0) {
-                    newFx = CONFIG_FX_METALVERB;
-                } else if (strncmp(fxName, "rumble", 6) == 0) {
-                    newFx = CONFIG_FX_RUMBLE;
-                } else {
-                    printf("No such fx found: %s\n", fxName);
+                int8_t newFx = SamplerRouting::fxFromName(fxName);
+                if (newFx < 0) {
+                    printf("ERR set-fx code=unknown_fx msg=No such fx found: %s\n", fxName);
                     return true;
                 }
 
-                // Stop the audio manager & save the config
-                // Once we start the audio manager, it will reload this app
-                // So it will load the fx from the config
+                // Stop the audio manager & save the config.
+                // Starting the audio manager reloads this app with the saved FX.
                 audioManager->stop();
                 config.set(fxIndex, newFx);
                 config.save();
                 audioManager->start();
+                printf("OK set-fx%c %s\n", fxId, SamplerRouting::fxName((uint8_t)newFx));
                 return true;
             }
 
             // Parse: get-fx<fx-id>
-            if (strncmp(cmd, "get-fx", 6) == 0) {
-                uint8_t fxIndex = -1;
+            if (strncmp(cmd, "get-fx", 6) == 0 && cmd[7] == '\0') {
+                int8_t fxIndex = -1;
                 char fxId = cmd[6];
                 if (fxId == '1') {
                     fxIndex = CONFIG_FX1_INDEX;
-                } else if (fxId == '2') {   
+                } else if (fxId == '2') {
                     fxIndex = CONFIG_FX2_INDEX;
                 } else if (fxId == '3') {
                     fxIndex = CONFIG_FX3_INDEX;
                 } else {
-                    printf("Usage: get-fx<fx-id>\n");
+                    printf("Usage: get-fx<1-3>\n");
                     return true;
                 }
 
-                uint8_t fxValue = config.get(fxIndex, CONFIG_FX_NOOP);
-                if (fxValue == CONFIG_FX_NOOP) {
-                    webSerial->sendValue("noop");
-                } else if (fxValue == CONFIG_FX_DELAY) {
-                    webSerial->sendValue("delay");
-                } else if (fxValue == CONFIG_FX_METALVERB) {
-                    webSerial->sendValue("metalverb");
-                } else if (fxValue == CONFIG_FX_RUMBLE) {
-                    webSerial->sendValue("rumble");
-                }
+                webSerial->sendValue(getConfiguredFxName((uint8_t)fxIndex));
                 return true;
             }
 
             // Parse: write-sample-base64 <sample-id> <original-size> <base64-length>
             if (strncmp(cmd, "write-sample-base64 ", 20) == 0) {
                 int sampleId = -1, originalSize = -1, base64Size = -1;
-                if (!sscanf(cmd + 20, "%d %d %d", &sampleId, &originalSize, &base64Size)) {
-                    printf("Usage: write-sample-base64 <sample-id 0-11> <original-size> <base64-length>\n");
-                    return false;
+                if (sscanf(cmd + 20, "%d %d %d", &sampleId, &originalSize, &base64Size) != 3) {
+                    printf("ERR upload slot=-1 code=invalid_args msg=Usage: write-sample-base64 <slot 1-11> <wav-bytes> <base64-length>\n");
+                    return true;
                 }
 
-                if (!(sampleId >= 0 && sampleId <= 11 && originalSize > 0 && base64Size > 0)) {
-                    printf("Usage: write-sample-base64 <sample-id 0-11> <original-size> <base64-length>\n");
-                    return false;
+                if (sampleId == SamplerWav::LOCKED_SLOT) {
+                    printf("ERR upload slot=0 code=slot_locked msg=Slot 0 (C) is the built-in kick and cannot be overwritten\n");
+                    return true;
                 }
 
-                bool accepted = webSerial->acceptBinary(originalSize, base64Size, [sampleId](uint8_t* data, int size) {
-                    if(SamplePlayer::saveSample(sampleId, data, size)) {
-                        printf("Sample %02d saved\n", sampleId);
-                    } else {
-                        printf("Failed to save sample %02d\n", sampleId);
-                    }
-                });
+                if (sampleId < 1 || sampleId >= TOTAL_SAMPLE_PLAYERS || originalSize <= 0 || base64Size <= 0) {
+                    printf("ERR upload slot=%d code=invalid_args msg=Slot must be 1..11 and sizes positive\n", sampleId);
+                    return true;
+                }
+
+                if ((size_t)originalSize > SamplerWav::MAX_UPLOAD_WAV_BYTES) {
+                    printf("ERR upload slot=%d code=%s msg=%s\n",
+                           sampleId,
+                           SamplerWav::errorCode(SamplerWav::Error::WAV_TOO_LARGE),
+                           SamplerWav::errorMessage(SamplerWav::Error::WAV_TOO_LARGE));
+                    return true;
+                }
+
+                if ((size_t)base64Size > SamplerWav::MAX_BASE64_BYTES) {
+                    printf("ERR upload slot=%d code=base64_too_large msg=Base64 payload exceeds 2097152 byte limit\n", sampleId);
+                    return true;
+                }
+
+                // Snapshot per-slot loaded PCM sizes BEFORE audio stops and PSRAM is freed.
+                pendingUpload = UploadResult{};
+                pendingUpload.slot = sampleId;
+                for (int i = 1; i < TOTAL_SAMPLE_PLAYERS; ++i) {
+                    pendingUpload.slotSizes[i] = players[i].getLoadedBytes();
+                }
+
+                bool accepted = webSerial->acceptBinary(
+                    originalSize,
+                    base64Size,
+                    [this, sampleId](uint8_t* data, int size) {
+                        SamplerWav::WavSlice slice;
+                        SamplerWav::Error wavErr = SamplerWav::parseUploadWav(data, (size_t)size, slice);
+                        if (wavErr != SamplerWav::Error::OK) {
+                            pendingUpload.wavError = wavErr;
+                            return;
+                        }
+                        SamplerWav::Error budgetErr = SamplerWav::checkTotalBudget(
+                            pendingUpload.slotSizes, (uint8_t)sampleId, slice.dataBytes);
+                        if (budgetErr != SamplerWav::Error::OK) {
+                            pendingUpload.wavError = budgetErr;
+                            return;
+                        }
+                        if (!SamplePlayer::saveSamplePcm((uint8_t)sampleId,
+                                                         data + slice.dataOffset,
+                                                         slice.dataBytes)) {
+                            pendingUpload.flashFailed = true;
+                            return;
+                        }
+                        pendingUpload.saved = true;
+                        pendingUpload.samples = slice.sampleCount;
+                        pendingUpload.bytes = slice.dataBytes;
+                    },
+                    [sampleId](const char* code, const char* msg) {
+                        printf("ERR upload slot=%d code=%s msg=%s\n", sampleId, code, msg);
+                    },
+                    [this]() {
+                        if (pendingUpload.saved) {
+                            printf("Sample %02d saved\n", pendingUpload.slot);
+                            printf("OK upload slot=%d samples=%u bytes=%u used_bytes=%u max_total_bytes=%u\n",
+                                   pendingUpload.slot,
+                                   (unsigned)pendingUpload.samples,
+                                   (unsigned)pendingUpload.bytes,
+                                   (unsigned)totalUsedPcmBytes(),
+                                   (unsigned)SamplerWav::MAX_TOTAL_PCM_BYTES);
+                        } else if (pendingUpload.flashFailed) {
+                            printf("Failed to save sample %02d\n", pendingUpload.slot);
+                            printf("ERR upload slot=%d code=flash_write_failed msg=Failed to write sample to flash\n",
+                                   pendingUpload.slot);
+                        } else {
+                            printf("ERR upload slot=%d code=%s msg=%s\n",
+                                   pendingUpload.slot,
+                                   SamplerWav::errorCode(pendingUpload.wavError),
+                                   SamplerWav::errorMessage(pendingUpload.wavError));
+                        }
+                    });
 
                 if (!accepted) {
-                    return false;
+                    return true;
                 }
 
-                printf("Ready to receive %d Base64 chars for sample %02d (original %d bytes)\n", base64Size, sampleId, originalSize);
+                printf("Ready to receive %d Base64 chars for sample %02d (original %d bytes)\n",
+                       base64Size, sampleId, originalSize);
                 return true;
             }
 

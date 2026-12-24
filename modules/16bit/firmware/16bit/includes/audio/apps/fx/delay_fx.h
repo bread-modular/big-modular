@@ -7,7 +7,7 @@ class DelayFX : public AudioFX {
 
 private:
     Delay delay{1000};
-    float parameterValues[4];
+    float parameterValues[4] = {};
 
 public:
     DelayFX() {
@@ -92,6 +92,6 @@ public:
     }
 
     virtual void setGate(bool gate) override {
-        // noop
+        (void)gate;
     }
 };
