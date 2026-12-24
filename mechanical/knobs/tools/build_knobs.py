@@ -5,10 +5,12 @@ All widths and styles share one blind bore. Its 20 teeth engage alternate groove
 of the 40-tooth knurl. The tips close in first, the round wall follows, then both
 stay parallel for the final 2 mm so the shaft can stop short of the roof.
 
-Each style folder gets all four widths, in print orientation (top on the bed,
-shaft opening up, pointer toward -Y). The plain knob has a paint pocket. The
-two-color STLs share coordinates for a multipart print. Glue-up and solid-pointer
-pairs are bedded separately for assembly after printing. The puller lies on its side.
+Each style folder gets all four widths, in print orientation. Plain and two-color
+knobs lie top down (shaft opening up, pointer toward -Y): the plain one has a paint
+pocket, the two-color STLs share coordinates for a multipart print. Glue-up and
+solid-pointer bodies stand on the open end (pointer up, toward +Y), because their
+pointer rises from the face; their cap / insert is a flat disc bedded on its own.
+The puller lies on its side.
 """
 
 import json
@@ -93,22 +95,19 @@ INLAY_LINES_MIN = 3      # whole first-layer lines across the pointer
 INLAY_AREA_MIN = 4.5     # mm2 of pointer on the bed, so the small island sticks
 INLAY_ROOF_MIN = 0.8     # solid roof left between the pointer and the bore: four layers
 
-# Glue-up: leave the grip's roof at its calibrated height above the bed. Only the face disc
-# adds height; its two integral keys enter blind sockets, not the shaft bore.
-CAP_T = 0.8             # shallow enough to see the body through the pointer window
-KEY_R = 0.9             # round key radius; same end radius on the longer key
-KEY_SPAN = 1.4          # centre distance of the longer key's round ends
-KEY_H = 1.0
-KEY_GAP = 0.20          # per side, slip fit
-KEY_END_GAP = 0.20      # space for glue; disc seats on the flat face, not the key tips
+# Glued two-part knobs: the pointer is a raised part of the body and fills the opening in a flat
+# disc, level with it. These bodies print with the shaft opening down, so the pointer and the
+# surface the disc sits on are ordinary top layers, not bridges.
+GLUED_H = 13.6           # body height without the cap: whole layers, so the disc surfaces print at size
+MARK_W = 1.4             # raised pointer: three printed lines
+DISC_GAP = 0.20          # per side, slip fit around the pointer and inside the rim
+DISC_T = 0.8             # cap and insert: four layers, either side up
+MARK_ROOF_MIN = 1.2      # solid roof left between the bore and the disc: six layers
 
-# Solid pointer: the grip stands on the rim and its integral spoke. Recess the background,
-# not the mark. Leave two layers of headroom above the disc for glue and slight bridge sag.
-FACE_RIM = 1.0          # flat ring on the bed, inside the top chamfer
-FACE_DEPTH = 1.2        # from the tip of the pointer to the hidden glue surface
-FACE_T = 0.8            # four layers, flat on either side
-FACE_GAP = 0.20         # lateral clearance at both the circular seat and the open notch
-SPOKE_TIP_Y = 0.5       # centre of rounded end; reaches slightly across centre on small knobs
+# Solid pointer: the insert drops into a recess and the pointer joins the rim around it
+FACE_RIM = 0.5           # flat ring inside the top chamfer
+RIM_WALL_MIN = 0.7       # rim at the recess floor, behind a flute
+SPOKE_TIP_Y = 0.5        # centre of the pointer's rounded inner end
 
 # Puller: spring tongs (tool frame: X across the legs, Y = width, Z0 = panel front)
 PULL_W = 10.0            # leg width = print height
@@ -134,8 +133,8 @@ SCREW_HEAD_R = 3.0       # M3 pan head on the rails (the standoff head radius is
 PRINT_PANEL_T = 2.0      # 3D-printed front panel
 
 
-def radius_at(size, z):
-    return (size['d_base'] - (size['d_base'] - size['d_top']) * z / KNOB_H) / 2
+def radius_at(size, z, height=KNOB_H):
+    return (size['d_base'] - (size['d_base'] - size['d_top']) * z / height) / 2
 
 
 def tooth():
@@ -197,18 +196,18 @@ def check_grip(body):
         assert sum(abs(d - tip) < 1e-4 for d in ds) == SPLINES, depth
 
 
-def shell(size):
+def shell(size, height=KNOB_H):
     rb, rt = size['d_base'] / 2, size['d_top'] / 2
-    prof = [(0, 0), (rb - BASE_CHAMFER, 0), (radius_at(size, BASE_CHAMFER), BASE_CHAMFER),
-            (radius_at(size, KNOB_H - TOP_CHAMFER), KNOB_H - TOP_CHAMFER), (rt - TOP_CHAMFER, KNOB_H), (0, KNOB_H)]
+    prof = [(0, 0), (rb - BASE_CHAMFER, 0), (radius_at(size, BASE_CHAMFER, height), BASE_CHAMFER),
+            (radius_at(size, height - TOP_CHAMFER, height), height - TOP_CHAMFER), (rt - TOP_CHAMFER, height), (0, height)]
     pts = [V(r, 0, z) for r, z in prof]
     body = Part.Face(Part.makePolygon(pts + pts[:1])).revolve(V(0, 0, 0), V(0, 0, 1), 360)
     # flutes follow the taper
-    axis = V(rt - rb, 0, KNOB_H)
+    axis = V(rt - rb, 0, height)
     axis.normalize()
     start = V(rb + FLUTE_R - size['flute_depth'], 0, 0) - axis * 2
     for k in range(size['flutes']):
-        cutter = Part.makeCylinder(FLUTE_R, KNOB_H + 4, start, axis)
+        cutter = Part.makeCylinder(FLUTE_R, height + 4, start, axis)
         cutter.rotate(V(0, 0, 0), V(0, 0, 1), (k + 0.5) * 360 / size['flutes'])
         body = body.cut(cutter)
     return body
@@ -232,19 +231,24 @@ def knob(size):
     return body
 
 
-def pointer_inlay(size):
-    """Second-colour pointer (knob frame): a bar with round ends in the top INLAY_DEPTH of the
-    knob, from INLAY_R0 out to INLAY_RIM short of the top chamfer, so the body closes around it
-    in every layer."""
-    z = KNOB_H - INLAY_DEPTH
+def pointer_bar(size, width, z, height):
+    """Bar with round ends (knob frame), closed on all sides. The ends turn about the same two
+    centres at any width, so a narrower bar has an even gap inside a wider one."""
     y0 = INLAY_R0 + INLAY_W / 2
     y1 = size['d_top'] / 2 - TOP_CHAMFER - INLAY_RIM - INLAY_W / 2
     assert y1 > y0, 'no room for the pointer'
-    inlay = Part.makeBox(INLAY_W, y1 - y0, INLAY_DEPTH, V(-INLAY_W / 2, y0, z))
+    bar = Part.makeBox(width, y1 - y0, height, V(-width / 2, y0, z))
     for y in (y0, y1):
-        inlay = inlay.fuse(Part.makeCylinder(INLAY_W / 2, INLAY_DEPTH, V(0, y, z)))
-    inlay = inlay.removeSplitter()
-    assert inlay.isValid() and len(inlay.Solids) == 1, 'pointer inlay must be one valid solid'
+        bar = bar.fuse(Part.makeCylinder(width / 2, height, V(0, y, z)))
+    bar = bar.removeSplitter()
+    assert bar.isValid() and len(bar.Solids) == 1, 'pointer must be one valid solid'
+    return bar
+
+
+def pointer_inlay(size):
+    """Second-colour pointer (knob frame) in the top INLAY_DEPTH of the knob, from INLAY_R0 out to
+    INLAY_RIM short of the top chamfer, so the body closes around it in every layer."""
+    inlay = pointer_bar(size, INLAY_W, KNOB_H - INLAY_DEPTH, INLAY_DEPTH)
     assert math.isclose(inlay.common(shell(size)).Volume, inlay.Volume, abs_tol=1e-6), 'pointer inlay must be inside the knob'
     return inlay
 
@@ -548,100 +552,68 @@ def space(size, pot_top):
     return rnd(out)
 
 
-def cap_keys(radius, clearance, depth):
-    """Round and oblong keys at the top of the grip. Enlarge the same profiles for the sockets."""
-    x, y = radius - 1.8, -0.6
-    r = KEY_R + clearance
-    z = KNOB_H - depth
-    pin = Part.makeCylinder(r, depth, V(-x, y, z))
-    long = Part.makeBox(2 * r, KEY_SPAN, depth, V(x - r, y - KEY_SPAN / 2, z))
-    for end in (-1, 1):
-        long = long.fuse(Part.makeCylinder(r, depth, V(x, y + end * KEY_SPAN / 2, z)))
-    return [pin, long.removeSplitter()]
-
-
-def export_pair(folder, base, body, accent, label, offset):
-    """Bed both parts independently. Offset is the accent's face height relative to the grip."""
+def export_pair(folder, base, body, disc, label):
+    """Bed both parts as modelled: body on its open end with the pointer up, disc flat."""
     check_grip(body)
+    assert MARK_W >= 3 * LINE_W and DISC_GAP > 0 and DISC_T >= 4 * LAYER_H
+    for height in (GLUED_H, DISC_T):
+        assert math.isclose(height / LAYER_H, round(height / LAYER_H), abs_tol=1e-6), 'must be whole layers'
+    # The disc touches the body without cutting into it, and fits only one way round.
+    assert body.common(disc).Volume < 1e-6 and len(body.fuse(disc).Solids) == 1, base
+    assert math.isclose(body.BoundBox.ZMax, disc.BoundBox.ZMax, abs_tol=1e-6), 'pointer and disc must be level'
+    backwards = disc.copy()
+    backwards.rotate(V(), V(0, 0, 1), 180)
+    assert body.common(backwards).Volume > 1, 'the pointer should reject a backwards disc'
     parts = {}
-    for suffix, part, dz in (('body', body, 0), (label, accent, offset)):
-        bed = to_print(part)
-        bed.translate(V(0, 0, dz))
-        assert abs(bed.BoundBox.ZMin) < 1e-5, 'each part must sit flat on the bed'
+    for suffix, part in (('body', body), (label, disc)):
+        assert part.isValid() and len(part.Solids) == 1 and part.Volume > 0, (base, suffix)
+        bed = part.copy()
+        bed.translate(V(0, 0, -part.BoundBox.ZMin))
+        assert abs(bed.BoundBox.ZMin) < 1e-6, 'each part must sit flat on the bed'
         name = f'{base}-{suffix}'
         parts[name] = {'volume_mm3': round(part.Volume, 2), 'facets': export(bed, folder, name)}
     return parts
 
 
 def build_glue_up(key, size):
-    """Two single-colour jobs. Make and check the joint in assembly coordinates, then bed each part."""
+    """Flat cap with a pointer-shaped hole; the body's raised pointer fills it."""
     radius = size['d_top'] / 2 - TOP_CHAMFER
-    depth = KEY_H + KEY_END_GAP
-    roof = KNOB_H - depth - BORE_DEPTH
-    assert roof >= INLAY_ROOF_MIN - 1e-6 and KEY_GAP > 0 and KEY_END_GAP > 0
-    assert 3 * LAYER_H <= CAP_T <= INLAY_DEPTH and 2 * KEY_R >= 3 * LINE_W
-    keys = cap_keys(radius, 0, KEY_H)
-    sockets = cap_keys(radius, KEY_GAP, depth)
-    blank = shell(size).cut(bore())
-    body = blank.cut(sockets).removeSplitter()
-    # The same rounded pointer as the AMS part, but a through-window, not a third print.
-    window = pointer_inlay(size)
-    window.translate(V(0, 0, CAP_T))
-    disc = Part.makeCylinder(radius, CAP_T, V(0, 0, KNOB_H)).cut(window)
-    cap = disc.fuse(keys).removeSplitter()
-    for part in (body, cap):
-        assert part.isValid() and len(part.Solids) == 1 and part.Volume > 0, key
-    # The flat mates all the way around the window. No pocket can break into it, the bore or the side.
-    landing = disc.Volume / CAP_T
-    for pin, pocket in zip(keys, sockets):
-        assert math.isclose(pin.common(pocket).Volume, pin.Volume, abs_tol=1e-6)
-        assert math.isclose(pocket.common(blank).Volume, pocket.Volume, abs_tol=1e-6)
-        assert pocket.distToShape(window)[0] >= 0.4, 'socket too close to the pointer'
-        landing -= pocket.Volume / depth
-    assert landing > 35 and body.common(cap).Volume < 1e-6, key
-    assert len(body.fuse(cap).Solids) == 1, 'cap must sit on the body'
-    reversed_cap = cap.copy()
-    reversed_cap.rotate(V(), V(0, 0, 1), 180)
-    assert body.common(reversed_cap).Volume > 1, 'keys should reject a backwards cap'
+    mark = pointer_bar(size, MARK_W, GLUED_H, DISC_T)
+    hole = pointer_bar(size, MARK_W + 2 * DISC_GAP, GLUED_H, DISC_T)
+    body = shell(size, GLUED_H).cut(bore()).fuse(mark).removeSplitter()
+    cap = Part.makeCylinder(radius, DISC_T, V(0, 0, GLUED_H)).cut(hole).removeSplitter()
+    assert math.isclose(cap.distToShape(mark)[0], DISC_GAP, abs_tol=1e-6), key
 
-    parts = export_pair('glue-up', f'{NAME}-{key}', body, cap, 'cap', CAP_T)
-    return {'height_mm': KNOB_H + CAP_T, 'disc_d_mm': 2 * radius,
-            'landing_mm2': round(landing, 2), 'min_roof_mm': round(roof, 2), 'parts': parts}
+    parts = export_pair('glue-up', f'{NAME}-{key}', body, cap, 'cap')
+    return {'height_mm': round(GLUED_H + DISC_T, 2), 'disc_d_mm': round(2 * radius, 2),
+            'landing_mm2': round(cap.Volume / DISC_T, 2), 'min_roof_mm': round(GLUED_H - BORE_DEPTH, 2), 'parts': parts}
 
 
 def build_solid_pointer(key, size):
-    """Cut the background out of the grip, then print it as a flat, slip-fit insert."""
+    """Recess the background, not the pointer, and fill it with a flat notched insert."""
     seat_r = size['d_top'] / 2 - TOP_CHAMFER - FACE_RIM
-    floor = KNOB_H - FACE_DEPTH
-    proud = FACE_DEPTH - FACE_T
-    assert floor - BORE_DEPTH >= INLAY_ROOF_MIN - 1e-6 and proud >= LAYER_H
-    assert FACE_T >= 4 * LAYER_H and FACE_GAP > 0 and FACE_RIM >= 2 * FIRST_LAYER_LINE_W
-    assert INLAY_W >= INLAY_LINES_MIN * FIRST_LAYER_LINE_W
+    floor = GLUED_H - DISC_T
+    rim = radius_at(size, floor, GLUED_H) - size['flute_depth'] - seat_r
+    assert floor - BORE_DEPTH >= MARK_ROOF_MIN - 1e-6 and rim >= RIM_WALL_MIN, (key, rim)
 
-    def background(gap, height):
+    def background(gap):
         # The notch opens to the edge. Offset the arc and both straight sides as well as the OD.
-        r = INLAY_W / 2 + gap
-        disc = Part.makeCylinder(seat_r - gap, height, V(0, 0, floor))
-        end = Part.makeCylinder(r, height, V(0, SPOKE_TIP_Y, floor))
-        slot = Part.makeBox(2 * r, seat_r, height, V(-r, SPOKE_TIP_Y, floor))
+        r = MARK_W / 2 + gap
+        disc = Part.makeCylinder(seat_r - gap, DISC_T, V(0, 0, floor))
+        end = Part.makeCylinder(r, DISC_T, V(0, SPOKE_TIP_Y, floor))
+        slot = Part.makeBox(2 * r, seat_r, DISC_T, V(-r, SPOKE_TIP_Y, floor))
         notch = slot.fuse(end)
         return disc.cut(notch).removeSplitter(), notch
 
-    seat, spoke = background(0, FACE_DEPTH)
-    insert, _ = background(FACE_GAP, FACE_T)
-    body = shell(size).cut(bore()).cut(seat).removeSplitter()
-    for part in (body, insert):
-        assert part.isValid() and len(part.Solids) == 1 and part.Volume > 0, key
+    seat, spoke = background(0)
+    insert, _ = background(DISC_GAP)
+    body = shell(size, GLUED_H).cut(bore()).cut(seat).removeSplitter()
     assert math.isclose(insert.common(seat).Volume, insert.Volume, abs_tol=1e-6)
-    assert body.common(insert).Volume < 1e-6 and len(body.fuse(insert).Solids) == 1
-    # The mark is solid all the way from the seat floor to the bed, joined to the rim.
-    assert math.isclose(body.common(spoke).Volume, spoke.Volume, abs_tol=1e-6)
-    assert insert.distToShape(spoke)[0] >= FACE_GAP - 1e-6
+    assert insert.distToShape(spoke)[0] >= DISC_GAP - 1e-6
 
-    parts = export_pair('solid-pointer', f'{NAME}-{key}-solid', body, insert, 'insert', -proud)
-    return {'height_mm': KNOB_H, 'insert_d_mm': round(2 * (seat_r - FACE_GAP), 2),
-            'pointer_above_insert_mm': round(proud, 2), 'min_roof_mm': round(floor - BORE_DEPTH, 2),
-            'landing_mm2': round(insert.Volume / FACE_T, 2), 'parts': parts}
+    parts = export_pair('solid-pointer', f'{NAME}-{key}-solid', body, insert, 'insert')
+    return {'height_mm': GLUED_H, 'insert_d_mm': round(2 * (seat_r - DISC_GAP), 2), 'rim_wall_mm': round(rim, 2),
+            'min_roof_mm': round(floor - BORE_DEPTH, 2), 'landing_mm2': round(insert.Volume / DISC_T, 2), 'parts': parts}
 
 
 def build(key, size, pot, pot_top):

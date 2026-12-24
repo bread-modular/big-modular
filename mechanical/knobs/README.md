@@ -22,11 +22,11 @@ designs, use both files in the **same cell**.
 
 ## Print and install
 
-- Print at 100% scale, top face down and shaft opening up as supplied. Use a 0.4 mm nozzle,
-  0.20 mm layers including the first, four walls and no supports. PLA or PETG. For the glued
-  designs, print the matching part separately in a contrasting colour, without a brim.
-- In the slicer preview the 20 teeth should show as bumps on the bore wall 2–8 mm above the
-  bed. If missing, check hole compensation and small-feature filtering. Try one before a batch:
+- Print at 100% scale, in the orientation supplied: plain and two-color with the shaft opening
+  up, **glue-up and solid-pointer bodies with the shaft opening down**. Use a 0.4 mm nozzle,
+  0.20 mm layers including the first, four walls and no supports. PLA or PETG.
+- In the slicer preview the 20 teeth should show as bumps on the bore wall, 2–8 mm above the
+  bed (5.5–11.5 mm for the glue-up and solid-pointer bodies). If missing, check hole compensation and small-feature filtering. Try one before a batch:
   thinner walls and different print settings can change how firmly the knob grips.
 - **Plain:** fill the closed pointer pocket with a paint pen and wipe the face before it dries.
   The pocket is 1.6 mm wide and 0.6 mm deep, with 1.4 mm of plastic left above the bore.
@@ -43,45 +43,38 @@ stops 1 mm short of the edge and occupies only the first five 0.20 mm layers. No
 
 ## Glue-up
 
-The window in the cap reveals the body colour as a recessed pointer. Use the matching body
-with locating sockets, not the plain knob. [All four widths](renders/knob-glue-up-widths.png).
+A flat cap with a pointer-shaped hole. The raised pointer on the body fills the hole, level with
+the cap, and lines it up. [All four widths](renders/knob-glue-up-widths.png).
 
-![Slim body, cap underside and assembled knob](renders/knob-glue-up.png)
+![Slim body with raised pointer, cap and assembled knob](renders/knob-glue-up.png)
 
-1. **Print one pair first**, as exported, 100% scale. The body has its shaft hole up; the cap
-   has its two keys up. Use a 0.4 mm nozzle, 0.20 mm layers including the first, four walls,
-   35% infill, no supports or brim. Let the cap cool before lifting it. For batches, group
-   bodies on one plate and caps on another. Clear the previous colour before starting the next plate.
-2. **Dry-fit off the pot.** Match round to round and oblong to oblong. The cap should sit flat
-   with its edge centred on the body's flat face. If tight, check for first-layer flare at the
-   socket mouths or a strand across a socket before forcing anything. Don't scale the body to fit.
-3. **Glue off the pot.** Put a speck of adhesive suitable for the two plastics on the side of
-   each key with a toothpick. Keep the pointer slot, rim and shaft bore clean. Press flat, centre
-   the cap, let it cure fully, then install with the pointer aligned as for the other knobs.
-
-The cap adds 0.8 mm (**14.3 mm assembled**). Its 1 mm keys have 0.20 mm clearance on each side
-and at the ends. At least 0.8 mm of plastic separates the sockets from the bore.
+The cap adds 0.8 mm (**14.4 mm assembled**). The pointer is 1.4 mm wide in a 1.8 mm hole.
 
 ## Solid pointer
 
-For a bright mark on a dark face, the raised pointer is part of the light-coloured body, level
-with its rim. The contrasting background is a flat notched insert. The pointer is 1.8 mm wide
-and sits 0.4 mm above the insert before glue. [All four widths](renders/knob-solid-pointer-widths.png).
+The pointer and a thin rim are part of the body; a flat notched insert fills the background,
+level with both. [All four widths](renders/knob-solid-pointer-widths.png).
 
-![Body with integral pointer, notched disc and assembled slim knob](renders/knob-solid-pointer.png)
+![Body with slim pointer and rim, notched insert and assembled slim knob](renders/knob-solid-pointer.png)
 
-1. **Print one pair** of the same width, separately at 100%. Leave the body pointer-down,
-   shaft opening up, and the disc flat as exported. Use a 0.4 mm nozzle, 0.20 mm layers including
-   the first, four walls, 35% infill, no supports or brim. The insert takes just four layers.
-2. **Dry-fit off the pot.** Lower the disc into the rim with the notch around the pointer.
-   The bed side can face out to match the rim texture. Use a tab of low-tack tape to handle it.
-   Check that the disc sits flat below the pointer. If it rocks, inspect the hidden seat for
-   sagging bridge strands or first-layer flare. Trim stray strands rather than forcing the disc.
-3. **Glue** with a tiny dab of plastic-compatible adhesive on the seat away from the pointer
-   and rim. Keep the film thin, press flat and let it cure before mounting.
+Overall height is 13.6 mm. The pointer is 1.4 mm wide, the flat rim 0.5 mm, and the 0.8 mm insert
+sits in a recess of the same depth with 1.3 mm of roof left above the bore.
 
-Overall height is 13.5 mm. The 0.8 mm disc fits a 1.2 mm deep seat with 0.20 mm clearance
-around the disc and notch. At least 0.8 mm of roof remains above the bore.
+## Print and glue the two-part knobs
+
+1. **Print one pair** of the same width first, each part in its own colour, as exported: body
+   standing on its open end, cap or insert flat. 35% infill, no supports. Use the **Arachne**
+   wall generator: it prints the thin rim as one clean line. The slimmest body stands on a
+   narrow ring; if it comes loose, add an outer brim.
+2. **Dry-fit off the pot.** The disc goes on one way round, either side up, with 0.20 mm clearance
+   on each side. It should sit flat and level with the pointer. If it is tight, trim first-layer
+   flare off the disc instead of forcing it.
+3. **Glue** with a very thin film, away from the pointer and the edge: a thick one lifts the disc
+   above the pointer. Press flat and let it cure before mounting.
+
+These bodies are 13.6 mm tall instead of 13.5 so that every face lands on a whole 0.20 mm layer.
+The bore is the same, but it prints the other way up from the plain knob; check the grip on the
+first one. Not test-printed yet.
 
 ## Shared grip and dimensions
 
@@ -98,12 +91,13 @@ measured from the open end. The teeth close in progressively; the round wall nar
 
 The shaft model is the Song Huei R0904N type KQ, Ø5.9–6.0 mm, with 40 grooves over the last
 7 mm. The 20 teeth engage alternate grooves. Groove depth is assumed to be 0.2 mm, not
-measured. The 11.5 mm bore leaves a 2.0 mm roof before the face details are cut.
+measured. The 11.5 mm bore leaves a 2.0 mm roof before the face details are cut (2.1 mm in the two-part bodies).
 
 | mm | `wide` | `slim` | `slimmer` | `slimmest` |
 |---|---|---|---|---|
 | Base / top diameter | 16.0 / 15.0 | 13.0 / 12.2 | 11.5 / 10.8 | 10.0 / 9.4 |
-| Body height | 13.5 | 13.5 | 13.5 | 13.5 |
+| Body height, plain and two-color | 13.5 | 13.5 | 13.5 | 13.5 |
+| Body height, glue-up (without cap) and solid pointer | 13.6 | 13.6 | 13.6 | 13.6 |
 | Flutes (depth) | 20 (0.4) | 16 (0.3) | 14 (0.25) | 12 (0.2) |
 | Plain pointer pocket, off the centre | 0.7 to 6.1 | 0.7 to 4.7 | 0.7 to 4.0 | 0.7 to 3.3 |
 | Solid wall between the bore and a flute, minimum | 4.07 | 2.76 | 2.10 | 1.44 |
@@ -133,7 +127,8 @@ Previews on the panel: `knob-panel.png`, `knob-slim-panel.png`, `knob-slimmer-pa
 Heights follow the shaft the user measured (2026-11-10): 18 mm above the pot body top and about
 13 mm above the panel front. The script stretches the RV09 proxy's shaft from 16 to 18 mm (tip
 24.8 mm above the carrier with the nominal 6.8 mm body) and asserts that both panels then land
-within 0.3 mm of the 13 mm. The table excludes the glue-up cap and assumes the shaft tip reaches the bore
+within 0.3 mm of the 13 mm. The table is for the 13.5 mm plain knob (the glue-up is 0.9 mm and the
+solid pointer 0.1 mm taller) and assumes the shaft tip reaches the bore
 roof; on a shaft exactly 13 mm proud the gap under the knob is then 1.5 mm. A knob that seats
 earlier sits higher. The proxy model (`tools/reference/RV09_proxy.step`, a copy of the modules' pot
 model) is unchanged and still 2 mm short.
@@ -183,8 +178,9 @@ keep the two-color STL pair aligned, `KNOB_3MF=1` on a full build also writes on
 multipart file per width in `research/`, without adding anything to the print folders.
 
 The generator checks five bore sections in each body, the shell thickness, the pointer and
-cap joints, mesh solidity, shaft and panel clearances and the puller on each width. All four
-plain STLs match the approved files byte for byte. All 16 body meshes have identical internal
-bore triangles. An OrcaSlicer strict-mode check (0.4 mm nozzle, 0.20 mm layers, four walls)
-retained 20 teeth on all 30 toothed layers in each of the 16 bodies. This verifies geometry,
-not physical seating force on each print.
+disc joints (level tops, clearance, one way round), mesh solidity, shaft and panel clearances and
+the puller on each width. All four plain STLs match the approved files byte for byte, and all 16
+body meshes have the same bore. An OrcaSlicer check (generic 0.4 mm nozzle, 0.20 mm layers, four
+walls, classic and Arachne) kept 20 teeth on every full toothed layer of the eight two-part bodies,
+and all 16 two-part STLs sliced without warnings. This verifies geometry, not physical seating
+force on each print.
