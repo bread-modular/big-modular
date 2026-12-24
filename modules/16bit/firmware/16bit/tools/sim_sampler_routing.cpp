@@ -201,15 +201,18 @@ static void testKeyMappingAndSplitOutputs() {
 }
 
 // 2. Zero crossfeed across ALL FX combinations (including RumbleFX, DelayFX,
-//    MetalVerbFX) and full drive/filters/resonance.
+//    MetalVerbFX, FreqShiftFX) and full drive/filters/resonance.
 static void testZeroCrossfeedWithAllFx() {
-    printf("  [2] Zero crossfeed across all FX (Delay, MetalVerb, Rumble) + drive/filters\n");
+    printf("  [2] Zero crossfeed across all FX (Delay, MetalVerb, Rumble, FreqShift) + drive/filters\n");
     AudioManager mgr(SR);
     const uint8_t fxCombos[][3] = {
         {CONFIG_FX_RUMBLE, CONFIG_FX_METALVERB, CONFIG_FX_DELAY},
         {CONFIG_FX_DELAY, CONFIG_FX_RUMBLE, CONFIG_FX_RUMBLE},
         {CONFIG_FX_METALVERB, CONFIG_FX_DELAY, CONFIG_FX_METALVERB},
         {CONFIG_FX_RUMBLE, CONFIG_FX_RUMBLE, CONFIG_FX_RUMBLE},
+        {CONFIG_FX_FREQSHIFT, CONFIG_FX_METALVERB, CONFIG_FX_FREQSHIFT},
+        {CONFIG_FX_RUMBLE, CONFIG_FX_FREQSHIFT, CONFIG_FX_DELAY},
+        {CONFIG_FX_FREQSHIFT, CONFIG_FX_FREQSHIFT, CONFIG_FX_FREQSHIFT},
     };
 
     for (size_t c = 0; c < sizeof(fxCombos) / sizeof(fxCombos[0]); ++c) {
@@ -302,10 +305,17 @@ static void testMccFxControlAndIsolation() {
     CHECK(SamplerRouting::defaultFxForSlot(CONFIG_FX1_INDEX) == CONFIG_FX_NOOP, "FX1 default should be noop");
     CHECK(SamplerRouting::defaultFxForSlot(CONFIG_FX2_INDEX) == CONFIG_FX_METALVERB, "FX2 default should be metalverb");
     CHECK(SamplerRouting::defaultFxForSlot(CONFIG_FX3_INDEX) == CONFIG_FX_NOOP, "FX3 default should be noop");
+    CHECK(CONFIG_FX_NOOP == 0 && CONFIG_FX_DELAY == 1 && CONFIG_FX_METALVERB == 2 &&
+          CONFIG_FX_RUMBLE == 3 && CONFIG_FX_FREQSHIFT == 4,
+          "FX config IDs changed (breaks existing /sampler_config.dat)");
     CHECK(SamplerRouting::fxFromName("noop") == CONFIG_FX_NOOP, "fxFromName noop");
     CHECK(SamplerRouting::fxFromName("delay") == CONFIG_FX_DELAY, "fxFromName delay");
     CHECK(SamplerRouting::fxFromName("metalverb") == CONFIG_FX_METALVERB, "fxFromName metalverb");
     CHECK(SamplerRouting::fxFromName("rumble\r\n") == CONFIG_FX_RUMBLE, "fxFromName rumble with CRLF");
+    CHECK(SamplerRouting::fxFromName("freqshift") == CONFIG_FX_FREQSHIFT, "fxFromName freqshift");
+    CHECK(SamplerRouting::fxFromName("freqshift\r\n") == CONFIG_FX_FREQSHIFT, "fxFromName freqshift with CRLF");
+    CHECK(strcmp(SamplerRouting::fxName(CONFIG_FX_FREQSHIFT), "freqshift") == 0, "fxName freqshift");
+    CHECK(SamplerRouting::fxFromName("freqshift2") < 0, "fxFromName rejects freqshift prefix garbage");
     CHECK(SamplerRouting::fxFromName("delay2") < 0, "fxFromName rejects prefix garbage");
     CHECK(SamplerRouting::fxFromName("") < 0, "fxFromName rejects empty");
 
@@ -392,6 +402,97 @@ static void testMccFxControlAndIsolation() {
         }
         CHECK(maxR > 0.05f, "Bank C RumbleFX did not fire on Group B onset (maxR=%.5f)", maxR);
         CHECK(maxL == 0.0f, "Bank C RumbleFX bled to Out 1 (maxL=%.9f)", maxL);
+    }
+
+    // 4d. Simultaneous opposite-direction FreqShiftFX on FX1 (Bank A -> Out 1 UP)
+    //     and FX3 (Bank C -> Out 2 DOWN) with zero crossfeed and exact spectral isolation.
+    {
+        PSRAM::getInstance()->freeall();
+        SamplerRouting r;
+        r.init(&mgr, 120, CONFIG_FX_FREQSHIFT, CONFIG_FX_NOOP, CONFIG_FX_FREQSHIFT);
+        r.applyP1(KNOB_P12_ADC_ZERO);
+        r.applyP2(KNOB_P12_ADC_ZERO);
+        r.applyP3(0);
+        r.applyP4(0);
+
+        // Bank A (FX1 -> Out 1): shift UP (~+470 Hz), 100% wet, 0% feedback
+        CHECK(r.applyFxCc(20, 95), "CC20 FX1 Shift UP");
+        CHECK(r.applyFxCc(21, 64), "CC21 FX1 Fine 0");
+        CHECK(r.applyFxCc(22, 127), "CC22 FX1 Wet 100%%");
+        CHECK(r.applyFxCc(23, 0), "CC23 FX1 Feedback 0%%");
+
+        // Bank C (FX3 -> Out 2): shift DOWN (~-470 Hz), 100% wet, 0% feedback
+        CHECK(r.applyFxCc(85, 32), "CC85 FX3 Shift DOWN");
+        CHECK(r.applyFxCc(86, 64), "CC86 FX3 Fine 0");
+        CHECK(r.applyFxCc(87, 127), "CC87 FX3 Wet 100%%");
+        CHECK(r.applyFxCc(88, 0), "CC88 FX3 Feedback 0%%");
+
+        double shiftA = (double)FreqShiftFX::coarseShiftHz(95.0f / 127.0f);
+        double shiftB = (double)FreqShiftFX::coarseShiftHz(32.0f / 127.0f);
+        CHECK(shiftA > 400.0 && shiftB < -400.0, "expected opposite shifts (%.1f, %.1f)", shiftA, shiftB);
+
+        const int N = 20000;
+        const int settle = 6000;
+        std::vector<float> bufL(N), bufR(N);
+        for (int i = 0; i < N; ++i) {
+            float toneA = 0.6f * sinf(2.0f * (float)M_PI * 1000.0f * i / SR);
+            float toneB = 0.6f * sinf(2.0f * (float)M_PI * 1200.0f * i / SR);
+            r.process(toneA, i == 0, toneB, i == 0, bufL[i], bufR[i]);
+        }
+
+        auto measureTone = [&](const std::vector<float>& buf, double fHz) {
+            double re = 0.0, im = 0.0, wSum = 0.0;
+            int len = N - settle;
+            for (int i = 0; i < len; ++i) {
+                double w = 0.5 * (1.0 - cos(2.0 * M_PI * i / (len - 1)));
+                double ang = 2.0 * M_PI * fHz * (settle + i) / SR;
+                re += buf[settle + i] * w * cos(ang);
+                im -= buf[settle + i] * w * sin(ang);
+                wSum += w;
+            }
+            return 2.0 * hypot(re, im) / wSum;
+        };
+
+        // Out 1 has 1000 + shiftA (~1470 Hz), rejects image 1000 - shiftA, zero leak from Out 2 (1200 + shiftB).
+        double out1Des = measureTone(bufL, 1000.0 + shiftA);
+        double out1Img = measureTone(bufL, 1000.0 - shiftA);
+        double out1LeakB = measureTone(bufL, 1200.0 + shiftB);
+        CHECK(out1Des > 0.55, "Out 1 FX1 shifted-up tone missing (%.4f)", out1Des);
+        CHECK(20.0 * log10(fmax(out1Img, 1e-12) / out1Des) < -60.0,
+              "Out 1 FX1 image rejection too weak (%.2f dB)", 20.0 * log10(fmax(out1Img, 1e-12) / out1Des));
+        CHECK(out1LeakB < 1.0e-5, "Out 2 FreqShift leaked into Out 1 (%.6e)", out1LeakB);
+
+        // Out 2 has 1200 + shiftB (~730 Hz), rejects image 1200 - shiftB, zero leak from Out 1 (1000 + shiftA).
+        double out2Des = measureTone(bufR, 1200.0 + shiftB);
+        double out2Img = measureTone(bufR, 1200.0 - shiftB);
+        double out2LeakA = measureTone(bufR, 1000.0 + shiftA);
+        CHECK(out2Des > 0.58 && out2Des < 0.62, "Out 2 FX3 shifted-down tone amplitude mismatch (%.4f)", out2Des);
+        CHECK(20.0 * log10(fmax(out2Img, 1e-12) / out2Des) < -60.0,
+              "Out 2 FX3 image rejection too weak (%.2f dB)", 20.0 * log10(fmax(out2Img, 1e-12) / out2Des));
+        CHECK(out2LeakA < 1.0e-5, "Out 1 FreqShift leaked into Out 2 (%.6e)", out2LeakA);
+    }
+
+    // 4e. FX2 (Bank B CC27..30) FreqShiftFX shifts Group A on Out 1 ONLY, zero bleed to Out 2.
+    {
+        PSRAM::getInstance()->freeall();
+        SamplerRouting r;
+        r.init(&mgr, 120, CONFIG_FX_NOOP, CONFIG_FX_FREQSHIFT, CONFIG_FX_NOOP);
+        r.applyP1(KNOB_P12_ADC_ZERO);
+        r.applyP2(KNOB_P12_ADC_ZERO);
+        r.applyP3(0);
+        r.applyP4(0);
+        CHECK(r.applyFxCc(27, 96), "CC27 FX2 Shift UP");
+        CHECK(r.applyFxCc(29, 127), "CC29 FX2 Wet 100%%");
+        float maxL = 0.0f, maxR = 0.0f;
+        for (int i = 0; i < 4096; ++i) {
+            float sig = 0.5f * sinf(2.0f * (float)M_PI * 600.0f * i / SR);
+            float outL = 0.0f, outR = 0.0f;
+            r.process(sig, i == 0, 0.0f, false, outL, outR);
+            maxL = fmaxf(maxL, fabsf(outL));
+            maxR = fmaxf(maxR, fabsf(outR));
+        }
+        CHECK(maxL > 0.4f, "Bank B FX2 FreqShift silent on Out 1");
+        CHECK(maxR == 0.0f, "Bank B FX2 FreqShift bled to Out 2 (%.9f)", maxR);
     }
 }
 
