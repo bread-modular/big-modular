@@ -5,6 +5,14 @@ Module paths are module-relative.
 
 ## Current state
 
+- **fxrack 0.2.0 (2026-12-24, uncommitted, built for S3 and ES1; not bench-tested yet)**: `firmware/fxrack/`;
+  `firmware/README.md` section fxrack. Replaced the right-channel short comb resonator (CC 22/23) with the
+  true SSB frequency shifter ported from 16bit `freqshift_fx.h` (`main/src/audio/bm_freq_shift.c`): CC 22 =
+  bipolar shift (-2000..+2000 Hz, signed quadratic, center deadzone CC 62..65 = 0 Hz), CC 23 = feedback
+  (0..0.85 internal, DC-blocked + soft-limited), no fine tune, fixed full wet (clean pass-through at 0 Hz +
+  0 % feedback). Host tests (ASan + UBSan) pass (-67.97 dB worst image rejection across 50 Hz..16 kHz); S3
+  (`p`) and ES1 (`p`) build with 0 warnings (`0x462f0` bytes). Open: bench test by ear (and ES1 codec start
+  sequence still applies on ES1).
 - **tessera 0.3.0 (2026-12-24, uncommitted, built for S3 and ES1; not bench-tested yet)**: `firmware/tessera/`, `firmware/mcc/tessera_mcc/`;
   `firmware/README.md` section tessera. User wants something like the Torso S-4 with one MCC and the 32bit, MODE kept as the
   motion recorder, and a filter as on CPX4. It replaces an earlier granular firmware whose sound the user disliked

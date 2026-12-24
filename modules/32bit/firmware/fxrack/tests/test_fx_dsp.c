@@ -11,10 +11,15 @@
 #include "audio/bm_all_pass_filter.h"
 #include "audio/bm_classic_reverb.h"
 #include "audio/bm_comb_filter.h"
+#include "audio/bm_freq_shift.h"
 #include "audio/bm_hall_reverb.h"
 #include "bm_audio.h"
 #include "bm_midi.h"
 #include "lib/bm_motion_recorder.h"
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 static int failures = 0;
 
@@ -185,6 +190,180 @@ static void test_hall_reverb(void) {
     printf("hall 20 s, 20 s of full-scale noise: peak %.3f\n", peak);
     CHECK(finite && peak <= 1.0f, "hall noise peak %.3f", peak);
     bm_hall_reverb_destroy(&r);
+}
+
+// Windowed single-frequency DFT amplitude (Hann window, coherent scaling).
+static double tone_amp(const float *buf, int n, int start, double freq_hz, double sr) {
+    int count = n - start;
+    double re = 0.0, im = 0.0, w_sum = 0.0;
+    const double two_pi = 2.0 * M_PI;
+    for (int i = 0; i < count; i++) {
+        double w = 0.5 * (1.0 - cos(two_pi * (double)i / (double)(count - 1)));
+        double ang = two_pi * freq_hz * (double)(start + i) / sr;
+        double x = (double)buf[start + i] * w;
+        re += x * cos(ang);
+        im -= x * sin(ang);
+        w_sum += w;
+    }
+    return 2.0 * hypot(re, im) / w_sum;
+}
+
+static double amp_db(double amp, double ref) {
+    if (ref <= 1e-15) return -200.0;
+    double r = amp / ref;
+    if (r < 1e-12) r = 1e-12;
+    return 20.0 * log10(r);
+}
+
+static void test_freq_shift(void) {
+    // 1. Footprint, curves, bipolar center deadzone (CC 62..65), symmetry & monotonicity.
+    CHECK(sizeof(bm_freq_shift_t) < 512, "bm_freq_shift_t too large: %zu B", sizeof(bm_freq_shift_t));
+    for (int cc = 62; cc <= 65; cc++) {
+        CHECK(bm_freq_shift_hz_from_norm(cc / 127.0f) == 0.0f, "CC %d shift != 0", cc);
+    }
+    CHECK(bm_freq_shift_hz_from_norm(0.5f) == 0.0f, "exact 0.5 shift != 0");
+    CHECK(fabsf(bm_freq_shift_hz_from_norm(0.0f) + 2000.0f) < 1e-3f, "min shift != -2000 Hz");
+    CHECK(fabsf(bm_freq_shift_hz_from_norm(1.0f) - 2000.0f) < 1e-3f, "max shift != +2000 Hz");
+    CHECK(bm_freq_shift_feedback_from_norm(0.0f) == 0.0f, "min feedback != 0");
+    CHECK(fabsf(bm_freq_shift_feedback_from_norm(1.0f) - 0.85f) < 1e-6f, "max feedback != 0.85");
+    float prev = -1e9f;
+    for (int cc = 0; cc <= 127; cc++) {
+        float hz = bm_freq_shift_hz_from_norm(cc / 127.0f);
+        CHECK(hz >= prev, "shift not monotonic at CC %d", cc);
+        prev = hz;
+    }
+    CHECK(bm_freq_shift_hz_from_norm(66.0f / 127.0f) > 0.0f, "CC 66 should be positive");
+    CHECK(bm_freq_shift_hz_from_norm(61.0f / 127.0f) < 0.0f, "CC 61 should be negative");
+
+    // 2. Quadrature oscillator accuracy across all 4 quadrants.
+    double max_sin_err = 0.0, max_cos_err = 0.0;
+    for (uint32_t i = 0; i < 4096; i++) {
+        uint32_t p = (uint32_t)(((uint64_t)i << 32) / 4096);
+        double ang = (double)p * (2.0 * M_PI / 4294967296.0);
+        max_sin_err = fmax(max_sin_err, fabs((double)bm_freq_shift_fast_sin_u32(p) - sin(ang)));
+        max_cos_err = fmax(max_cos_err, fabs((double)bm_freq_shift_fast_cos_u32(p) - cos(ang)));
+    }
+    CHECK(max_sin_err < 5.0e-6 && max_cos_err < 5.0e-6,
+          "osc err sin=%.2e cos=%.2e", max_sin_err, max_cos_err);
+
+    // 3. True SSB shift UP & DOWN (full wet) across 50 Hz .. 16 kHz.
+    const struct { double f0; float norm; } cases[] = {
+        {50.0,    0.70f},
+        {100.0,   0.75f},
+        {100.0,   0.40f},
+        {440.0,   0.70f},
+        {440.0,   0.30f},
+        {1000.0,  0.75f},
+        {1000.0,  0.25f},
+        {3000.0,  0.90f},
+        {3000.0,  0.10f},
+        {10000.0, 1.00f},
+        {10000.0, 0.00f},
+        {16000.0, 0.80f},
+        {16000.0, 0.20f},
+    };
+    const int total_n = 24576, settle_n = 8192;
+    float *out = malloc(sizeof(float) * total_n);
+    double worst_rej_db = -200.0;
+    for (size_t c = 0; c < sizeof(cases) / sizeof(cases[0]); c++) {
+        bm_freq_shift_t fs;
+        bm_freq_shift_init(&fs, (float)bm_SAMPLE_RATE);
+        bm_freq_shift_set_shift(&fs, cases[c].norm);
+        double f_shift = (double)bm_freq_shift_hz_from_norm(cases[c].norm);
+        double f_des = fabs(cases[c].f0 + f_shift);
+        double f_img = fabs(cases[c].f0 - f_shift);
+
+        for (int i = 0; i < total_n; i++) {
+            float x = sinf(2.0f * (float)M_PI * (float)cases[c].f0 * (float)i / (float)bm_SAMPLE_RATE);
+            out[i] = bm_freq_shift_process(&fs, x);
+        }
+        double a_des = tone_amp(out, total_n, settle_n, f_des, bm_SAMPLE_RATE);
+        double a_img = tone_amp(out, total_n, settle_n, f_img, bm_SAMPLE_RATE);
+        double a_orig = tone_amp(out, total_n, settle_n, cases[c].f0, bm_SAMPLE_RATE);
+        double rej_db = amp_db(a_img, a_des);
+        double orig_db = amp_db(a_orig, a_des);
+        if (rej_db > worst_rej_db) worst_rej_db = rej_db;
+
+        CHECK(a_des > 0.985 && a_des < 1.015, "f0=%.0f shift=%+.1f amp=%.4f", cases[c].f0, f_shift, a_des);
+        CHECK(rej_db < -60.0, "f0=%.0f shift=%+.1f image rej %.2f dB", cases[c].f0, f_shift, rej_db);
+        CHECK(orig_db < -60.0, "f0=%.0f shift=%+.1f full-wet orig bleed %.2f dB", cases[c].f0, f_shift, orig_db);
+    }
+    printf("freq_shift worst image rejection across 13 cases: %.2f dB\n", worst_rej_db);
+
+    // 4. Neutral center pass-through and settling back to exact dry.
+    {
+        bm_freq_shift_t fs;
+        bm_freq_shift_init(&fs, (float)bm_SAMPLE_RATE);
+        bool exact = true;
+        for (int i = 0; i < 1024; i++) {
+            float x = 0.6f * sinf(2.0f * (float)M_PI * 440.0f * i / bm_SAMPLE_RATE);
+            if (bm_freq_shift_process(&fs, x) != x) { exact = false; break; }
+        }
+        CHECK(exact, "default neutral state altered dry signal");
+
+        bm_freq_shift_set_shift(&fs, 0.8f);
+        for (int i = 0; i < 4000; i++) {
+            bm_freq_shift_process(&fs, 0.5f * sinf(2.0f * (float)M_PI * 500.0f * i / bm_SAMPLE_RATE));
+        }
+        bm_freq_shift_set_shift(&fs, 64.0f / 127.0f);
+        for (int i = 0; i < 6000; i++) {
+            bm_freq_shift_process(&fs, 0.5f * sinf(2.0f * (float)M_PI * 500.0f * i / bm_SAMPLE_RATE));
+        }
+        bool settled = true;
+        for (int i = 0; i < 512; i++) {
+            float x = 0.5f * sinf(2.0f * (float)M_PI * 500.0f * i / bm_SAMPLE_RATE);
+            if (bm_freq_shift_process(&fs, x) != x) { settled = false; break; }
+        }
+        CHECK(settled, "returning to center did not settle to exact dry");
+    }
+
+    // 5. Feedback cascading partial (f0 + 2*fShift), silence invariance & 15s max-feedback stability.
+    {
+        bm_freq_shift_t fs;
+        bm_freq_shift_init(&fs, (float)bm_SAMPLE_RATE);
+        bm_freq_shift_set_shift(&fs, 0.70f);
+        bm_freq_shift_set_feedback(&fs, 0.65f);
+        double f_shift = (double)bm_freq_shift_hz_from_norm(0.70f);
+        for (int i = 0; i < total_n; i++) {
+            out[i] = bm_freq_shift_process(&fs, 0.3f * sinf(2.0f * (float)M_PI * 500.0f * i / bm_SAMPLE_RATE));
+        }
+        double a1 = tone_amp(out, total_n, settle_n, 500.0 + f_shift, bm_SAMPLE_RATE);
+        double a2 = tone_amp(out, total_n, settle_n, 500.0 + 2.0 * f_shift, bm_SAMPLE_RATE);
+        CHECK(a1 > 0.15 && a2 > 0.05, "feedback cascade a1=%.4f a2=%.4f", a1, a2);
+
+        // Silence invariance
+        bm_freq_shift_init(&fs, (float)bm_SAMPLE_RATE);
+        bm_freq_shift_set_shift(&fs, 1.0f);
+        bm_freq_shift_set_feedback(&fs, 1.0f);
+        bool silent = true;
+        for (int i = 0; i < 4096; i++) {
+            if (bm_freq_shift_process(&fs, 0.0f) != 0.0f) { silent = false; break; }
+        }
+        CHECK(silent, "silence produced non-zero output");
+
+        // Stability under loud noise + max feedback + reversal, then tail decay.
+        uint32_t rng = 0x12345678u;
+        bool finite = true;
+        float peak = 0.0f;
+        for (int i = 0; i < 15 * bm_SAMPLE_RATE; i++) {
+            if ((i % 4410) == 0) bm_freq_shift_set_shift(&fs, ((i / 4410) % 2) ? 0.0f : 1.0f);
+            rng ^= rng << 13;
+            rng ^= rng >> 17;
+            rng ^= rng << 5;
+            float x = (float)(int32_t)rng / 2147483648.0f;
+            float y = bm_freq_shift_process(&fs, x);
+            if (!isfinite(y)) { finite = false; break; }
+            if (fabsf(y) > peak) peak = fabsf(y);
+        }
+        CHECK(finite && peak <= 1.26f, "max-feedback stress finite=%d peak=%.4f", finite, peak);
+        float tail_peak = 0.0f;
+        for (int i = 0; i < bm_SAMPLE_RATE; i++) {
+            float y = bm_freq_shift_process(&fs, 0.0f);
+            if (i > 30000 && fabsf(y) > tail_peak) tail_peak = fabsf(y);
+        }
+        CHECK(tail_peak < 1.0e-3f, "feedback tail did not decay: %.6f", tail_peak);
+    }
+    free(out);
 }
 
 #define REC_TEST_BLINK_MS 150
@@ -450,6 +629,63 @@ static void test_app(void) {
     bm_app_fxrack_update(0);
     CHECK(led_level == 0.0f, "PLAYBACK -> LIVE");
 
+    // Right channel frequency shifter via CC 22 (shift) & CC 23 (feedback), full wet.
+    // Feed 1000 Hz into IN R (IN L silent), shift UP via CC 22 = 96 (~+509 Hz):
+    // OUT R carries the shifted frequency with image & original < -55 dB, OUT L stays silent.
+    {
+        app.on_cv_change(0, 0.0f);
+        app.on_cv_change(1, 0.0f);
+        app.on_midi_cc(0, BM_MCC_BANK_A_CV2, 0);    // reverb off
+        app.on_midi_cc(0, BM_MCC_BANK_A_CV3, 96);   // Shift UP
+        app.on_midi_cc(0, BM_MCC_BANK_A_CV4, 0);    // Feedback 0%
+        double f_shift = (double)bm_freq_shift_hz_from_norm(96.0f / 127.0f);
+        const int n_frames = 24576;
+        float *out_r = malloc(sizeof(float) * n_frames);
+        int left_peak = 0;
+        for (int block = 0; block < n_frames / 64; block++) {
+            int16_t in[128], out[128];
+            for (int i = 0; i < 64; i++) {
+                int idx = block * 64 + i;
+                in[2 * i] = 0;
+                in[2 * i + 1] = (int16_t)lrintf(16000.0f * sinf(2.0f * (float)M_PI * 1000.0f * idx / bm_SAMPLE_RATE));
+            }
+            app.process_audio(128, in, out);
+            for (int i = 0; i < 64; i++) {
+                if (block > 10 && abs(out[2 * i]) > left_peak) left_peak = abs(out[2 * i]);
+                out_r[block * 64 + i] = (float)out[2 * i + 1] / 16000.0f;
+            }
+        }
+        double a_des = tone_amp(out_r, n_frames, 8192, 1000.0 + f_shift, bm_SAMPLE_RATE);
+        double a_img = tone_amp(out_r, n_frames, 8192, 1000.0 - f_shift, bm_SAMPLE_RATE);
+        double a_orig = tone_amp(out_r, n_frames, 8192, 1000.0, bm_SAMPLE_RATE);
+        CHECK(a_des > 0.98 && a_des < 1.02, "app R shift amp %.4f", a_des);
+        CHECK(amp_db(a_img, a_des) < -55.0, "app R image rej %.2f dB", amp_db(a_img, a_des));
+        CHECK(amp_db(a_orig, a_des) < -55.0, "app R full-wet orig %.2f dB", amp_db(a_orig, a_des));
+        CHECK(left_peak == 0, "app R freq shift leaked into L: %d", left_peak);
+
+        // Engage CC 23 feedback -> second-order partial at 1000 + 2*f_shift appears.
+        app.on_midi_cc(0, BM_MCC_BANK_A_CV4, 84);
+        for (int block = 0; block < n_frames / 64; block++) {
+            int16_t in[128], out[128];
+            for (int i = 0; i < 64; i++) {
+                int idx = block * 64 + i;
+                in[2 * i] = 0;
+                in[2 * i + 1] = (int16_t)lrintf(10000.0f * sinf(2.0f * (float)M_PI * 1000.0f * idx / bm_SAMPLE_RATE));
+            }
+            app.process_audio(128, in, out);
+            for (int i = 0; i < 64; i++) {
+                out_r[block * 64 + i] = (float)out[2 * i + 1] / 10000.0f;
+            }
+        }
+        double a2 = tone_amp(out_r, n_frames, 8192, 1000.0 + 2.0 * f_shift, bm_SAMPLE_RATE);
+        CHECK(a2 > 0.15, "app R feedback cascade partial %.4f", a2);
+        free(out_r);
+
+        // Return CC 22 to center (64) and CC 23 to 0 for subsequent tests.
+        app.on_midi_cc(0, BM_MCC_BANK_A_CV3, 64);
+        app.on_midi_cc(0, BM_MCC_BANK_A_CV4, 0);
+    }
+
     app.destroy();
 }
 
@@ -458,6 +694,7 @@ int main(void) {
     test_all_pass();
     test_reverb_rt60();
     test_hall_reverb();
+    test_freq_shift();
     test_recorder();
     test_recorder_overdub();
     test_app();

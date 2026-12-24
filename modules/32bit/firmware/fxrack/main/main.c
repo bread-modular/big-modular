@@ -2,7 +2,7 @@
 // on the 32bit module drivers (R1 pins, docs/firmware-pins.md).
 //
 //   IN L -> delay (CV1 time, CV2 feedback) -> hall reverb (MIDI CC 20 decay, CC 21 mix) -> OUT L
-//   IN R -> short comb delay (MIDI CC 22 time 1..50 ms, CC 23 feedback) -> OUT R
+//   IN R -> frequency shifter (MIDI CC 22 shift -2000..+2000 Hz, CC 23 feedback; full wet) -> OUT R
 //   MODE press                   4-bar motion recorder on MIDI clock: CV1, CV2 and
 //                                CC 20..23 (LED blinks, then solid while looping)
 //   MIDI clock                   delay range = half a beat (120 BPM until a clock arrives)
