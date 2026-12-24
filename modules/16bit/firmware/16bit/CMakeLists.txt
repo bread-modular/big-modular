@@ -116,7 +116,11 @@ target_include_directories(16bit PRIVATE
 # overrun the audio core (XIP cache misses). Its wavetables stay in flash
 # (.flashdata, wavetable_data.h) and are copied to RAM one table at a time.
 # cpx4 (oscillators, delay, two ladders every sample) runs from RAM too.
-if(APP_NAME STREQUAL "polysynth" OR APP_NAME STREQUAL "cpx4")
+# So does the sampler: from flash, the P3 / P4 knob maths on core 0 (powf, tanf,
+# logf...) and the audio core shared one XIP cache and one QSPI bus with the
+# PSRAM samples, so turning P4 stalled the audio core past the DAC FIFO (pops,
+# most with the frequency shifter on). Only PSRAM uses the QSPI bus now.
+if(APP_NAME STREQUAL "polysynth" OR APP_NAME STREQUAL "cpx4" OR APP_NAME STREQUAL "sampler")
     pico_set_binary_type(16bit copy_to_ram)
 endif()
 
