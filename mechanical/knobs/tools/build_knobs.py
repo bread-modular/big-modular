@@ -33,7 +33,12 @@ reserve (tools/reference/panel.json big_knob, a reference panel with four big kn
 
 Four widths (SIZES: wide, slim, slimmer, slimmest) share the same grip and height; the solid
 wall around the bore is asserted for each. Every width has its own folder with its eight fits
-and its own fit gauge.
+and its own fit gauge. The glue-up alternative (<width>/glue-up/) is a pair of independent,
+face-down prints: a stock-height grip with blind locating sockets, and a contrasting disc with
+integral keys. The window in the disc shows the grip colour. No separate pointer to print or glue.
+Use KNOB_GLUE_ONLY=1 to rebuild just those pairs. The solid-pointer alternative
+(<width>/solid-pointer/, KNOB_SOLID_ONLY=1) keeps the pointer and rim on the grip's bed face.
+Only the contrasting background is inset: one flat, edge-notched disc, no loose pointer.
 
 The fit gauge of a width is its eight knobs in one print, joined by break-off links and numbered
 by notches in the base rim: a gauge knob is the knob of that fit, solid for solid, apart from the
@@ -140,6 +145,24 @@ INLAY_DEPTH = round(FIRST_LAYER_H + (INLAY_LAYERS - 1) * LAYER_H, 6)
 INLAY_LINES_MIN = 3      # whole first-layer lines across the pointer
 INLAY_AREA_MIN = 4.5     # mm2 of pointer on the bed, so the small island sticks
 INLAY_ROOF_MIN = 0.8     # solid roof left between the pointer and the bore: four layers
+
+# Glue-up: leave the grip's roof at its calibrated height above the bed. Only the face disc
+# adds height; its two integral keys enter blind sockets, not the shaft bore.
+GLUE_FIT = 'h4'
+CAP_T = 0.8             # shallow enough to see the body through the pointer window
+KEY_R = 0.9             # round key radius; same end radius on the longer key
+KEY_SPAN = 1.4          # centre distance of the longer key's round ends
+KEY_H = 1.0
+KEY_GAP = 0.20          # per side, slip fit
+KEY_END_GAP = 0.20      # space for glue; disc seats on the flat face, not the key tips
+
+# Solid pointer: the grip stands on the rim and its integral spoke. Recess the background,
+# not the mark. Leave two layers of headroom above the disc for glue and slight bridge sag.
+FACE_RIM = 1.0          # flat ring on the bed, inside the top chamfer
+FACE_DEPTH = 1.2        # from the tip of the pointer to the hidden glue surface
+FACE_T = 0.8            # four layers, flat on either side
+FACE_GAP = 0.20         # lateral clearance at both the circular seat and the open notch
+SPOKE_TIP_Y = 0.5       # centre of rounded end; reaches slightly across centre on small knobs
 
 # Fit gauge: the eight knobs of one width in one print, numbered by notches in the base rim
 GAUGE_COLS = 4           # knobs in a row: h1 .. h4 behind, h5 .. h8 in front
@@ -668,6 +691,102 @@ def space(size, pot_top):
     return rnd(out)
 
 
+def cap_keys(radius, clearance, depth):
+    """Round and oblong keys at the top of the grip. Enlarge the same profiles for the sockets."""
+    x, y = radius - 1.8, -0.6
+    r = KEY_R + clearance
+    z = KNOB_H - depth
+    pin = Part.makeCylinder(r, depth, V(-x, y, z))
+    long = Part.makeBox(2 * r, KEY_SPAN, depth, V(x - r, y - KEY_SPAN / 2, z))
+    for end in (-1, 1):
+        long = long.fuse(Part.makeCylinder(r, depth, V(x, y + end * KEY_SPAN / 2, z)))
+    return [pin, long.removeSplitter()]
+
+
+def export_pair(folder, base, body, accent, label, offset):
+    """Bed both parts independently. Offset is the accent's face height relative to the grip."""
+    (OUT / folder).mkdir(parents=True, exist_ok=True)
+    parts = {}
+    for suffix, part, dz in ((f'{GLUE_FIT}-body', body, 0), (label, accent, offset)):
+        bed = to_print(part)
+        bed.translate(V(0, 0, dz))
+        assert abs(bed.BoundBox.ZMin) < 1e-5, 'each part must sit flat on the bed'
+        name = f'{base}-{suffix}'
+        parts[name] = {'volume_mm3': round(part.Volume, 2), 'facets': export(bed, folder, name)}
+    return parts
+
+
+def build_glue_up(key, size):
+    """Two single-colour jobs. Make and check the joint in assembly coordinates, then bed each part."""
+    radius = size['d_top'] / 2 - TOP_CHAMFER
+    depth = KEY_H + KEY_END_GAP
+    roof = KNOB_H - depth - BORE_DEPTH
+    assert roof >= INLAY_ROOF_MIN - 1e-6 and KEY_GAP > 0 and KEY_END_GAP > 0
+    assert 3 * LAYER_H <= CAP_T <= INLAY_DEPTH and 2 * KEY_R >= 3 * LINE_W
+    keys = cap_keys(radius, 0, KEY_H)
+    sockets = cap_keys(radius, KEY_GAP, depth)
+    blank = shell(size).cut(bore(FITS[GLUE_FIT]))
+    body = blank.cut(sockets).removeSplitter()
+    # The same rounded pointer as the AMS part, but a through-window, not a third print.
+    window = pointer_inlay(size)
+    window.translate(V(0, 0, CAP_T))
+    disc = Part.makeCylinder(radius, CAP_T, V(0, 0, KNOB_H)).cut(window)
+    cap = disc.fuse(keys).removeSplitter()
+    for part in (body, cap):
+        assert part.isValid() and len(part.Solids) == 1 and part.Volume > 0, key
+    # The flat mates all the way around the window. No pocket can break into it, the bore or the side.
+    landing = disc.Volume / CAP_T
+    for pin, pocket in zip(keys, sockets):
+        assert math.isclose(pin.common(pocket).Volume, pin.Volume, abs_tol=1e-6)
+        assert math.isclose(pocket.common(blank).Volume, pocket.Volume, abs_tol=1e-6)
+        assert pocket.distToShape(window)[0] >= 0.4, 'socket too close to the pointer'
+        landing -= pocket.Volume / depth
+    assert landing > 35 and body.common(cap).Volume < 1e-6, key
+    assert len(body.fuse(cap).Solids) == 1, 'cap must sit on the body'
+    reversed_cap = cap.copy()
+    reversed_cap.rotate(V(), V(0, 0, 1), 180)
+    assert body.common(reversed_cap).Volume > 1, 'keys should reject a backwards cap'
+
+    parts = export_pair(f'{key}/glue-up', f'{NAME}-{key}', body, cap, 'cap', CAP_T)
+    return {'fit': GLUE_FIT, 'height_mm': KNOB_H + CAP_T, 'disc_d_mm': 2 * radius,
+            'landing_mm2': round(landing, 2), 'min_roof_mm': round(roof, 2), 'parts': parts}
+
+
+def build_solid_pointer(key, size):
+    """Cut the background out of the grip, then print it as a flat, slip-fit insert."""
+    seat_r = size['d_top'] / 2 - TOP_CHAMFER - FACE_RIM
+    floor = KNOB_H - FACE_DEPTH
+    proud = FACE_DEPTH - FACE_T
+    assert floor - BORE_DEPTH >= INLAY_ROOF_MIN - 1e-6 and proud >= LAYER_H
+    assert FACE_T >= 4 * LAYER_H and FACE_GAP > 0 and FACE_RIM >= 2 * FIRST_LAYER_LINE_W
+    assert INLAY_W >= INLAY_LINES_MIN * FIRST_LAYER_LINE_W
+
+    def background(gap, height):
+        # The notch opens to the edge. Offset the arc and both straight sides as well as the OD.
+        r = INLAY_W / 2 + gap
+        disc = Part.makeCylinder(seat_r - gap, height, V(0, 0, floor))
+        end = Part.makeCylinder(r, height, V(0, SPOKE_TIP_Y, floor))
+        slot = Part.makeBox(2 * r, seat_r, height, V(-r, SPOKE_TIP_Y, floor))
+        notch = slot.fuse(end)
+        return disc.cut(notch).removeSplitter(), notch
+
+    seat, spoke = background(0, FACE_DEPTH)
+    insert, _ = background(FACE_GAP, FACE_T)
+    body = shell(size).cut(bore(FITS[GLUE_FIT])).cut(seat).removeSplitter()
+    for part in (body, insert):
+        assert part.isValid() and len(part.Solids) == 1 and part.Volume > 0, key
+    assert math.isclose(insert.common(seat).Volume, insert.Volume, abs_tol=1e-6)
+    assert body.common(insert).Volume < 1e-6 and len(body.fuse(insert).Solids) == 1
+    # The mark is solid all the way from the seat floor to the bed, joined to the rim.
+    assert math.isclose(body.common(spoke).Volume, spoke.Volume, abs_tol=1e-6)
+    assert insert.distToShape(spoke)[0] >= FACE_GAP - 1e-6
+
+    parts = export_pair(f'{key}/solid-pointer', f'{NAME}-{key}-solid', body, insert, 'insert', -proud)
+    return {'fit': GLUE_FIT, 'height_mm': KNOB_H, 'insert_d_mm': round(2 * (seat_r - FACE_GAP), 2),
+            'pointer_above_insert_mm': round(proud, 2), 'min_roof_mm': round(floor - BORE_DEPTH, 2),
+            'landing_mm2': round(insert.Volume / FACE_T, 2), 'parts': parts}
+
+
 def build(key, size, pot, pot_top):
     """Export every fit of one width and its fit gauge to its folder; returns its report."""
     two = f'{key}/two-color'
@@ -739,6 +858,14 @@ def build(key, size, pot, pot_top):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     RESEARCH.mkdir(parents=True, exist_ok=True)
+    builders = {'glue_up': build_glue_up, 'solid_pointer': build_solid_pointer}
+    selected = [name for name, flag in [('glue_up', 'KNOB_GLUE_ONLY'), ('solid_pointer', 'KNOB_SOLID_ONLY')]
+                if os.environ.get(flag) == '1']
+    pairs = {name: {key: builders[name](key, size) for key, size in SIZES.items()}
+             for name in selected or builders}
+    if selected:
+        print('knob report', json.dumps(pairs))
+        return
     pot, pot_top = pot_on_knob()
     # every tooth has a knurl groove to drop into, and the teeth end on the knurl with the knob on the roof
     assert KNURL_TEETH % SPLINES == 0 and SPLINE_L + SPLINE_LEAD < KNURL_L
@@ -772,7 +899,7 @@ def main():
     # least half a groove deep, and the round bore clears a nominal shaft
     assert ref['state'] in ('seats', 'on the roof, light') and ref['bore_to_shaft'] > 0, ref
     assert ref['tooth_in_groove'] >= KNURL_DEPTH / 2, ref
-    report = {'grip': grip_report,
+    report = {'grip': grip_report, **pairs,
               'sizes': {key: build(key, size, pot, pot_top) for key, size in SIZES.items()}}
     report['puller'] = build_puller(pot, pot_top)
     (RESEARCH / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
