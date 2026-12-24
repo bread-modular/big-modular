@@ -6,7 +6,10 @@
 // the 4-bar CV1/CV2 + CC 20..23 motion recorder (lib/bm_motion_recorder.h, as the
 // 8bit/16bit recorders). The BM classic reverb (4 combs + 4 all-passes, a
 // metallic plate-like sound) is replaced by the big hall reverb in
-// audio/bm_hall_reverb.c, CC 20 = decay 0.3 .. 20 s.
+// audio/bm_hall_reverb.c, CC 20 = decay 0.3 .. 20 s. On the right channel, the
+// short comb resonator is replaced by the true SSB frequency shifter in
+// audio/bm_freq_shift.c (CC 22 = shift -2000..+2000 Hz, CC 23 = feedback,
+// fixed full wet, no fine tune).
 #include "apps/bm_app_fxrack.h"
 #include "lib/bm_utils.h"
 #include "lib/bm_param.h"
@@ -15,6 +18,7 @@
 #include "bm_midi.h"
 #include "bm_audio.h"
 #include "audio/bm_comb_filter.h"
+#include "audio/bm_freq_shift.h"
 #include "audio/bm_hall_reverb.h"
 #include "lib/bm_motion_recorder.h"
 #include "esp_timer.h"
@@ -33,7 +37,6 @@ static portMUX_TYPE rec_mux = portMUX_INITIALIZER_UNLOCKED;
 #endif
 
 #define MAX_BUFFER_LEN_LEFT bmMS_TO_SAMPLES(2000)
-#define MAX_BUFFER_LEN_RIGHT bmMS_TO_SAMPLES(50)
 #define BUTTON_DEBOUNCE_US 30000
 #define REC_BLINK_MS 150
 
@@ -41,7 +44,7 @@ static bm_comb_filter_t delay_left;
 static bm_hall_reverb_t reverb_left;
 static float delay_mix;
 static float reverb_mix;
-static bm_comb_filter_t delay_right;
+static bm_freq_shift_t freq_shift_right;
 
 static size_t sample_rate;
 static float delay_left_cv = 0.0f;
@@ -120,18 +123,14 @@ static void apply_cc(uint8_t control, uint8_t value) {
         return;
     }
 
-    // for right channel
+    // for right channel: frequency shifter (full wet, no fine tune)
     if (control == BM_MCC_BANK_A_CV3) {
-        float cc_norm = (float)value / 127.0f;
-        float delay_samples = bm_utils_map_range(cc_norm, 0.0, 1.0, bmMS_TO_SAMPLES(1), MAX_BUFFER_LEN_RIGHT -1);
-        bm_param_set(&delay_right.delay_length, delay_samples);
+        bm_freq_shift_set_shift(&freq_shift_right, (float)value / 127.0f);
         return;
     }
 
     if (control == BM_MCC_BANK_A_CV4) {
-        float cc_norm = (float)value / 127.0f;
-        float feedback = 0.5 + cc_norm * 0.5;
-        bm_param_set(&delay_right.feedback, feedback);
+        bm_freq_shift_set_feedback(&freq_shift_right, (float)value / 127.0f);
         return;
     }
 }
@@ -237,8 +236,7 @@ inline static void process_audio(size_t n_samples, const int16_t* input, int16_t
 
         // 2. for the right channel
         curr = bm_audio_norm(input[lc + 1]);
-        delayed = bm_comb_filter_process(&delay_right, curr);
-        float right_output = delayed;
+        float right_output = bm_freq_shift_process(&freq_shift_right, curr);
         output[lc + 1] = bm_audio_denorm(right_output);
     }
 }
@@ -263,11 +261,8 @@ static void init(bm_app_host_t host) {
     // 2. setup reverb for the left channel (3 s decay until CC 20 arrives)
     bm_hall_reverb_init(&reverb_left);
     
-    // 3. setup state for the right channel
-    bm_comb_filter_init(&delay_right, MAX_BUFFER_LEN_RIGHT, 0.0f);
-    bm_param_set(&delay_right.delay_length, 1.0f);
-    delay_right.delay_length.smoothing_factor = 0.0001f;
-    delay_right.feedback.smoothing_factor = 0.01f;
+    // 3. setup frequency shifter for the right channel (neutral 0 Hz, 0% feedback)
+    bm_freq_shift_init(&freq_shift_right, (float)sample_rate);
 }
 
 static void on_midi_note_on(uint8_t channel, uint8_t control, uint8_t value) {
@@ -284,7 +279,6 @@ static void on_usb_serial_message(const char* message, size_t len) {
 
 static void destroy() {
     bm_comb_filter_destroy(&delay_left);
-    bm_comb_filter_destroy(&delay_right);
     bm_hall_reverb_destroy(&reverb_left);
 }
 

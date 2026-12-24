@@ -15,7 +15,7 @@ they run on S3 / ES1.
 master is one source for every board: its changes since 0.5.0 (the `test` / `noise` bench commands, both
 idle cores running, the parallel bus expander, the page) are in the S3 / ES1 (ES8388) builds too; only the
 codec driver, the pins and the sample rate differ (sections Board and
-[Steady supply current](#steady-supply-current-master-every-board)). polysynth and fxrack stay at 0.1.0.
+[Steady supply current](#steady-supply-current-master-every-board)). polysynth stays at 0.1.0; fxrack is at 0.2.0.
 
 ## polysynth
 
@@ -256,9 +256,9 @@ right channels are two separate effects.
 | CV2 (knob 2) | left delay feedback 0 .. 1 (1 = endless repeats) |
 | MIDI CC 20 | reverb decay (RT60 below ~1 kHz), exponential: 0 = 0.3 s, 64 = 2.5 s, 127 = 20 s (3 s until a CC arrives) |
 | MIDI CC 21 | reverb mix 0 .. 1 (default 0: no reverb) |
-| IN R -> OUT R | short comb delay, wet only (default 1 sample: a pass-through) |
-| MIDI CC 22 | right delay time 1 .. 50 ms |
-| MIDI CC 23 | right delay feedback 0.5 .. 1 |
+| IN R -> OUT R | true single-sideband (SSB) frequency shifter, fixed 100 % wet, no fine tune (ported from 16bit `freqshift_fx.h`; neutral 0 Hz + 0 % feedback passes through cleanly with zero phase smear) |
+| MIDI CC 22 | right frequency shift -2000 .. +2000 Hz (signed quadratic, center deadzone CC 62..65 = exact 0 Hz; default 0 Hz) |
+| MIDI CC 23 | right frequency shifter feedback 0 .. 100 % (0 .. 0.85 internal DC-blocked `fast_tanh` loop, soft peak limit above 0.90; default 0 %) |
 | MIDI clock | sets the BPM, so the CV1 range (half a beat); 120 BPM until a clock arrives |
 | MODE press | 4-bar **motion recorder** on MIDI clock (as the 8bit/16bit recorders): press to record CV1, CV2 and CC 20..23; after 4 bars (384 clocks) it loops; hold while looping and move a control to overdub it; click again for live controls (a press while recording aborts the take). See below |
 | LED | blinking = recording or overdubbing, solid = looping, off = live |
@@ -306,6 +306,13 @@ Changes from BM:
   of the bench check.
 - Hall reverb instead of BM's classic reverb (user request, 2026-11-06), see
   below; CC 20 is its 0.3 .. 20 s decay (BM: RT60 0.1 .. 3 s).
+- Right-channel frequency shifter instead of BM's short comb resonator (0.2.0,
+  user request, 2026-12-24): `main/src/audio/bm_freq_shift.c`, ported from the
+  16bit sampler's `freqshift_fx.h` (6+6 equiripple elliptic Hilbert allpass
+  network + folded degree-9 quadrature oscillator, zero PSRAM). CC 22 = bipolar
+  shift (-2000..+2000 Hz, signed quadratic, center deadzone CC 62..65 = 0 Hz),
+  CC 23 = feedback (0..0.85 internal, DC-blocked + soft-limited); no fine tune,
+  fixed full wet (clean dry pass-through at 0 Hz + 0 % feedback).
 - Pipe delay removed (user request, 2026-11-04): BM's MODE hold that also fed
   the delay into the reverb, saved in NVS. The reverb always gets the input only
   (BM's default), and nothing is saved in NVS.
@@ -316,13 +323,21 @@ Host tests (`fxrack/tests`, ASan + UBSan): comb echo times and gains, all-pass
 unity energy, BM classic reverb RT60 1 s = 58.8 dB drop over 1 s, hall reverb
 decay (T30 below 800 Hz 0.26 / 0.97 / 3.96 / 19.4 s at 0.3 / 1 / 4 / 20 s, the
 treble shorter), echo density (0.99 of a Gaussian tail), 20 s of full-scale noise
-at 20 s decay (finite, peak 0.999 under the soft limit), the dry path through the
+at 20 s decay (finite, peak 0.999 under the soft limit), frequency shifter
+(bipolar curve & CC 62..65 deadzone, quadrature oscillator accuracy, SSB shift
+up/down across 50 Hz..16 kHz with -67.97 dB worst image rejection and full-wet
+original suppression, neutral pass-through, feedback cascading partial and
+15 s max-feedback stability, plus end-to-end CC 22/23 app tests with zero L/R
+crossfeed), the dry path through the
 app at CC defaults, the slow-BPM clamp (echo at 1.999 s), the wet reverb (blocks
 DC, rings on after a burst),
 the LED, button debounce, and the motion recorder
 (record, loop, guard pass, offsets and clamps, CC back-fill and unrecorded CCs,
 MIDI Start, abort, overdub hold / click / new CC; in the app, a recorded CV1
 overrides the live knob and the overdub LED blinks).
+
+0.2.0 (2026-12-24): built with ESP-IDF v5.5.1 for S3 (`p`) and ES1 (`p`): 287 KB
+app (`0x462f0`), 0 warnings; host tests (ASan + UBSan) pass. Not bench-tested yet.
 
 0.1.0: built with ESP-IDF v5.5.1 (2026-11-06), `p` and `d`: 284 KB app (hall reverb, motion recorder), no warnings;
 host tests pass. Not bench-tested: input -> output level (ES8388 ADC at 0 dB
