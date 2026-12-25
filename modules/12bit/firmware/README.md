@@ -1,20 +1,20 @@
 # 12bit firmware (STM32G071C8T6)
 
 Bare metal (CMSIS headers only), built with the shared `opt/stm32g0-tools`
-(as `modules/hats/firmware/`). Three firmwares, `clapsnare`, `crash` and
-`osc3`, and the `humtest` bench test.
+(as `modules/hats/firmware/`). Four firmwares, `clapsnare`, `crash`,
+`superwave` and `osc3`, and the `humtest` bench test.
 
-| Pin | clapsnare | crash | osc3 |
-|---|---|---|---|
-| PB7 USART1_RX | MIDI in | MIDI in | not used |
-| PA1 ADC_IN1 | P1: MORPH | P1: MORPH | P1: oscillator 1 frequency |
-| PA6 ADC_IN6 | P2: TONE | P2: TONE | P2: oscillator 2 frequency |
-| PA7 ADC_IN7 | P3: FILTER | P3: FILTER | P3: oscillator 3 frequency |
-| PA4 DAC1_OUT1 | OUT 1 | OUT 1 | OUT 1: mix |
-| PA5 DAC1_OUT2 | OUT 2: same signal | OUT 2: same signal | OUT 2: same mix |
-| PB4 | MODE button: knob recorder | MODE button: knob recorder | MODE button: next waveform |
-| PB5 | MODE LED | MODE LED | MODE LED |
-| PA0 ADC_IN0 | CV in: added to TONE | CV in: added to FILTER | CV in: not used |
+| Pin | clapsnare | crash | superwave | osc3 |
+|---|---|---|---|---|
+| PB7 USART1_RX | MIDI in | MIDI in | MIDI in | not used |
+| PA1 ADC_IN1 | P1: MORPH | P1: MORPH | P1: DECAY (top = hold) | P1: oscillator 1 frequency |
+| PA6 ADC_IN6 | P2: TONE | P2: TONE | P2: SUB level | P2: oscillator 2 frequency |
+| PA7 ADC_IN7 | P3: FILTER | P3: FILTER | P3: WAVE (saw / sq / PWM) | P3: oscillator 3 frequency |
+| PA4 DAC1_OUT1 | OUT 1 | OUT 1 | OUT 1: audio mix | OUT 1: mix |
+| PA5 DAC1_OUT2 | OUT 2: same signal | OUT 2: same signal | OUT 2: MIDI gate | OUT 2: same mix |
+| PB4 | MODE button: knob recorder | MODE button: knob recorder | MODE button: knob recorder | MODE button: next waveform |
+| PB5 | MODE LED | MODE LED | MODE LED | MODE LED |
+| PA0 ADC_IN0 | CV in: added to TONE | CV in: added to FILTER | CV in: added to DECAY | CV in: not used |
 
 All: 48 kHz sample interrupt (TIM6), both DAC channels written together, DAC
 mid-scale = 0 V, full scale +-1700 codes = about +-4.7 V at the jacks (x3.4
@@ -43,7 +43,7 @@ ferrite on VREF+ does not filter audio frequencies; an RC (or a reference
 IC) for VREF+ and the VOFF divider would (ST AN2834: filter the reference
 separately; on the G071 VDDA is the VDD pin). Not measured.
 
-## JP1 setting (clapsnare, crash)
+## JP1 setting (clapsnare, crash, superwave)
 
 JP1 picks the MIDI input path and the firmware must match it; pass it as the
 second argument of `compile.sh` / `flash.sh` (or interactively, or `JP1=`):
@@ -65,6 +65,7 @@ first board reads low (driven, 2026-11-18), so it is built as `p`.
 ./compile.sh clapsnare p  # -> clapsnare/.build/p/clapsnare-p.{elf,bin,hex}
 ./flash.sh clapsnare p    # build + program over SWD, CMSIS-DAP (DAPLink) probe
 ./flash.sh crash p        # crash cymbal + cowbell
+./flash.sh superwave p    # pitched saw / square / PWM + sub + gate
 ./flash.sh osc3           # no JP1 setting
 ./flash.sh humtest        # output noise bench test, no JP1 setting
 OPENOCD_INTERFACE=interface/stlink.cfg ./flash.sh clapsnare p   # ST-Link instead
@@ -72,6 +73,7 @@ clapsnare/test.sh         # host tests
 clapsnare/test.sh wav     # + preview WAVs in clapsnare/.build/wav/
 crash/test.sh             # host tests (crash/test.sh wav: preview WAVs)
 crash/test.sh cal         # after a change to the crash sound or the clapsnare level: measure its level tables again
+superwave/test.sh         # host tests (superwave/test.sh wav: preview WAVs)
 osc3/test.sh              # host tests
 ```
 
@@ -334,6 +336,42 @@ measurements of recordings and the levels from rendered hits. The gate
 length still cuts the sound (as the 8bit crash): a full crash needs a note
 of 1.5 s. The first version (BRIGHT / HISS / 4-pole low-pass) was flashed and
 heard by the user (too quiet at P1 0 / P2 full).
+
+## superwave: pitched saw / square / PWM + sub + gate
+
+Ported from `modules/8bit/firmware/superwave` onto the 48 kHz fixed-rate
+synthesis engine: two 32-bit phase accumulators (main + exact octave-down sub)
+with **2-sample polyBLEP anti-aliasing**, so the **full MIDI note range
+(0..127, exact 12-TET)** plays cleanly without the 8bit `note <= 65` timer
+ceiling or high-octave aliasing.
+
+| Knob / Jack | Does |
+|---|---|
+| **P1 DECAY** | Exponential envelope decay from 5 ms (CCW) to 3 s, **hold** at the top of travel (`>= 4000`). Note-on restarts the envelope at linear MIDI velocity (`127` = full); **note-off is ignored by the envelope** (same behaviour as 8bit `superwave`) |
+| **CV in** | Modulates **P1 DECAY**: 5 V = the whole knob travel, bipolar, clamped, +-0.07 V dead band, after the recorder (never recorded, works over a loop). Positive CV can push into hold; negative CV can pull out of hold into decay |
+| **P2 SUB** | Octave-down sub-oscillator level, 0 .. 100 % |
+| **P3 WAVE** | CCW -> CW: **saw** (0 .. ~33 %), **50 % square** (~33 .. 55 %, with hysteresis across the saw/square edge), then **PWM** (~55 .. 100 %, full from 97 %): triangle LFO narrows the pulse from 50 % down to 7.8 % at 0.5 .. 1.5 Hz. Pulse levels are zero-mean and RMS-matched to the saw down to 25 % duty (clamped at peak ceiling below 25 %, as 8bit) |
+| **OUT 1** | Audio output (main + sub mix shaped by the envelope, +-4.7 V full scale) |
+| **OUT 2** | **MIDI gate** (0 V low, ~+4.7 V high): goes high on note-on and returns low on note-off when it matches the current note |
+
+- **MODE = 4-bar knob recorder on MIDI clock**, the same `tessera`-style
+  recorder as `clapsnare` and `crash` (records all three knobs including P3
+  WAVE; only moved knobs join the loop, untouched knobs stay live, 1-beat
+  settle guard + 48-step deadband + offset shift, hold MODE to overdub); LED
+  is recorder only. Needs a running MIDI clock; MIDI Start rewinds.
+- Knob scan gated as `clapsnare` (runs while the voice is active, recording,
+  settling, or holding MODE; idle between notes so there is no 1 kHz buzz,
+  while OUT 2 still tracks MIDI gate edges).
+
+Sources: `superwave/src/main.cpp` (hardware), `superwave/src/superwave_logic.h`
+(oscillators, polyBLEP, envelope, recorder, MIDI parser; integer maths in the
+ISR, tables filled at boot; host-tested by `superwave/test.sh`, with
+`superwave/test.sh wav` for preview WAVs).
+
+Status (2026-12-25): `p` and `d` compile with 0 warnings (12.4 KB flash,
+8.8 KB RAM; zero soft-float or division calls in `Voice::render()`), host tests
+pass (including > 40 dB audible polyBLEP aliasing suppression on high octaves).
+**Not flashed, not heard, not bench-measured yet.**
 
 ## osc3: three-oscillator mixer
 
