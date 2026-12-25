@@ -664,131 +664,189 @@ struct KnobFilter {
 
 // ---- MODE: 4-bar knob recorder on MIDI clock ----------------------------------------
 
-// As ../clapsnare: the shared CvRecorder (opt/attiny1616-tools/lib/CvRecorder,
-// used by the 8bit crash) with three 12-bit lanes instead of two 8-bit ones;
-// button and LED are handled in main.cpp.
+// As ../clapsnare: MIDI-clock-synced, RAM-only 4-bar recorder for the three
+// 12-bit knobs (as modules/32bit tessera's bm_motion_recorder); button and
+// LED are handled in main.cpp.
 //
 //   LIVE --press--> RECORDING --(384 clocks = 4 bars)--> PLAYBACK --click--> LIVE
 //
 // RECORDING stores the three knobs on every MIDI clock (a press discards the
-// take). PLAYBACK replays them; the knobs are ignored for the first pass,
-// then latched as the reference, and from there turning a knob shifts its
-// whole recorded curve. MIDI Start rewinds to bar 1.
+// take); the live knobs keep driving the sound.
 //
-// OVERDUB (as the 16bit MotionRecorder): hold MODE in PLAYBACK and turn a
-// knob. From its first move (more than OVERDUB_THRESHOLD from where it was at
-// the press) until MODE is released, that knob's live value replaces the
-// recording at the playhead; the others keep playing. Releasing MODE keeps
-// the loop with the new curve, no offset until the knob moves again. A click
-// (press and release, nothing moved) returns to LIVE on the release.
+// PLAYBACK: only knobs that actually moved during the take (more than
+// MOVE_THRESHOLD peak-to-peak) are owned by the loop; untouched knobs stay
+// live with their actual values. After a brief settle guard (GUARD_TICKS,
+// 1 beat) the live position of each recorded knob is latched as its reference,
+// and once moved past MOVE_THRESHOLD (noise deadband) it shifts its whole
+// recorded curve by (live - ref), clamped to 0..KNOB_MAX. MIDI Start rewinds
+// an active take or loop to bar 1.
+//
+// OVERDUB: hold MODE in PLAYBACK and turn a knob. From its first move (more
+// than MOVE_THRESHOLD from where it was at the press) until MODE is released,
+// that knob's live value replaces the recording at the playhead while the
+// others keep playing. A knob that wasn't in the take joins it, back-filling
+// the rest of the loop with its pre-hold value. Releasing MODE keeps the loop
+// with the new curve, re-referenced at the release position (no offset until
+// moved past MOVE_THRESHOLD again). A click (press and release, nothing moved)
+// returns to LIVE on the release.
 struct MotionRecorder {
     static const uint16_t LOOP_TICKS = 24 * 4 * 4;
+    static const uint16_t GUARD_TICKS = 24;         // 1 beat settle (~0.5 s at 120 BPM)
     static const uint8_t LANES = 3;
-    static const int32_t OVERDUB_THRESHOLD = 48;    // ADC codes (noise guard)
+    static const int32_t MOVE_THRESHOLD = 48;       // ADC codes (~1.2 %, noise guard)
     enum State : uint8_t { LIVE, RECORDING, PLAYBACK };
 
     State state = LIVE;
     uint16_t tick = 0;
     uint16_t guardTicks = 0;
-    uint16_t ref[LANES] = {0, 0, 0};
+    uint8_t recordedMask = 0;               // bit i: lane i recorded in the take
+    uint8_t offsetMask = 0;                 // bit i: lane i left its post-guard deadband
+    uint16_t ref[LANES] = {0, 0, 0};        // live values latched after the guard / overdub
     uint16_t buf[LANES][LOOP_TICKS];
 
     // Overdub hold (MODE held in PLAYBACK).
     bool holding = false;
-    bool holdLatched = false;
     uint8_t overdubMask = 0;                // bit i: lane i overdubbed
-    uint16_t holdKnob[LANES] = {0, 0, 0};   // knobs at the first clock of the hold
-    uint16_t lastLive[LANES] = {0, 0, 0};
+    uint16_t holdKnob[LANES] = {0, 0, 0};   // live knobs at the press
 
     // MODE press edge: LIVE -> RECORDING, RECORDING -> LIVE (discard),
     // PLAYBACK: starts an overdub hold (or a click).
-    void press() {
+    void press(const uint16_t *live) {
         if (state == PLAYBACK) {
             holding = true;
-            holdLatched = false;
             overdubMask = 0;
-        } else if (state == LIVE) {
-            state = RECORDING;
-            tick = 0;
-        } else {
-            state = LIVE;
+            for (uint8_t i = 0; i < LANES; i++) holdKnob[i] = live[i];
+            return;
         }
+        state = (state == LIVE) ? RECORDING : LIVE;
+        tick = 0;
+        recordedMask = 0;
     }
 
     // MODE release edge. Nothing moved during the hold: back to LIVE.
-    // Otherwise keep looping; the overdubbed lanes restart with no offset.
-    void release() {
+    // Otherwise keep looping; overdubbed lanes restart with no offset.
+    void release(const uint16_t *live) {
         if (!holding) return;
         holding = false;
         if (overdubMask == 0) {
             state = LIVE;
+            tick = 0;
+            recordedMask = 0;
             return;
         }
         for (uint8_t i = 0; i < LANES; i++) {
-            if (overdubMask & (1u << i)) ref[i] = lastLive[i];
+            const uint8_t bit = (uint8_t)(1u << i);
+            if (overdubMask & bit) {
+                ref[i] = live[i];
+                offsetMask &= (uint8_t)~bit;
+            }
         }
         overdubMask = 0;
     }
 
     bool overdubbing() const { return holding && overdubMask != 0; }
 
+    // True while PLAYBACK owns lane i (recorded or overdubbed into the loop).
+    bool owns(uint8_t lane) const {
+        return state == PLAYBACK && lane < LANES && (recordedMask & (1u << lane)) != 0;
+    }
+
+    // True during the post-take settle guard (ADC stays awake to latch ref).
+    bool settling() const {
+        return state == PLAYBACK && guardTicks < GUARD_TICKS;
+    }
+
     void onStart() {
         if (state != LIVE) tick = 0;
     }
 
-    // One MIDI clock. `out` gets the values to play (the knobs while
-    // recording, so the loop starts from what was heard); false in LIVE.
+    // One MIDI clock. `out` gets the values to play (live knobs while
+    // recording and for unrecorded lanes; replayed/shifted curves for recorded
+    // lanes in PLAYBACK). Returns false in LIVE.
     bool onClock(const uint16_t *live, uint16_t *out) {
         if (state == LIVE) return false;
         if (state == RECORDING) {
             for (uint8_t i = 0; i < LANES; i++) out[i] = buf[i][tick] = live[i];
-        } else {
-            if (holding) overdub(live);
-            play(live, out);
-        }
-        if (++tick >= LOOP_TICKS) {
-            tick = 0;
-            if (state == RECORDING) {
-                state = PLAYBACK;
-                guardTicks = 0;
+            if (++tick >= LOOP_TICKS) {
+                tick = 0;
+                finishTake(live);
             }
+            return true;
         }
+        if (holding) overdub(live);
+        play(live, out);
+        if (++tick >= LOOP_TICKS) tick = 0;
         return true;
     }
 
 private:
-    // Write the moved knobs into the frame at the playhead.
-    void overdub(const uint16_t *live) {
-        if (!holdLatched) {
-            holdLatched = true;
-            for (uint8_t i = 0; i < LANES; i++) holdKnob[i] = live[i];
+    // Take complete: only lanes that moved beyond MOVE_THRESHOLD join the loop;
+    // untouched lanes stay live.
+    void finishTake(const uint16_t *live) {
+        recordedMask = 0;
+        for (uint8_t i = 0; i < LANES; i++) {
+            uint16_t lo = buf[i][0];
+            uint16_t hi = lo;
+            for (uint16_t t = 1; t < LOOP_TICKS; t++) {
+                const uint16_t v = buf[i][t];
+                if (v < lo) lo = v;
+                if (v > hi) hi = v;
+            }
+            if ((int32_t)hi - (int32_t)lo > MOVE_THRESHOLD) {
+                recordedMask |= (uint8_t)(1u << i);
+            }
         }
+        state = PLAYBACK;
+        guardTicks = 0;
+        offsetMask = 0;
+        for (uint8_t i = 0; i < LANES; i++) ref[i] = live[i];
+    }
+
+    // Write the moved knobs into the frame at the playhead. An unrecorded lane
+    // joins the loop, keeping its pre-hold value outside the overdubbed span.
+    void overdub(const uint16_t *live) {
         for (uint8_t i = 0; i < LANES; i++) {
             const uint8_t bit = (uint8_t)(1u << i);
             if (!(overdubMask & bit)) {
                 const int32_t moved = (int32_t)live[i] - (int32_t)holdKnob[i];
-                if (moved <= OVERDUB_THRESHOLD && moved >= -OVERDUB_THRESHOLD) continue;
+                if (moved <= MOVE_THRESHOLD && moved >= -MOVE_THRESHOLD) continue;
                 overdubMask |= bit;
+                if (!(recordedMask & bit)) {
+                    const uint16_t fill = holdKnob[i];
+                    for (uint16_t t = 0; t < LOOP_TICKS; t++) buf[i][t] = fill;
+                    recordedMask |= bit;
+                }
             }
-            buf[i][tick] = lastLive[i] = live[i];
+            buf[i][tick] = live[i];
         }
     }
 
     void play(const uint16_t *live, uint16_t *out) {
-        if (guardTicks < LOOP_TICKS) {
+        if (guardTicks < GUARD_TICKS) {
             guardTicks++;
             for (uint8_t i = 0; i < LANES; i++) {
                 ref[i] = live[i];
-                out[i] = buf[i][tick];
+                out[i] = (recordedMask & (1u << i)) ? buf[i][tick] : live[i];
             }
         } else {
             for (uint8_t i = 0; i < LANES; i++) {
-                if (overdubMask & (1u << i)) {   // plays what was just written
+                const uint8_t bit = (uint8_t)(1u << i);
+                if (!(recordedMask & bit)) {
+                    out[i] = live[i];
+                } else if (overdubMask & bit) {
                     out[i] = buf[i][tick];
-                    continue;
+                } else {
+                    int32_t delta = (int32_t)live[i] - (int32_t)ref[i];
+                    if (!(offsetMask & bit)) {
+                        if (delta > MOVE_THRESHOLD || delta < -MOVE_THRESHOLD) {
+                            offsetMask |= bit;
+                        } else {
+                            delta = 0;
+                        }
+                    }
+                    int32_t v = (int32_t)buf[i][tick] + delta;
+                    out[i] = (uint16_t)(v < 0 ? 0 : (v > KNOB_MAX ? KNOB_MAX : v));
                 }
-                int32_t v = (int32_t)buf[i][tick] + (int32_t)live[i] - (int32_t)ref[i];
-                out[i] = (uint16_t)(v < 0 ? 0 : (v > KNOB_MAX ? KNOB_MAX : v));
             }
         }
     }

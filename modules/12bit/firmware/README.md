@@ -9,7 +9,7 @@ Bare metal (CMSIS headers only), built with the shared `opt/stm32g0-tools`
 | PB7 USART1_RX | MIDI in | MIDI in | not used |
 | PA1 ADC_IN1 | P1: MORPH | P1: MORPH | P1: oscillator 1 frequency |
 | PA6 ADC_IN6 | P2: TONE | P2: TONE | P2: oscillator 2 frequency |
-| PA7 ADC_IN7 | P3: DECAY | P3: FILTER | P3: oscillator 3 frequency |
+| PA7 ADC_IN7 | P3: FILTER | P3: FILTER | P3: oscillator 3 frequency |
 | PA4 DAC1_OUT1 | OUT 1 | OUT 1 | OUT 1: mix |
 | PA5 DAC1_OUT2 | OUT 2: same signal | OUT 2: same signal | OUT 2: same mix |
 | PB4 | MODE button: knob recorder | MODE button: knob recorder | MODE button: next waveform |
@@ -82,35 +82,41 @@ Eurorack header while flashing.
 ## clapsnare: hand clap + snare (side) drum
 
 A synthesized drum voice (no samples) after the modules/8bit `crash`
-firmware, tuned for techno / house: any MIDI note-on fires it, velocity sets
-the level, the note number and note-off are ignored, all channels.
+firmware, tuned for techno / house: any MIDI note-on fires it (velocity sets
+the level, note number ignored, all channels), and any MIDI note-off switches
+its sustain to a fast 25 ms release so the **MIDI gate length controls the
+sustain / decay** of the sound.
 
 | Knob | Does |
 |---|---|
 | **P1 MORPH** | Clap fully left, snare fully right. In between they are layered: clap at full level with the snare fading in up to the middle, then the snare at full level with the clap fading out |
 | **P2 TONE** | Clap: band-pass centre 650 Hz (dark, big) .. 2.4 kHz (bright, thin). Snare: body tuning 135 .. 300 Hz, and its noise gets thinner (high-pass 0.8 .. 3.2 kHz) |
-| **P3 DECAY** | Clap tail 30 .. 500 ms, snare noise 30 .. 400 ms and body 25 .. 110 ms (time constants): tight and dry on the left, long on the right |
+| **P3 FILTER** | Low-pass (12 dB / octave) + late volume fade before the soft clipper. **Fully left = bypassed** (bottom 40 of 4095 codes: no filtering, full volume). Turning right sweeps the cutoff exponentially from 16 kHz down to 350 Hz: resonance rises smoothly up to Q = 3.5 (+10.9 dB) before 12 o'clock and returns to flat Butterworth (Q = 0.707) from 12 o'clock onward, while the level stays playable past 2–3 o'clock and fades (`cos(pi/2 x^3)`) to clean silence right at the end (top 40 codes muted) |
 
 - **Clap**: noise through a band-pass, three short bursts 10.5 ms apart and a
-  fourth hit that carries the tail (TR-808 / 909 structure). The loudness
-  stays even over TONE.
+  fourth hit that carries the tail (TR-808 / 909 structure; 500 ms tail while
+  held, 25 ms release on note-off). The loudness stays even over TONE.
 - **Snare**: two sine partials (1 : 1.83) that start 60 % sharp and drop to
-  the tuning in ~10 ms, plus noise through a resonant high-pass with a snappy
-  (22 ms) and a long envelope.
+  the tuning in ~10 ms (110 ms body while held), plus noise through a resonant
+  high-pass with a snappy (22 ms) and a long (400 ms while held) envelope,
+  switching to a 25 ms release on note-off.
 - The noise runs freely, so no two hits are identical. The mix goes through a
   soft clipper: hard hits and the layered middle saturate instead of
   clipping, soft hits stay clean. Velocity curve between linear and squared
   (100 = -3 dB, 64 = -8 dB).
-- **MODE = 4-bar knob recorder on MIDI clock** (as crash, here for all three
-  knobs): click to record (LED blinks), after 4 bars it loops (LED solid);
-  click again for live knobs. While looping the knobs are ignored for the
-  first pass, then turning one shifts its whole recorded curve. Overdub (as
-  the 16bit recorder): hold MODE while it loops and turn a knob; from its
-  first move (> 48 ADC steps) until MODE is released that knob re-records at
-  the playhead (the others keep playing, LED blinks), release keeps looping
-  with the new curve; a click without a move returns to live. Needs a
-  running MIDI clock; MIDI Start rewinds. A click while recording discards
-  the take.
+- **MODE = 4-bar knob recorder on MIDI clock** (as `modules/32bit` `tessera`'s
+  `bm_motion_recorder`, here for the three knobs): click to record (LED
+  blinks), after 4 bars it loops (LED solid); click again for live knobs.
+  Only knobs that actually moved during the take (> 48 ADC steps) join the
+  loop; untouched knobs stay live immediately. After a 1-beat settle guard
+  (24 clocks), each recorded knob latches its reference and shifts its whole
+  recorded curve once moved past the 48-step deadband. Overdub: hold MODE
+  while it loops and turn any knob (> 48 steps) to re-record it at the
+  playhead (LED blinks; an untouched knob joins the loop with its pre-hold
+  value outside the overdubbed span); release keeps looping with the new
+  curve re-referenced at the release position; a click without a move returns
+  to live. Needs a running MIDI clock; MIDI Start rewinds. A click while
+  recording discards the take.
 - **LED**: the recorder only (blinks while recording or overdubbing, solid while looping,
   off in live mode). It does not flash on MIDI notes (user, 2026-11-19).
 - **CV in modulates TONE**: the P2 knob sets the centre and the CV moves it
@@ -128,6 +134,19 @@ host-tested by `clapsnare/test.sh`). `g_sampleIsrMaxTicks` holds the worst
 sample-interrupt time in 1 / 64 MHz counts (1333 per sample) and `g_cvAdc`
 the smoothed CV ADC code (0 V = 2021, 342.9 codes per volt) for a read over
 SWD.
+
+Status (2026-12-24): P3 changed from DECAY to FILTER (12 dB/oct low-pass
+16 kHz -> 350 Hz before the soft clipper, with resonance up to Q = 3.5 in the
+first half returning to flat Q = 0.707 at 12 o'clock, and a late
+`cos(pi/2 x^3)` fade so it stays audible past 2–3 o'clock and only reaches
+silence right at the end; bypassed at <= 40, muted at >= 4055) and sustain
+moved to MIDI gate length (note-off switches to 25 ms release). `p` and `d`
+compile with 0 warnings and `clapsnare/test.sh` passes; **not flashed or heard
+yet** after the filter retune.
+`crash/tools/calibrate.cpp` and `crash/test/test_logic.cpp` were updated to
+pass `filter = 0` when sampling `clapsnare`; `crash/test.sh` flags ~1.0 phon
+difference against the held clap (103.2 vs old 102.2 phon at DECAY noon) until
+`crash/test.sh cal` is run if recalibration is desired.
 
 Status (2026-11-19, later): the user heard the gated scan: "pretty good now".
 The LED no longer flashes on a note: `p` build flashed and verified, host tests
@@ -265,11 +284,14 @@ for an eighth note at 126 BPM), the cowbell 0.47 s / 0.12 s.
   travel, bipolar, clamped, +-0.07 V dead band, after the recorder. Nothing
   patched = 0 V = the knob alone, so FILTER fully left stays off. The make-up
   gain follows the CV with the corner.
-- **MODE = 4-bar knob recorder on MIDI clock**, the clapsnare recorder (the
-  8bit crash's, here for all three knobs, overdub by holding MODE); LED as
-  clapsnare. Needs a running MIDI clock; MIDI Start rewinds.
+- **MODE = 4-bar knob recorder on MIDI clock**, the same `tessera`-style
+  recorder as `clapsnare` (only moved knobs join the loop, untouched knobs
+  stay live, 1-beat settle guard + 48-step deadband, hold MODE to overdub
+  recorded or untouched knobs); LED as `clapsnare`. Needs a running MIDI
+  clock; MIDI Start rewinds.
 - Knob scan gated as clapsnare (runs only while the voice sounds, a take is
-  recorded or MODE is held), so no 1 kHz buzz between hits.
+  recorded, during the 1-beat post-take settle guard, or while MODE is held),
+  so no 1 kHz buzz between hits.
 - An engine that MORPH has faded out completely is not started, so a pure
   cowbell ends after 0.47 s (the knob scan too).
 - No GATE output (the 12bit has none).

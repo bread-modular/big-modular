@@ -379,7 +379,7 @@ static void testLoudness() {
         for (uint32_t seed = 1; seed <= 4; seed++) {
             clapsnare::Voice v;
             v.noise = seed * 0x9E3779B9u;
-            v.p = clapsnare::makeParams(tables, morph, 2048, 2048);
+            v.p = clapsnare::makeParams(tables, morph, 2048, 0);
             for (int n = 0; n < 100; n++) v.render(tables.sine);
             v.trigger(velocity);
             std::vector<double> s;
@@ -666,78 +666,151 @@ static void testCv() {
 
 static void testRecorder() {
     static MotionRecorder r;
-    uint16_t live[3] = {100, 200, 300}, out[3] = {9, 9, 9};
+    uint16_t live[3] = {100, 2000, 4000}, out[3] = {9, 9, 9};
     CHECK(!r.onClock(live, out) && out[0] == 9);             // LIVE: nothing
-    r.press();
+    CHECK(!r.owns(0) && !r.owns(1) && !r.owns(2) && !r.settling());
+    r.press(live);
     CHECK(r.state == MotionRecorder::RECORDING);
+    // P1 moves (0..383), P2 has noise flicker <= MOVE_THRESHOLD, P3 is constant.
     for (uint16_t t = 0; t < MotionRecorder::LOOP_TICKS; t++) {
-        live[0] = t; live[1] = 1000 + t; live[2] = 4000;
+        live[0] = t;
+        live[1] = (uint16_t)(2000 + (t & 1 ? MotionRecorder::MOVE_THRESHOLD : 0));
+        live[2] = 4000;
         CHECK(r.onClock(live, out) && out[0] == t && out[2] == 4000);   // hears the knobs
     }
-    CHECK(r.state == MotionRecorder::PLAYBACK && r.tick == 0);
-    // First pass: knobs ignored, whatever they do
-    live[0] = 3000; live[1] = 0; live[2] = 2000;
-    for (uint16_t t = 0; t < MotionRecorder::LOOP_TICKS; t++) {
-        CHECK(r.onClock(live, out) && out[0] == t && out[1] == 1000 + t && out[2] == 4000);
+    // Only P1 actually moved: P1 is owned by the loop, P2 and P3 stay live immediately.
+    CHECK(r.state == MotionRecorder::PLAYBACK && r.tick == 0 && r.settling());
+    CHECK(r.owns(0) && !r.owns(1) && !r.owns(2));
+
+    // 1-beat settle guard (24 clocks): recorded P1 ignores live moves, untouched P2/P3 stay live.
+    live[0] = 3000; live[1] = 1234; live[2] = 567;
+    for (uint16_t t = 0; t < MotionRecorder::GUARD_TICKS; t++) {
+        CHECK(r.settling());
+        CHECK(r.onClock(live, out) && out[0] == t && out[1] == 1234 && out[2] == 567);
     }
-    // Then a knob move shifts its lane, clamped to the knob range
-    live[0] = 3010; live[1] = 0; live[2] = 2500;
-    CHECK(r.onClock(live, out) && out[0] == 10 && out[1] == 1000 && out[2] == KNOB_MAX);
-    live[0] = 2000;
-    CHECK(r.onClock(live, out) && out[0] == 0 && out[1] == 1001);
+    CHECK(!r.settling());
+
+    // Post-guard deadband: wobbles <= MOVE_THRESHOLD around ref (3000) keep offset at 0.
+    live[0] = 3000 + MotionRecorder::MOVE_THRESHOLD;
+    CHECK(r.onClock(live, out) && out[0] == MotionRecorder::GUARD_TICKS);
+    live[0] = 3000 - MotionRecorder::MOVE_THRESHOLD;
+    CHECK(r.onClock(live, out) && out[0] == MotionRecorder::GUARD_TICKS + 1);
+
+    // Moving past the deadband latches offset mode and shifts the whole curve, clamped.
+    live[0] = 3000 + MotionRecorder::MOVE_THRESHOLD + 1;
+    CHECK(r.onClock(live, out) && out[0] == MotionRecorder::GUARD_TICKS + 2 + MotionRecorder::MOVE_THRESHOLD + 1);
+    live[0] = 3010;                                          // small offset now applies
+    CHECK(r.onClock(live, out) && out[0] == MotionRecorder::GUARD_TICKS + 3 + 10);
+    live[0] = 0;                                             // clamps at 0
+    CHECK(r.onClock(live, out) && out[0] == 0);
+    live[0] = KNOB_MAX;                                      // delta +1095 on tick 29 -> 1124
+    CHECK(r.onClock(live, out) && out[0] == MotionRecorder::GUARD_TICKS + 5 + (KNOB_MAX - 3000));
+    live[1] = 3333; live[2] = 1111;
+    CHECK(r.onClock(live, out) && out[1] == 3333 && out[2] == 1111);
+
     r.onStart();
     CHECK(r.tick == 0);
-    r.press();                                               // a click: LIVE on the release
+    r.press(live);                                           // a click: LIVE on the release
     CHECK(r.state == MotionRecorder::PLAYBACK);
-    r.release();
-    CHECK(r.state == MotionRecorder::LIVE && !r.onClock(live, out));
-    // A press while recording discards the take
-    r.press();
+    r.release(live);
+    CHECK(r.state == MotionRecorder::LIVE && !r.owns(0) && !r.onClock(live, out));
+
+    // A press while recording discards the take.
+    r.press(live);
     r.onClock(live, out);
-    r.press();
-    CHECK(r.state == MotionRecorder::LIVE);
+    r.press(live);
+    CHECK(r.state == MotionRecorder::LIVE && !r.owns(0));
     r.onStart();                                             // no effect in LIVE
     CHECK(!r.onClock(live, out));
+
+    // A take where nothing moves still enters PLAYBACK with all lanes live (ready to overdub).
+    live[0] = 500; live[1] = 1500; live[2] = 2500;
+    r.press(live);
+    for (uint16_t t = 0; t < MotionRecorder::LOOP_TICKS; t++) r.onClock(live, out);
+    CHECK(r.state == MotionRecorder::PLAYBACK && !r.owns(0) && !r.owns(1) && !r.owns(2));
+    r.press(live);
+    r.release(live);
+    CHECK(r.state == MotionRecorder::LIVE);
 }
 
 static void testOverdub() {
     static MotionRecorder r;
     uint16_t live[3] = {1000, 2000, 3000}, out[3];
-    r.press();
-    for (uint16_t t = 0; t < MotionRecorder::LOOP_TICKS; t++) r.onClock(live, out);
-    for (uint16_t t = 0; t < MotionRecorder::LOOP_TICKS; t++) r.onClock(live, out);   // guard pass
-    // Hold: nothing moved yet, a wobble inside the threshold doesn't count
-    r.press();
-    live[1] = 2000 + MotionRecorder::OVERDUB_THRESHOLD;
-    r.onClock(live, out);                                    // tick 0, snapshot
-    r.onClock(live, out);                                    // tick 1
-    CHECK(!r.overdubbing() && out[1] == 2000 + MotionRecorder::OVERDUB_THRESHOLD);
-    // P2 moves: ticks 10..109 overdubbed with 500, P1 / P3 keep playing
-    for (uint16_t t = 2; t < 10; t++) r.onClock(live, out);
-    live[1] = 500;
-    for (uint16_t t = 10; t < 110; t++) {
+    // Record P1 and P3 moving; leave P2 untouched (unrecorded).
+    r.press(live);
+    for (uint16_t t = 0; t < MotionRecorder::LOOP_TICKS; t++) {
+        live[0] = (uint16_t)(1000 + t);
+        live[1] = 2000;
+        live[2] = (uint16_t)(3000 - t);
         r.onClock(live, out);
-        CHECK(out[0] == 1000 && out[1] == 500 && out[2] == 3000);
     }
-    CHECK(r.overdubbing());
-    r.release();
-    CHECK(r.state == MotionRecorder::PLAYBACK && !r.overdubbing());
-    // Release at 500 = the new reference: the loop plays the new curve exactly
-    for (uint16_t t = 110; t < MotionRecorder::LOOP_TICKS; t++) {
+    CHECK(r.owns(0) && !r.owns(1) && r.owns(2));
+    live[0] = 1000; live[1] = 2000; live[2] = 3000;
+    for (uint16_t t = 0; t < MotionRecorder::GUARD_TICKS; t++) r.onClock(live, out);
+
+    // Hold: wobble inside MOVE_THRESHOLD doesn't trigger overdub.
+    r.press(live);
+    live[0] = 1000 + MotionRecorder::MOVE_THRESHOLD;
+    live[1] = 2000 + MotionRecorder::MOVE_THRESHOLD;
+    r.onClock(live, out);                                    // tick 24
+    CHECK(!r.overdubbing() && !r.owns(1) && out[0] == 1024 && out[1] == 2000 + MotionRecorder::MOVE_THRESHOLD);
+    live[0] = 1000; live[1] = 2000;
+    for (uint16_t t = 25; t < 34; t++) r.onClock(live, out);
+
+    // Overdub previously UNRECORDED P2: ticks 34..133 written as 500, rest back-filled with pre-hold 2000.
+    live[1] = 500;
+    for (uint16_t t = 34; t < 134; t++) {
+        r.onClock(live, out);
+        CHECK(out[0] == 1000 + t && out[1] == 500 && out[2] == 3000 - t);
+    }
+    CHECK(r.overdubbing() && r.owns(1));
+    r.release(live);
+    CHECK(r.state == MotionRecorder::PLAYBACK && !r.overdubbing() && r.owns(1));
+
+    // Released at 500 = new ref: outside overdubbed span replays pre-hold 2000, inside replays 500.
+    for (uint16_t t = 134; t < MotionRecorder::LOOP_TICKS; t++) {
         r.onClock(live, out);
         CHECK(out[1] == 2000);
     }
     for (uint16_t t = 0; t < MotionRecorder::LOOP_TICKS; t++) {
         r.onClock(live, out);
-        CHECK(out[0] == 1000 && out[1] == (t >= 10 && t < 110 ? 500 : 2000) && out[2] == 3000);
+        CHECK(out[0] == 1000 + t && out[1] == (t >= 34 && t < 134 ? 500 : 2000) && out[2] == 3000 - t);
     }
-    // The overdubbed lane still takes the offset afterwards
-    live[1] = 600;
-    for (uint16_t t = 0; t < 20; t++) r.onClock(live, out);
-    CHECK(out[1] == 600);                                    // tick 19: 500 + 100
-    r.press();
-    r.release();
-    CHECK(r.state == MotionRecorder::LIVE);
+
+    // Post-overdub deadband holds for <= MOVE_THRESHOLD, then offset applies.
+    live[1] = 500 + MotionRecorder::MOVE_THRESHOLD;
+    r.onClock(live, out);                                    // tick 0
+    CHECK(out[1] == 2000);
+    live[1] = 600;                                           // +100 past deadband
+    for (uint16_t t = 1; t < 40; t++) r.onClock(live, out);
+    CHECK(out[1] == 600);                                    // tick 39: 500 + 100
+
+    // Overdub already-recorded P1 on ticks 0..49 with 400.
+    r.onStart();
+    r.press(live);
+    live[0] = 400;
+    for (uint16_t t = 0; t < 50; t++) {
+        r.onClock(live, out);
+        CHECK(out[0] == 400);
+    }
+    CHECK(r.overdubbing());
+    r.release(live);
+    CHECK(r.state == MotionRecorder::PLAYBACK && !r.overdubbing());
+    r.onClock(live, out);                                    // tick 50: untouched curve, 0 offset
+    CHECK(out[0] == 1050);
+    live[0] = 400 + MotionRecorder::MOVE_THRESHOLD;          // deadband holds after overdub release
+    r.onClock(live, out);                                    // tick 51
+    CHECK(out[0] == 1051);
+    live[0] = 500;                                           // +100 offset
+    r.onClock(live, out);                                    // tick 52
+    CHECK(out[0] == 1152);
+
+    // Click with wobble inside MOVE_THRESHOLD exits to LIVE cleanly.
+    r.press(live);
+    live[0] = 500 + MotionRecorder::MOVE_THRESHOLD;
+    r.onClock(live, out);
+    r.release(live);
+    CHECK(r.state == MotionRecorder::LIVE && !r.owns(0) && !r.owns(1) && !r.owns(2));
 }
 
 static void testMidi() {
@@ -850,7 +923,7 @@ static void writePreviews(const std::string &dir) {
             v.trigger(127);
             append(pcm, v, 2 * beat);
         } else {
-            other.p = clapsnare::makeParams(tables, (step & 3) ? clapsnare::KNOB_MAX : 0, 2048, 2048);
+            other.p = clapsnare::makeParams(tables, (step & 3) ? clapsnare::KNOB_MAX : 0, 2048, 0);
             other.trigger(127);
             for (uint32_t i = 0; i < 2 * beat; i++) {
                 const int32_t code = (int32_t)clapsnare::toDac(other.render(tables.sine)) - clapsnare::DAC_MID;

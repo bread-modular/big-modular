@@ -3,10 +3,12 @@
 // (side) drum on MIDI note-on, after the modules/8bit crash firmware.
 //
 //   PB7 USART1_RX  MIDI 31250 baud, all channels; RXINV for JP1 = P.
-//                  Any note-on fires the drum, velocity = level, note ignored.
+//                  Note-on fires the drum, velocity = level, note ignored;
+//                  note-off releases it (gate length = sustain).
 //   PA1 ADC_IN1    P1 knob (RV1): MORPH, clap -> clap + snare -> snare
 //   PA6 ADC_IN6    P2 knob (RV2): TONE
-//   PA7 ADC_IN7    P3 knob (RV3): DECAY
+//   PA7 ADC_IN7    P3 knob (RV3): FILTER (low-pass + volume reduction; fully
+//                  left = off, turning up filters and fades to silence)
 //   PA0 ADC_IN0    CV in: added to TONE, 5 V = the whole knob travel, bipolar
 //                  (after the recorder, so it is never recorded)
 //   PA4 DAC1_OUT1  OUT 1
@@ -57,6 +59,7 @@ static volatile uint32_t g_millis = 0;
 static clapsnare::Tables tables;
 static clapsnare::Voice voice;             // rendered in the sample interrupt
 static volatile uint8_t trigVelocity = 0;  // != 0: fire on the next sample
+static volatile uint8_t releasePending = 0;   // note-off: release on the next sample
 
 static volatile uint8_t rxBuf[64];
 static volatile uint8_t rxHead = 0;
@@ -83,7 +86,8 @@ volatile uint16_t g_scanWakes = 0;
 // ---- state -------------------------------------------------------------------------
 static clapsnare::MidiParser midi;
 static clapsnare::MotionRecorder recorder;
-static uint16_t live[3];   // smoothed knobs: MORPH, TONE, DECAY
+static uint32_t blinkStartMs = 0;
+static uint16_t live[3];   // smoothed knobs: MORPH, TONE, FILTER
 static uint16_t play[3];   // recorder output
 static clapsnare::KnobFilter smooth[3];   // ADC jitter
 static clapsnare::KnobFilter glide[3];    // recorder steps
@@ -99,6 +103,10 @@ void TIM6_DAC_LPTIM1_IRQHandler(void) {
     if (vel) {
         trigVelocity = 0;
         voice.trigger(vel);
+    }
+    if (releasePending) {
+        releasePending = 0;
+        voice.release();
     }
     const uint32_t v = clapsnare::toDac(voice.render(tables.sine));
     DAC1->DHR12RD = v | (v << 16);   // both channels in one write
@@ -269,11 +277,10 @@ static void midiInit() {
 static void updateParams(uint16_t cv, bool snap) {
     static uint16_t applied[3];
     static bool first = true;
-    const bool playing = recorder.state == clapsnare::MotionRecorder::PLAYBACK;
     uint16_t k[3];
     bool changed = first;
     for (int i = 0; i < 3; i++) {
-        const uint16_t target = playing ? play[i] : live[i];
+        const uint16_t target = recorder.owns((uint8_t)i) ? play[i] : live[i];
         k[i] = snap ? glide[i].set(target) : glide[i].update(target);
         if (i == 1) k[i] = clapsnare::applyCv(k[i], cv);
         if (k[i] != applied[i]) changed = true;
@@ -324,7 +331,11 @@ static void handleMidi() {
         switch (ev.kind) {
             case clapsnare::MidiParser::NOTE_ON:
                 if (!g_scanning) scanWake();   // the knobs as they are now
+                releasePending = 0;            // an earlier note-off must not cut this hit
                 trigVelocity = ev.data2;       // the note itself is ignored
+                break;
+            case clapsnare::MidiParser::NOTE_OFF:
+                releasePending = 1;            // any note-off releases the voice
                 break;
             case clapsnare::MidiParser::CLOCK:
                 recorder.onClock(live, play);
@@ -352,8 +363,17 @@ static void modeUpdate() {
     }
     if (now != stable && g_millis - since >= 20) {
         stable = now;
-        if (stable) recorder.press();
-        else recorder.release();
+        if (stable) {
+            if (!g_scanning) scanWake();
+            recorder.press(live);
+        } else {
+            const bool wasPlaying = recorder.state == clapsnare::MotionRecorder::PLAYBACK;
+            recorder.release(live);
+            if (wasPlaying && recorder.state == clapsnare::MotionRecorder::LIVE && g_scanning) {
+                updateParams(g_cvAdc, false);
+            }
+        }
+        blinkStartMs = g_millis;
     }
 }
 
@@ -363,10 +383,10 @@ static void ledUpdate() {
     bool on;
     switch (recorder.state) {
         case clapsnare::MotionRecorder::RECORDING:
-            on = (g_millis / REC_BLINK_MS) & 1;
+            on = (((g_millis - blinkStartMs) / REC_BLINK_MS) & 1) == 0;
             break;
         case clapsnare::MotionRecorder::PLAYBACK:
-            on = !recorder.overdubbing() || ((g_millis / REC_BLINK_MS) & 1);
+            on = !recorder.overdubbing() || ((((g_millis - blinkStartMs) / REC_BLINK_MS) & 1) == 0);
             break;
         default:
             on = false;
@@ -397,10 +417,10 @@ int main() {
         handleMidi();
         modeUpdate();
         // The scan runs while the drum sounds (the CV and a recorded take
-        // keep moving TONE), while a take is recorded and while MODE is held
-        // for an overdub.
+        // keep moving TONE), while a take is recorded, during the 1-beat
+        // post-take settle guard and while MODE is held for an overdub.
         const bool need = voice.active || trigVelocity || recorder.state == clapsnare::MotionRecorder::RECORDING ||
-                          recorder.holding;
+                          recorder.settling() || recorder.holding;
         if (need && !g_scanning) {
             scanWake();
             lastScan = g_millis;
