@@ -84,6 +84,7 @@ volatile uint16_t g_scanWakes = 0;
 // ---- state -------------------------------------------------------------------------
 static crash::MidiParser midi;
 static crash::MotionRecorder recorder;
+static uint32_t blinkStartMs = 0;
 static uint16_t live[3];   // smoothed knobs: MORPH, TONE, FILTER
 static uint16_t play[3];   // recorder output
 static crash::KnobFilter smooth[3];   // ADC jitter
@@ -275,11 +276,10 @@ static void midiInit() {
 static void updateParams(uint16_t cv, bool snap) {
     static uint16_t applied[3];
     static bool first = true;
-    const bool playing = recorder.state == crash::MotionRecorder::PLAYBACK;
     uint16_t k[3];
     bool changed = first;
     for (int i = 0; i < 3; i++) {
-        const uint16_t target = playing ? play[i] : live[i];
+        const uint16_t target = recorder.owns((uint8_t)i) ? play[i] : live[i];
         k[i] = snap ? glide[i].set(target) : glide[i].update(target);
         if (i == 2) k[i] = crash::applyCv(k[i], cv);
         if (k[i] != applied[i]) changed = true;
@@ -362,8 +362,17 @@ static void modeUpdate() {
     }
     if (now != stable && g_millis - since >= 20) {
         stable = now;
-        if (stable) recorder.press();
-        else recorder.release();
+        if (stable) {
+            if (!g_scanning) scanWake();
+            recorder.press(live);
+        } else {
+            const bool wasPlaying = recorder.state == crash::MotionRecorder::PLAYBACK;
+            recorder.release(live);
+            if (wasPlaying && recorder.state == crash::MotionRecorder::LIVE && g_scanning) {
+                updateParams(g_cvAdc, false);
+            }
+        }
+        blinkStartMs = g_millis;
     }
 }
 
@@ -373,10 +382,10 @@ static void ledUpdate() {
     bool on;
     switch (recorder.state) {
         case crash::MotionRecorder::RECORDING:
-            on = (g_millis / REC_BLINK_MS) & 1;
+            on = (((g_millis - blinkStartMs) / REC_BLINK_MS) & 1) == 0;
             break;
         case crash::MotionRecorder::PLAYBACK:
-            on = !recorder.overdubbing() || ((g_millis / REC_BLINK_MS) & 1);
+            on = !recorder.overdubbing() || ((((g_millis - blinkStartMs) / REC_BLINK_MS) & 1) == 0);
             break;
         default:
             on = false;
@@ -407,10 +416,10 @@ int main() {
         handleMidi();
         modeUpdate();
         // The scan runs while the voice sounds (the CV and a recorded take
-        // keep moving the sound), while a take is recorded and while MODE is held
-        // for an overdub.
+        // keep moving the sound), while a take is recorded, during the 1-beat
+        // post-take settle guard and while MODE is held for an overdub.
         const bool need = voice.active || trigVelocity || recorder.state == crash::MotionRecorder::RECORDING ||
-                          recorder.holding;
+                          recorder.settling() || recorder.holding;
         if (need && !g_scanning) {
             scanWake();
             lastScan = g_millis;

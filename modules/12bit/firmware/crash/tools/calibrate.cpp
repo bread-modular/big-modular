@@ -111,7 +111,7 @@ static double loudnessOf(Hit hit) {
     return sum / SEEDS;
 }
 
-// The clapsnare clap: MORPH fully left, TONE and DECAY at noon, full velocity.
+// The clapsnare clap: MORPH fully left, TONE at noon, FILTER off, full velocity.
 static std::vector<double> clapHit(uint32_t seed) {
     static clapsnare::Tables tables;
     static bool filled = false;
@@ -121,7 +121,7 @@ static std::vector<double> clapHit(uint32_t seed) {
     }
     clapsnare::Voice v;
     v.noise = seed;
-    v.p = clapsnare::makeParams(tables, 0, 2048, 2048);
+    v.p = clapsnare::makeParams(tables, 0, 2048, 0);
     for (uint32_t n = 0; n < 100; n++) v.render(tables.sine);   // its noise runs freely
     v.trigger(127);
     std::vector<double> out;
